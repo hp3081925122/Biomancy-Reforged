@@ -10,6 +10,7 @@ import net.minecraft.data.tags.EntityTypeTagsProvider;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.Nullable;
 
@@ -40,7 +41,7 @@ public class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
 
 		createTag(ModEntityTags.CAPTURING_BY_CHRYSALIS_NOT_ALLOWED)
 				.addTag(ModEntityTags.C_BOSSES)
-				.add(EntityType.WARDEN, EntityType.ELDER_GUARDIAN, EntityType.GIANT);
+				.add(EntityTypes.WARDEN, EntityTypes.ELDER_GUARDIAN, EntityTypes.GIANT);
 
 		createTag(ModEntityTags.RESIZING_NOT_ALLOWED);
 
@@ -55,11 +56,11 @@ public class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
 						ModEntityTags.FLESHKIN
 				);
 
-		tag(EntityTypeTags.FALL_DAMAGE_IMMUNE).add(
+		createTag(EntityTypeTags.FALL_DAMAGE_IMMUNE).add(
 				ModEntityTypes.FLESH_CHICKEN.get()
 		);
 
-		tag(EntityTypeTags.DISMOUNTS_UNDERWATER).add(
+		createTag(EntityTypeTags.DISMOUNTS_UNDERWATER).add(
 				ModEntityTypes.FLESH_CHICKEN.get()
 		);
 	}
@@ -74,10 +75,10 @@ public class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
 
 	private void addConventionalTags() {
 		createTag(ModEntityTags.C_BOSSES)
-				.add(EntityType.WITHER, EntityType.ENDER_DRAGON);
+				.add(EntityTypes.WITHER, EntityTypes.ENDER_DRAGON);
 
 		createTag(ModEntityTags.C_GOLEMS)
-				.add(EntityType.IRON_GOLEM, EntityType.SNOW_GOLEM)
+				.add(EntityTypes.IRON_GOLEM, EntityTypes.SNOW_GOLEM)
 				.addOptional("strawgolem:strawgolem", "strawgolem:strawnggolem");
 	}
 

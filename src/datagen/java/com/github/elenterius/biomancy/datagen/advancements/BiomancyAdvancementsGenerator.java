@@ -11,7 +11,7 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
@@ -103,10 +103,10 @@ public class BiomancyAdvancementsGenerator implements AdvancementSubProvider {
 				.title("Rare Animal Poacher")
 				.description("You have no morals and poached endangered Animals.")
 				.frameType(AdvancementType.CHALLENGE).showToast().announceToChat().hidden()
-				.addCriterion("has_killed_ocelot", hasKilledEntity(EntityType.OCELOT))
-				.addCriterion("has_killed_panda", hasKilledEntity(EntityType.PANDA))
-				.addCriterion("has_killed_polar_bear", hasKilledEntity(EntityType.POLAR_BEAR))
-				.addCriterion("has_killed_axolotl", hasKilledEntity(EntityType.AXOLOTL))
+				.addCriterion("has_killed_ocelot", hasKilledEntity(EntityTypes.OCELOT))
+				.addCriterion("has_killed_panda", hasKilledEntity(EntityTypes.PANDA))
+				.addCriterion("has_killed_polar_bear", hasKilledEntity(EntityTypes.POLAR_BEAR))
+				.addCriterion("has_killed_axolotl", hasKilledEntity(EntityTypes.AXOLOTL))
 				.save(consumer);
 
 		createAdvancement("predator_killer").parent(greedyButcher).icon(ModItems.MOB_FANG.get())
@@ -121,8 +121,8 @@ public class BiomancyAdvancementsGenerator implements AdvancementSubProvider {
 				.title("Kitty Cat Killer")
 				.description("Kill a innocent cat.")
 				.frameType(AdvancementType.CHALLENGE).showToast().announceToChat().hidden()
-				.addCriterion("has_killed_cat", hasKilledEntity(EntityType.CAT))
-				.addCriterion("has_killed_ocelot", hasKilledEntity(EntityType.OCELOT))
+				.addCriterion("has_killed_cat", hasKilledEntity(EntityTypes.CAT))
+				.addCriterion("has_killed_ocelot", hasKilledEntity(EntityTypes.OCELOT))
 				.requirements(AdvancementRequirements.Strategy.OR)
 				.save(consumer);
 

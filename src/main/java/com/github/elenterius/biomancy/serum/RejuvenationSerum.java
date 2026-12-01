@@ -4,7 +4,7 @@ import com.github.elenterius.biomancy.util.MobUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.frog.Frog;
@@ -38,7 +38,7 @@ public class RejuvenationSerum extends BasicSerum {
 	}
 
 	private void convertToTadpole(ServerLevel level, Frog frog) {
-		MobUtil.convertMobTo(level, frog, EntityType.TADPOLE, true, (oldFrog, tadpole) -> {
+		MobUtil.convertMobTo(level, frog, EntityTypes.TADPOLE, true, (oldFrog, tadpole) -> {
 			if (!oldFrog.isSilent()) {
 				level.levelEvent(null, LevelEvent.SOUND_ZOMBIE_INFECTED, oldFrog.blockPosition(), 0);
 			}
@@ -46,7 +46,7 @@ public class RejuvenationSerum extends BasicSerum {
 	}
 
 	private void convertToGuardian(ServerLevel level, ElderGuardian elderGuardian) {
-		MobUtil.convertMobTo(level, elderGuardian, EntityType.GUARDIAN, true, (oldElderGuardian, guardian) -> {
+		MobUtil.convertMobTo(level, elderGuardian, EntityTypes.GUARDIAN, true, (oldElderGuardian, guardian) -> {
 			if (!oldElderGuardian.isSilent()) {
 				level.levelEvent(null, LevelEvent.SOUND_ZOMBIE_INFECTED, oldElderGuardian.blockPosition(), 0);
 			}

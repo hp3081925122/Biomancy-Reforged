@@ -12,7 +12,7 @@ import java.util.Collection;
 import java.util.Objects;
 import java.util.stream.Stream;
 
-public record EnhancedTagAppender<T>(TagAppender<T, T> delegate, TagBuilder builder, Registry<T> registry, String modId) {
+public record EnhancedTagAppender<T>(TagAppender<T> delegate, TagBuilder builder, Registry<T> registry, String modId) {
 
 	public EnhancedTagAppender<T> addTag(TagKey<T> tagKey) {
 		if (isValidNamespace(tagKey.location().getNamespace())) {
@@ -55,7 +55,7 @@ public record EnhancedTagAppender<T>(TagAppender<T, T> delegate, TagBuilder buil
 	public EnhancedTagAppender<T> add(T entry) {
 		Identifier registryName = Objects.requireNonNull(registry.getKey(entry));
 		if (isValidNamespace(registryName.getNamespace())) {
-			delegate.add(entry);
+			delegate.add(registry.getResourceKey(entry).orElseThrow());
 		}
 		else {
 			addOptional(registryName);

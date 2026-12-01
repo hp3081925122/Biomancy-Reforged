@@ -119,6 +119,7 @@ run/
 runs/
 gradle/*
 !gradle/wrapper/
+!gradle/interface_injections/
 mctest/
 # 迁移过程文档不推送
 迁移文档.md

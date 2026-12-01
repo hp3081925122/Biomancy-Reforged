@@ -60,24 +60,25 @@ public class DecomposerMenu extends PlayerContainerMenu {
 	}
 
 	public float getCraftingProgressNormalized() {
-		if (decomposer.getStateData().timeForCompletion == 0) return 0f;
+		if (decomposer == null || decomposer.getStateData().timeForCompletion == 0) return 0f;
 		return Mth.clamp(decomposer.getStateData().timeElapsed / (float) decomposer.getStateData().timeForCompletion, 0f, 1f);
 	}
 
 	public float getFuelAmountNormalized() {
+		if (decomposer == null) return 0f;
 		return Mth.clamp((float) decomposer.getStateData().fuelHandler.getFuelAmount() / decomposer.getStateData().fuelHandler.getMaxFuelAmount(), 0f, 1f);
 	}
 
 	public int getFuelAmount() {
-		return decomposer.getStateData().fuelHandler.getFuelAmount();
+		return decomposer != null ? decomposer.getStateData().fuelHandler.getFuelAmount() : 0;
 	}
 
 	public int getMaxFuelAmount() {
-		return decomposer.getStateData().fuelHandler.getMaxFuelAmount();
+		return decomposer != null ? decomposer.getStateData().fuelHandler.getMaxFuelAmount() : 0;
 	}
 
 	public int getFuelCost() {
-		return decomposer.getStateData().getFuelCost();
+		return decomposer != null ? decomposer.getStateData().getFuelCost() : 0;
 	}
 
 	@Override

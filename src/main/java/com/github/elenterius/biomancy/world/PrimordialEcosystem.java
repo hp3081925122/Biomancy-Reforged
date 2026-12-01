@@ -19,7 +19,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.DirectionalPlaceContext;
@@ -61,7 +61,7 @@ public final class PrimordialEcosystem {
 		BlockPos pos = livingEntity.getOnPos().above();
 
 		float volume = MobUtil.getVolume(livingEntity);
-		float referenceVolume = MobUtil.getVolume(EntityType.PLAYER);
+		float referenceVolume = MobUtil.getVolume(EntityTypes.PLAYER);
 		float pct = volume / referenceVolume;
 
 		if (!PrimordialEcosystem.placeMalignantBlocks(level, pos, livingEntity.getRandom(), pct)) {

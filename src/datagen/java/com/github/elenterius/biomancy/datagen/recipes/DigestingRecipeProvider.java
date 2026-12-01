@@ -7,6 +7,7 @@ import com.github.elenterius.biomancy.datagen.recipes.builder.FinishedRecipeOutp
 import com.github.elenterius.biomancy.init.ModItems;
 import com.github.elenterius.biomancy.datagen.recipes.builder.FinishedRecipe;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.food.Foods;
@@ -71,7 +72,7 @@ public class DigestingRecipeProvider {
 		int seedNutrition = 1;
 		nutrientPasteRecipe(seedNutrition, Tags.Items.SEEDS).addCraftingTimeModifier(40).save(consumer);
 
-		nutrientPasteRecipe(1, ItemTags.SMALL_FLOWERS).addCraftingTimeModifier(-20).save(consumer);
+		nutrientPasteRecipe(1, BlockItemTags.SMALL_FLOWERS.item()).addCraftingTimeModifier(-20).save(consumer);
 		nutrientPasteRecipe(1, ItemTags.LEAVES).addCraftingTimeModifier(25).save(consumer);
 		nutrientPasteRecipe(1, ItemTags.SAPLINGS).addCraftingTimeModifier(15).save(consumer);
 

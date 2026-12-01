@@ -4,7 +4,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.resources.ResourceKey;
 import java.util.Optional;
 import com.github.elenterius.biomancy.entity.projectile.BaseProjectile;
-import com.google.common.collect.ImmutableSet;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Util;
 import net.minecraft.util.datafix.fixes.References;
 import net.minecraft.world.entity.EntityDimensions;
@@ -31,7 +32,7 @@ public class ProjectileEntityType<T extends BaseProjectile> extends EntityType<T
 
 	private ProjectileEntityType(
 			EntityType.EntityFactory<T> factory, boolean serialize, boolean summon,
-			boolean fireImmune, ImmutableSet<Block> immuneTo,
+			boolean fireImmune, TagKey<Block> immuneTo,
 			EntityDimensions dimensions,
 			int clientTrackingRange, int updateInterval, String descriptionId, Optional<ResourceKey<LootTable>> lootTable, FeatureFlagSet requiredFeatures,
 			final Predicate<EntityType<?>> velocityUpdateSupplier, final ToIntFunction<EntityType<?>> trackingRangeSupplier, final ToIntFunction<EntityType<?>> updateIntervalSupplier,
@@ -82,7 +83,7 @@ public class ProjectileEntityType<T extends BaseProjectile> extends EntityType<T
 		private ToIntFunction<EntityType<?>> updateIntervalSupplier = DEFAULT_UPDATE_INTERVAL_FUNC;
 
 		private boolean fireImmune;
-		private ImmutableSet<Block> immuneTo = ImmutableSet.of();
+		private TagKey<Block> immuneTo = BlockTags.DEFAULT_IMMUNE_TO;
 
 		private EntityDimensions dimensions = EntityDimensions.scalable(0.6F, 1.8F);
 
@@ -120,8 +121,8 @@ public class ProjectileEntityType<T extends BaseProjectile> extends EntityType<T
 			return this;
 		}
 
-		public Builder<T> immuneTo(Block... blocks) {
-			this.immuneTo = ImmutableSet.copyOf(blocks);
+		public Builder<T> immuneTo(TagKey<Block> immuneTo) {
+			this.immuneTo = immuneTo;
 			return this;
 		}
 

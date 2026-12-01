@@ -25,7 +25,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.state.properties.StructureMode;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -200,7 +200,7 @@ public final class ModCreativeModeTabs {
 							tag.putString("mode", StructureMode.LOAD.toString());
 							tag.putBoolean("showair", true);
 
-							BlockItemUtil.setBlockEntityData(stack, BlockEntityType.STRUCTURE_BLOCK, tag);
+							BlockItemUtil.setBlockEntityData(stack, BlockEntityTypes.STRUCTURE_BLOCK, tag);
 
 							output.accept(stack);
 						});

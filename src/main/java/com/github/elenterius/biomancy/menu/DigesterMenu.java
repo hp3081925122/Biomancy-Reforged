@@ -55,24 +55,25 @@ public class DigesterMenu extends PlayerContainerMenu {
 	}
 
 	public float getCraftingProgressNormalized() {
-		if (digester.getStateData().timeForCompletion == 0) return 0f;
+		if (digester == null || digester.getStateData().timeForCompletion == 0) return 0f;
 		return Mth.clamp(digester.getStateData().timeElapsed / (float) digester.getStateData().timeForCompletion, 0f, 1f);
 	}
 
 	public float getFuelAmountNormalized() {
+		if (digester == null) return 0f;
 		return Mth.clamp((float) digester.getStateData().fuelHandler.getFuelAmount() / digester.getStateData().fuelHandler.getMaxFuelAmount(), 0f, 1f);
 	}
 
 	public int getFuelAmount() {
-		return digester.getStateData().fuelHandler.getFuelAmount();
+		return digester != null ? digester.getStateData().fuelHandler.getFuelAmount() : 0;
 	}
 
 	public int getMaxFuelAmount() {
-		return digester.getStateData().fuelHandler.getMaxFuelAmount();
+		return digester != null ? digester.getStateData().fuelHandler.getMaxFuelAmount() : 0;
 	}
 
 	public int getFuelCost() {
-		return digester.getStateData().getFuelCost();
+		return digester != null ? digester.getStateData().getFuelCost() : 0;
 	}
 
 	@Override

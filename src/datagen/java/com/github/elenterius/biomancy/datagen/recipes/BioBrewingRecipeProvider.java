@@ -3,6 +3,7 @@ package com.github.elenterius.biomancy.datagen.recipes;
 import com.github.elenterius.biomancy.datagen.recipes.builder.BioBrewingRecipeBuilder;
 import com.github.elenterius.biomancy.init.ModItems;
 import com.github.elenterius.biomancy.datagen.recipes.builder.FinishedRecipe;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 
@@ -96,7 +97,7 @@ public class BioBrewingRecipeProvider {
 
 		BioBrewingRecipeBuilder.create(ModItems.BREEDING_STIMULANT.get())
 				.addIngredient(ModItems.NUTRIENT_PASTE.get())
-				.addIngredient(ItemTags.FLOWERS)
+				.addIngredient(BlockItemTags.FLOWERS.item())
 				.addIngredient(ModItems.HORMONE_SECRETION.get())
 				.addIngredient(Items.COCOA_BEANS)
 				.setReactant(ModItems.GENETIC_COMPOUND.get())

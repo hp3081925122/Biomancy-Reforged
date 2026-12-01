@@ -10,7 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.skeleton.WitherSkeleton;
 import net.minecraft.world.entity.monster.zombie.ZombieVillager;
@@ -32,12 +32,12 @@ public class CleansingSerum extends BasicSerum {
 		clearAbsorption(target);
 
 		if (target instanceof ZombieVillager) {
-			if (EventHooks.canLivingConvert(target, EntityType.VILLAGER, timer -> {})) {
+			if (EventHooks.canLivingConvert(target, EntityTypes.VILLAGER, timer -> {})) {
 				((ZombieVillagerMixinAccessor) target).biomancy$cureZombie((ServerLevel) target.level());
 			}
 		}
 		else if (target instanceof WitherSkeleton skeleton) {
-			MobUtil.convertMobTo((ServerLevel) target.level(), skeleton, EntityType.SKELETON);
+			MobUtil.convertMobTo((ServerLevel) target.level(), skeleton, EntityTypes.SKELETON);
 		}
 
 		if (target instanceof AgeableMob ageableMob) {

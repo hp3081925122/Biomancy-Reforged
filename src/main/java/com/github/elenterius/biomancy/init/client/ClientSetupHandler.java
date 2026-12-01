@@ -206,7 +206,7 @@ public final class ClientSetupHandler {
 	@SubscribeEvent
 	public static void onRecipesReceived(final RecipesReceivedEvent event) {
 		RecipeMaps.setClientRecipeMap(event.getRecipeMap());
-		if (Minecraft.getInstance().screen instanceof BioForgeScreen screen) screen.onRecipeBookUpdated();
+		if (Minecraft.getInstance().gui.screen() instanceof BioForgeScreen screen) screen.onRecipeBookUpdated();
 	}
 
 	@SubscribeEvent

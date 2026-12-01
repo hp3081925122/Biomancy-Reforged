@@ -10,8 +10,10 @@ import com.github.elenterius.biomancy.block.membrane.BiometricMembraneBlockEntit
 import com.github.elenterius.biomancy.init.ModItems;
 import com.github.elenterius.biomancy.init.ModRecipes;
 import com.github.elenterius.biomancy.item.EssenceItem;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.ItemStack;
@@ -98,7 +100,8 @@ public class BiometricMembraneRecipe extends CustomRecipe {
 		CompoundTag compoundTag = BlockItemUtil.getBlockEntityData(membrane);
 		CompoundTag tag = compoundTag != null ? compoundTag.getCompoundOrEmpty(BiometricMembraneBlockEntity.MEMBRANE_KEY) : new CompoundTag();
 
-		EntityType<?> entityType = EntityType.byString(tag.getStringOr(BiometricMembraneBlockEntity.ENTITY_TYPE_KEY, "")).orElse(null);
+		Identifier entityTypeId = Identifier.tryParse(tag.getStringOr(BiometricMembraneBlockEntity.ENTITY_TYPE_KEY, ""));
+		EntityType<?> entityType = entityTypeId != null ? BuiltInRegistries.ENTITY_TYPE.getOptional(entityTypeId).orElse(null) : null;
 		UUID entityUUID = tag.read(BiometricMembraneBlockEntity.ENTITY_UUID_KEY, UUIDUtil.CODEC).isPresent() ? tag.read(BiometricMembraneBlockEntity.ENTITY_UUID_KEY, UUIDUtil.CODEC).orElseThrow() : null;
 		int[] entityColors = tag.getIntArray(BiometricMembraneBlockEntity.ENTITY_COLORS_KEY).isPresent() ? tag.getIntArray(BiometricMembraneBlockEntity.ENTITY_COLORS_KEY).orElseThrow() : BiometricMembraneBlockEntity.DEFAULT_COLORS;
 		boolean isInverted = tag.getBooleanOr(BiometricMembraneBlockEntity.IS_INVERTED_KEY, false);

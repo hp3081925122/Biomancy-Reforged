@@ -13,6 +13,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BoneMealItem;
@@ -207,7 +208,7 @@ public class FertilizerItem extends SimpleItem {
 
 		final BlockState prevState = state;
 
-		if (state.is(BlockTags.SAPLINGS) && state.hasProperty(BlockStateProperties.STAGE)) {
+		if (state.is(BlockItemTags.SAPLINGS.block()) && state.hasProperty(BlockStateProperties.STAGE)) {
 			state = state.setValue(BlockStateProperties.STAGE, 1);
 		}
 

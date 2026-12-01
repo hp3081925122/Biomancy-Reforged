@@ -18,8 +18,8 @@ public class BloomberryItem extends SimpleItem {
 
 	private static void applyPotion(ServerLevel level, LivingEntity livingEntity, Potion potion) {
 		for (MobEffectInstance effectInstance : potion.getEffects()) {
-			if (effectInstance.getEffect().value().isInstantenous()) {
-				effectInstance.getEffect().value().applyInstantenousEffect(level, livingEntity, livingEntity, livingEntity, effectInstance.getAmplifier(), 1);
+			if (effectInstance.getEffect().value().isInstantaneous()) {
+				effectInstance.getEffect().value().applyInstantaneousEffect(level, livingEntity, livingEntity, livingEntity, effectInstance.getAmplifier(), 1);
 			}
 			else {
 				livingEntity.addEffect(new MobEffectInstance(effectInstance));

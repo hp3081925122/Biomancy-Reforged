@@ -15,8 +15,8 @@ import com.github.elenterius.biomancy.datagen.recipes.builder.WorkbenchRecipeBui
 import com.github.elenterius.biomancy.init.ModItems;
 import com.github.elenterius.biomancy.init.tags.ModItemTags;
 import com.github.elenterius.biomancy.item.SimpleBlockItem;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.criterion.InventoryChangeTrigger;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
@@ -173,7 +173,7 @@ public class VanillaRecipeProvider {
 				.requires(ModItems.GELLING_AGENT.get(), 1)
 				.requires(ModItems.BILE.get(), 2)
 				.requires(ModItems.REGENERATIVE_FLUID.get(), 3)
-				.requires(Items.LIME_DYE, 1)
+				.requires(Items.DYE.lime(), 1)
 				.unlockedBy(ModItems.GELLING_AGENT.get())
 				.save(consumer);
 
@@ -182,7 +182,7 @@ public class VanillaRecipeProvider {
 				.requires(ModItems.BILE.get(), 2)
 				.requires(ModItems.NUTRIENTS.get(), 1)
 				.requires(Items.SUGAR, 2)
-				.requires(Items.YELLOW_DYE, 1)
+				.requires(Items.DYE.yellow(), 1)
 				.requires(Items.GLASS_BOTTLE, 1)
 				.unlockedBy(ModItems.GELLING_AGENT.get())
 				.save(consumer);
@@ -262,7 +262,7 @@ public class VanillaRecipeProvider {
 				.unlockedBy(ModItems.MOB_FANG.get())
 				.save(consumer);
 
-		WorkbenchRecipeBuilder.shapeless(RecipeCategory.MISC, Items.GRAY_DYE, 4)
+		WorkbenchRecipeBuilder.shapeless(RecipeCategory.MISC, Items.DYE.gray(), 4)
 				.requires(ModItems.MOB_CLAW.get())
 				.unlockedBy(ModItems.MOB_CLAW.get())
 				.save(consumer);

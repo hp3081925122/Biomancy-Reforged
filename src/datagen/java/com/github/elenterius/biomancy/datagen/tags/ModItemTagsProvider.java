@@ -16,6 +16,7 @@ import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -210,10 +211,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 	}
 
 	private void addMinecraftTags() {
-		createTag(ItemTags.DOORS)
+		createTag(BlockItemTags.DOORS.item())
 				.add(ModItems.FLESH_DOOR.get(), ModItems.FULL_FLESH_DOOR.get());
 
-		createTag(ItemTags.TRAPDOORS)
+		createTag(BlockItemTags.TRAPDOORS.item())
 				.add(ModItems.FLESH_IRIS_DOOR.get());
 
 		createTag(ItemTags.MEAT)

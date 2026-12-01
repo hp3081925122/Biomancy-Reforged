@@ -9,6 +9,7 @@ import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.storage.loot.LootTable;
 
@@ -28,7 +29,7 @@ public abstract class DespoilLootProvider implements LootTableSubProvider {
 	}
 
 	protected boolean canHaveLootTable(EntityType<?> entityType) {
-		return entityType == EntityType.PLAYER || entityType == EntityType.VILLAGER || entityType.getCategory() != MobCategory.MISC;
+		return entityType == EntityTypes.PLAYER || entityType == EntityTypes.VILLAGER || entityType.getCategory() != MobCategory.MISC;
 	}
 
 	protected void add(EntityType<?> entityType, LootTable.Builder builder) {

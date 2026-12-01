@@ -55,9 +55,9 @@ public final class ScreenOverlays {
 
 		if (minecraft.player == null) return;
 		if (minecraft.player.isSpectator()) return;
-		if (minecraft.options.hideGui) return;
+		if (minecraft.gui.hud.isHidden()) return;
 
-		Camera camera = minecraft.gameRenderer.getMainCamera();
+		Camera camera = minecraft.gameRenderer.mainCamera();
 		Block block = camera.getBlockAtCamera().getBlock();
 
 		if (block instanceof WaterGelBlock) {
@@ -75,7 +75,7 @@ public final class ScreenOverlays {
 
 		if (minecraft.player == null || minecraft.level == null) return;
 		if (!minecraft.player.hasEffect(ModMobEffects.FRENZY)) return;
-		if (minecraft.options.hideGui) return;
+		if (minecraft.gui.hud.isHidden()) return;
 
 		guiGraphics.pose().pushMatrix();
 
@@ -95,7 +95,7 @@ public final class ScreenOverlays {
 
 	public static final GuiLayer GUN_OVERLAY = layer((poseStack, partialTicks, screenWidth, screenHeight) -> {
 		Minecraft minecraft = Minecraft.getInstance();
-		if (!minecraft.options.hideGui && minecraft.player != null) {
+		if (!minecraft.gui.hud.isHidden() && minecraft.player != null) {
 			ItemStack itemStack = minecraft.player.getMainHandItem();
 			if (itemStack.isEmpty() || !(itemStack.getItem() instanceof Gun<?> gun)) return;
 
@@ -105,7 +105,7 @@ public final class ScreenOverlays {
 
 	public static final GuiLayer INJECTOR_OVERLAY = layer((guiGraphics, partialTicks, screenWidth, screenHeight) -> {
 		Minecraft minecraft = Minecraft.getInstance();
-		if (!minecraft.options.hideGui && minecraft.player != null) {
+		if (!minecraft.gui.hud.isHidden() && minecraft.player != null) {
 			ItemStack itemStack = minecraft.player.getMainHandItem();
 			if (itemStack.isEmpty() || !(itemStack.getItem() instanceof InjectorItem injector)) return;
 
@@ -115,7 +115,7 @@ public final class ScreenOverlays {
 
 	public static final GuiLayer CHARGE_BAR_OVERLAY = layer((guiGraphics, partialTicks, screenWidth, screenHeight) -> {
 		Minecraft minecraft = Minecraft.getInstance();
-		if (!minecraft.options.hideGui && minecraft.player != null) {
+		if (!minecraft.gui.hud.isHidden() && minecraft.player != null) {
 			ItemStack stack = minecraft.player.getMainHandItem();
 			if (stack.isEmpty()) return;
 
@@ -139,7 +139,7 @@ public final class ScreenOverlays {
 		Minecraft minecraft = Minecraft.getInstance();
 
 		if (minecraft.player == null || minecraft.level == null) return;
-		if (minecraft.options.hideGui) return;
+		if (minecraft.gui.hud.isHidden()) return;
 		if (!GuiUtil.isFirstPersonView()) return;
 
 		BlockHitResult blockHitResult = getBlockHitResult(minecraft);

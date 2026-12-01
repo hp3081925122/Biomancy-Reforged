@@ -18,6 +18,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -87,7 +88,7 @@ public class EssenceItem extends Item implements ItemTooltipStyleProvider {
 	}
 
 	public static int[] getEssenceColors(EntityType<?> entityType, @Nullable UUID entityUUID, int tier) {
-		if (entityType == EntityType.PLAYER && entityUUID != null && tier >= 3) {
+		if (entityType == EntityTypes.PLAYER && entityUUID != null && tier >= 3) {
 			return getEssenceColors(entityUUID);
 		}
 		return getEssenceColors(entityType);
@@ -100,7 +101,7 @@ public class EssenceItem extends Item implements ItemTooltipStyleProvider {
 	}
 
 	public static int[] getEssenceColors(EntityType<?> entityType) {
-		if (entityType == EntityType.PLAYER) {
+		if (entityType == EntityTypes.PLAYER) {
 			return new int[]{0x00AFAF, 0x463AA5};
 		}
 
@@ -133,7 +134,7 @@ public class EssenceItem extends Item implements ItemTooltipStyleProvider {
 	}
 
 	public boolean setEssenceData(ItemStack stack, int tier, EntityType<?> entityType, @Nullable UUID entityUUID, int[] colors, @Nullable CompoundTag mobSounds) {
-		if (entityType != EntityType.PLAYER && !entityType.canSerialize()) return false;
+		if (entityType != EntityTypes.PLAYER && !entityType.canSerialize()) return false;
 
 		Identifier entityTypeId = EntityType.getKey(entityType);
 
@@ -196,7 +197,7 @@ public class EssenceItem extends Item implements ItemTooltipStyleProvider {
 
 			UUID entityUUID = essenceData.entityUUID().get();
 
-			if (essenceData.name().equals(EntityType.PLAYER.getDescriptionId()) && essenceData.playerName().isPresent()) {
+			if (essenceData.name().equals(EntityTypes.PLAYER.getDescriptionId()) && essenceData.playerName().isPresent()) {
 				String name = essenceData.playerName().get();
 				tooltip.accept(ComponentUtil.literal("Player: " + name).withStyle(ChatFormatting.GRAY));
 			}

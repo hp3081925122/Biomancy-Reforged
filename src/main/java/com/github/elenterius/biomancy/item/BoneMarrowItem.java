@@ -2,7 +2,7 @@ package com.github.elenterius.biomancy.item;
 
 import net.minecraft.world.InteractionResult;
 import com.github.elenterius.biomancy.init.ModSoundEvents;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.stats.Stats;

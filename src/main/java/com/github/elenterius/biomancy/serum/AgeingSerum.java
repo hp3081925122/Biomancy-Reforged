@@ -5,7 +5,7 @@ import com.github.elenterius.biomancy.util.MobUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.frog.Tadpole;
@@ -46,7 +46,7 @@ public class AgeingSerum extends BasicSerum {
 	}
 
 	private void convertToElderGuardian(ServerLevel level, Guardian guardian) {
-		MobUtil.convertMobTo(level, guardian, EntityType.ELDER_GUARDIAN, true, (oldGuardian, elderGuardian) -> {
+		MobUtil.convertMobTo(level, guardian, EntityTypes.ELDER_GUARDIAN, true, (oldGuardian, elderGuardian) -> {
 			if (!oldGuardian.isSilent()) {
 				level.levelEvent(null, LevelEvent.SOUND_ZOMBIE_INFECTED, oldGuardian.blockPosition(), 0);
 			}

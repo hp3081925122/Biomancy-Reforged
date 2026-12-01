@@ -245,8 +245,8 @@ public class GasCloud extends Entity implements TraceableEntity, DebugInfo.Entit
 				reapplyCooldowns.put(livingEntity, tickCount + effectReapplyCooldown);
 
 				for (MobEffectInstance effectInstance : effects) {
-					if (effectInstance.getEffect().value().isInstantenous()) {
-						effectInstance.getEffect().value().applyInstantenousEffect(serverLevel, this, getOwner(), livingEntity, effectInstance.getAmplifier(), 0.5d);
+					if (effectInstance.getEffect().value().isInstantaneous()) {
+						effectInstance.getEffect().value().applyInstantaneousEffect(serverLevel, this, getOwner(), livingEntity, effectInstance.getAmplifier(), 0.5d);
 					}
 					else {
 						livingEntity.addEffect(new MobEffectInstance(effectInstance), this);

@@ -8,8 +8,10 @@ import com.github.elenterius.biomancy.block.base.SimpleSyncedBlockEntity;
 import com.github.elenterius.biomancy.init.ModBlockEntities;
 import com.github.elenterius.biomancy.item.EssenceItem;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -131,7 +133,8 @@ public class BiometricMembraneBlockEntity extends SimpleSyncedBlockEntity implem
 
 		CompoundTag tag = input.read(MEMBRANE_KEY, CompoundTag.CODEC).orElseGet(CompoundTag::new);
 
-		entityType = EntityType.byString(tag.getStringOr(ENTITY_TYPE_KEY, "")).orElse(null);
+		Identifier entityTypeId = Identifier.tryParse(tag.getStringOr(ENTITY_TYPE_KEY, ""));
+		entityType = entityTypeId != null ? BuiltInRegistries.ENTITY_TYPE.getOptional(entityTypeId).orElse(null) : null;
 		entityUUID = tag.read(ENTITY_UUID_KEY, UUIDUtil.CODEC).isPresent() ? tag.read(ENTITY_UUID_KEY, UUIDUtil.CODEC).orElseThrow() : null;
 		entityColors = tag.getIntArray(ENTITY_COLORS_KEY).isPresent() ? tag.getIntArray(ENTITY_COLORS_KEY).orElseThrow() : DEFAULT_COLORS;
 		isInverted = tag.getBooleanOr(IS_INVERTED_KEY, false);

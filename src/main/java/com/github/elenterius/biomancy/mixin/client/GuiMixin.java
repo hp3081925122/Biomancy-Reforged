@@ -6,8 +6,8 @@ import com.github.elenterius.biomancy.item.CrosshairProvider;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.Hud;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -16,7 +16,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Gui.class)
+// 26.2 将准星与饥饿值渲染拆分至 Hud 类
+@Mixin(Hud.class)
 public class GuiMixin {
 
 	@Inject(method = "extractCrosshair", at = @At(value = "HEAD"), cancellable = true)

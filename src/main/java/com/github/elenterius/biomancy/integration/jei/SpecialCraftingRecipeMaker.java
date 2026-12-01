@@ -18,6 +18,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
@@ -105,7 +106,7 @@ public final class SpecialCraftingRecipeMaker {
 	private static ItemStack createUniquePlayerEssence(UUID entityUUID, String playerName) {
 		ItemStack stack = ModItems.ESSENCE.get().getDefaultInstance();
 
-		EntityType<?> entityType = EntityType.PLAYER;
+		EntityType<?> entityType = EntityTypes.PLAYER;
 		int[] colors = EssenceItem.getEssenceColors(entityUUID);
 
 		List<Integer> colorList = Arrays.stream(colors).boxed().toList();
@@ -121,12 +122,12 @@ public final class SpecialCraftingRecipeMaker {
 		String playerName = "jeb_";
 
 		Stream<RecipeHolder<CraftingRecipe>[]> recipePairs = Stream.of(
-				createRecipePair(EntityType.PIG, false, null),
-				createRecipePair(EntityType.PIG, true, null),
-				createRecipePair(EntityType.PIG, false, pigUUID),
-				createRecipePair(EntityType.PIG, true, pigUUID),
-				createRecipePair(EntityType.PLAYER, false, null),
-				createRecipePair(EntityType.PLAYER, true, null),
+				createRecipePair(EntityTypes.PIG, false, null),
+				createRecipePair(EntityTypes.PIG, true, null),
+				createRecipePair(EntityTypes.PIG, false, pigUUID),
+				createRecipePair(EntityTypes.PIG, true, pigUUID),
+				createRecipePair(EntityTypes.PLAYER, false, null),
+				createRecipePair(EntityTypes.PLAYER, true, null),
 				createUniquePlayerRecipePair(false, playerUUID, playerName),
 				createUniquePlayerRecipePair(true, playerUUID, playerName)
 		);
@@ -136,7 +137,7 @@ public final class SpecialCraftingRecipeMaker {
 
 	private static RecipeHolder<CraftingRecipe>[] createUniquePlayerRecipePair(boolean isInverted, UUID playerUUID, String playerName) {
 		Ingredient ingredient = DataComponentIngredient.of(false, createUniquePlayerEssence(playerUUID, playerName));
-		return createRecipePair(EntityType.PLAYER, isInverted, playerUUID, 3, ingredient);
+		return createRecipePair(EntityTypes.PLAYER, isInverted, playerUUID, 3, ingredient);
 	}
 
 	private static RecipeHolder<CraftingRecipe>[] createRecipePair(EntityType<?> entityType, boolean isInverted, @Nullable UUID entityUUID) {

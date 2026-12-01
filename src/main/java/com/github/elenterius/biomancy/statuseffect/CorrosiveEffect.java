@@ -8,7 +8,7 @@ import com.github.elenterius.biomancy.util.CombatUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.equine.SkeletonHorse;
 import net.minecraft.world.entity.animal.equine.ZombieHorse;
@@ -58,8 +58,8 @@ public class CorrosiveEffect extends StatusEffect {
 	}
 
 	private boolean convertZombieToSkeleton(ServerLevel level, LivingEntity livingEntity) {
-		if (livingEntity instanceof Zombie zombie && EventHooks.canLivingConvert(zombie, EntityType.SKELETON, timer -> {})) {
-			Skeleton skeleton = zombie.convertTo(EntityType.SKELETON, ConversionParams.single(zombie, true, true), converted -> {});
+		if (livingEntity instanceof Zombie zombie && EventHooks.canLivingConvert(zombie, EntityTypes.SKELETON, timer -> {})) {
+			Skeleton skeleton = zombie.convertTo(EntityTypes.SKELETON, ConversionParams.single(zombie, true, true), converted -> {});
 			if (skeleton != null) {
 				skeleton.invulnerableTime = 60;
 				EventHooks.onLivingConvert(zombie, skeleton);
@@ -69,8 +69,8 @@ public class CorrosiveEffect extends StatusEffect {
 				return true;
 			}
 		}
-		else if (livingEntity instanceof ZombieHorse zombieHorse && EventHooks.canLivingConvert(zombieHorse, EntityType.SKELETON_HORSE, timer -> {})) {
-			SkeletonHorse horse = zombieHorse.convertTo(EntityType.SKELETON_HORSE, ConversionParams.single(zombieHorse, true, true), converted -> {});
+		else if (livingEntity instanceof ZombieHorse zombieHorse && EventHooks.canLivingConvert(zombieHorse, EntityTypes.SKELETON_HORSE, timer -> {})) {
+			SkeletonHorse horse = zombieHorse.convertTo(EntityTypes.SKELETON_HORSE, ConversionParams.single(zombieHorse, true, true), converted -> {});
 			if (horse != null) {
 				horse.invulnerableTime = 60;
 				((AbstractHorseAccessor) horse).biomancy$setOwnerReference(zombieHorse.getOwnerReference());

@@ -6,9 +6,8 @@ import com.github.elenterius.biomancy.block.property.DirectionalSlabType;
 import com.github.elenterius.biomancy.init.client.ModRenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.QuadInstance;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
@@ -81,9 +80,7 @@ public final class RenderHighlightHandler {
 	private record BlockPreviewRenderer(BlockPos pos, List<BakedQuad> quads) implements CustomBlockOutlineRenderer {
 
 		@Override
-		public boolean render(BlockOutlineRenderState renderState, MultiBufferSource.BufferSource buffer, PoseStack poseStack, boolean translucentPass, LevelRenderState levelRenderState) {
-			if (!translucentPass) return false;
-
+		public boolean render(BlockOutlineRenderState renderState, SubmitNodeCollector submitNodeCollector, PoseStack poseStack, LevelRenderState levelRenderState) {
 			Vec3 cameraPos = levelRenderState.cameraRenderState.pos;
 			QuadInstance instance = new QuadInstance();
 			instance.setColor(PREVIEW_COLOR);
@@ -92,11 +89,11 @@ public final class RenderHighlightHandler {
 
 			poseStack.pushPose();
 			poseStack.translate(pos.getX() - cameraPos.x, pos.getY() - cameraPos.y, pos.getZ() - cameraPos.z);
-			VertexConsumer consumer = buffer.getBuffer(ModRenderTypes.blockPreview());
-			PoseStack.Pose pose = poseStack.last();
-			for (BakedQuad quad : quads) {
-				consumer.putBakedQuad(pose, quad, instance);
-			}
+			submitNodeCollector.submitCustomGeometry(poseStack, ModRenderTypes.blockPreview(), (pose, consumer) -> {
+				for (BakedQuad quad : quads) {
+					consumer.putBakedQuad(pose, quad, instance);
+				}
+			});
 			poseStack.popPose();
 			return false;
 		}

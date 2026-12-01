@@ -11,6 +11,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.*;
@@ -67,20 +68,20 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 				.add(Blocks.BROWN_MUSHROOM, Blocks.BROWN_MUSHROOM_BLOCK, Blocks.RED_MUSHROOM, Blocks.RED_MUSHROOM_BLOCK, Blocks.MUSHROOM_STEM)
 				.addTag(BlockTags.FLOWERS);
 
-		tag(ModBlockTags.ALLOW_VEINS_TO_ATTACH)
+		enhancedTag(ModBlockTags.ALLOW_VEINS_TO_ATTACH)
 				.add(Blocks.DIRT_PATH, Blocks.FARMLAND, Blocks.VINE);
 
-		tag(ModBlockTags.DISALLOW_VEINS_TO_ATTACH).add(
+		enhancedTag(ModBlockTags.DISALLOW_VEINS_TO_ATTACH).add(
 				ModBlocks.PRIMAL_BLOOM.get(),
 				ModBlocks.PRIMAL_PERMEABLE_MEMBRANE.get()
 		);
 
-		tag(ModBlockTags.ACID_DESTRUCTIBLE)
+		enhancedTag(ModBlockTags.ACID_DESTRUCTIBLE)
 				.addTag(BlockTags.LEAVES)
 				.add(Blocks.MOSS_BLOCK, Blocks.MOSS_CARPET, Blocks.VINE)
 				.addTag(BlockTags.FLOWERS);
 
-		tag(ModBlockTags.DECAY_DESTRUCTIBLE)
+		enhancedTag(ModBlockTags.DECAY_DESTRUCTIBLE)
 				.add(
 						ModBlocks.MALIGNANT_FLESH_VEINS.get(),
 						ModBlocks.MALIGNANT_FLESH.get(),
@@ -110,7 +111,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 						ModBlocks.POROUS_PRIMAL_FLESH_WALL.get()
 				)
 				.addTag(BlockTags.LEAVES)
-				.addTag(BlockTags.SAPLINGS)
+				.addTag(BlockItemTags.SAPLINGS.block())
 				.addTag(BlockTags.FLOWERS)
 				.addTag(BlockTags.CROPS)
 				.addTag(BlockTags.CAVE_VINES)
@@ -124,7 +125,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 				.add(Blocks.SEAGRASS, Blocks.TALL_SEAGRASS)
 				.add(Blocks.CHORUS_PLANT, Blocks.CHORUS_FLOWER);
 
-		tag(ModBlockTags.LAVA_DESTRUCTIBLE).add(
+		enhancedTag(ModBlockTags.LAVA_DESTRUCTIBLE).add(
 				ModBlocks.MALIGNANT_FLESH_VEINS.get(),
 				ModBlocks.MALIGNANT_FLESH_SLAB.get(),
 				ModBlocks.MALIGNANT_FLESH_STAIRS.get(),
@@ -134,44 +135,44 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 				ModBlocks.PRIMAL_PERMEABLE_MEMBRANE_PANE.get()
 		);
 
-		tag(ModBlockTags.ALLOW_GAS_TO_PASS_THROUGH)
+		enhancedTag(ModBlockTags.ALLOW_GAS_TO_PASS_THROUGH)
 				.addTag(BlockTags.LEAVES)
 				.addTag(BlockTags.FENCES)
 				.addTag(BlockTags.FENCE_GATES)
 				.addTag(BlockTags.ANVIL)
 				.add(Blocks.BELL);
 
-		tag(BlockTags.DOORS).add(ModBlocks.FLESH_DOOR.get()).add(ModBlocks.FULL_FLESH_DOOR.get());
-		tag(BlockTags.TRAPDOORS).add(ModBlocks.FLESH_IRIS_DOOR.get());
+		enhancedTag(BlockTags.DOORS).add(ModBlocks.FLESH_DOOR.get()).add(ModBlocks.FULL_FLESH_DOOR.get());
+		enhancedTag(BlockTags.TRAPDOORS).add(ModBlocks.FLESH_IRIS_DOOR.get());
 
-		tag(Tags.Blocks.CHESTS).add(ModBlocks.FLESHKIN_CHEST.get());
+		enhancedTag(Tags.Blocks.CHESTS).add(ModBlocks.FLESHKIN_CHEST.get());
 
-		tag(ModBlockTags.FLESHY_FENCES).add(ModBlocks.FLESH_FENCE.get());
-		tag(BlockTags.FENCES).addTag(ModBlockTags.FLESHY_FENCES);
-		tag(BlockTags.FENCE_GATES).add(ModBlocks.FLESH_FENCE_GATE.get());
+		enhancedTag(ModBlockTags.FLESHY_FENCES).add(ModBlocks.FLESH_FENCE.get());
+		enhancedTag(BlockTags.FENCES).addTag(ModBlockTags.FLESHY_FENCES);
+		enhancedTag(BlockTags.FENCE_GATES).add(ModBlocks.FLESH_FENCE_GATE.get());
 
-		TagAppender<Block, Block> wallsTag = tag(BlockTags.WALLS);
+		EnhancedTagAppender<Block> wallsTag = enhancedTag(BlockTags.WALLS);
 		ModBlocks.BLOCKS.getEntries().stream().map(DeferredHolder::get).filter(WallBlock.class::isInstance).forEach(wallsTag::add);
 
-		TagAppender<Block, Block> stairsTag = tag(BlockTags.STAIRS);
+		EnhancedTagAppender<Block> stairsTag = enhancedTag(BlockTags.STAIRS);
 		ModBlocks.BLOCKS.getEntries().stream().map(DeferredHolder::get).filter(StairBlock.class::isInstance).forEach(stairsTag::add);
 
-		tag(BlockTags.PRESSURE_PLATES).add(ModBlocks.FLESHKIN_PRESSURE_PLATE.get());
+		enhancedTag(BlockTags.PRESSURE_PLATES).add(ModBlocks.FLESHKIN_PRESSURE_PLATE.get());
 
-		tag(BlockTags.CLIMBABLE).add(ModBlocks.FLESH_LADDER.get());
+		enhancedTag(BlockTags.CLIMBABLE).add(ModBlocks.FLESH_LADDER.get());
 
-		TagAppender<Block, Block> slabsTag = tag(BlockTags.SLABS);
+		EnhancedTagAppender<Block> slabsTag = enhancedTag(BlockTags.SLABS);
 		ModBlocks.BLOCKS.getEntries().stream().map(DeferredHolder::get).filter(block -> block instanceof DirectionalSlabBlock || block instanceof SlabBlock).forEach(slabsTag::add);
 
-		TagAppender<Block, Block> impermeableTag = tag(BlockTags.IMPERMEABLE);
+		EnhancedTagAppender<Block> impermeableTag = enhancedTag(BlockTags.IMPERMEABLE);
 		ModBlocks.BLOCKS.getEntries().stream().map(DeferredHolder::get).filter(Membrane.class::isInstance).forEach(impermeableTag::add);
 	}
 
 	private void addMineableWithToolTags() {
-		tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ACID_CAULDRON.get(), ModBlocks.PRIMAL_BONE.get());
-		tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.WATER_GEL_BLOCK.get());
+		enhancedTag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ACID_CAULDRON.get(), ModBlocks.PRIMAL_BONE.get());
+		enhancedTag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.WATER_GEL_BLOCK.get());
 
-		TagAppender<Block, Block> hoeTag = tag(BlockTags.MINEABLE_WITH_HOE);
+		EnhancedTagAppender<Block> hoeTag = enhancedTag(BlockTags.MINEABLE_WITH_HOE);
 
 		Set<Block> notMineableWithHoe = Set.of(
 				ModBlocks.ACID_CAULDRON.get(), ModBlocks.ACID_FLUID_BLOCK.get(), ModBlocks.ACID_SPLATTER.get(), ModBlocks.VOLATILE_SPLATTER.get(),
@@ -186,19 +187,19 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 	private void addCreateTags() {
 		String modId = "create";
 
-		tag(tagKey(modId, "movable_empty_collider")).add(
+		enhancedTag(tagKey(modId, "movable_empty_collider")).add(
 				ModBlocks.FLESH_DOOR.get(),
 				ModBlocks.FLESH_IRIS_DOOR.get()
 		);
 
-		TagAppender<Block, Block> windmillSailsTag = tag(tagKey(modId, "windmill_sails"));
+		EnhancedTagAppender<Block> windmillSailsTag = enhancedTag(tagKey(modId, "windmill_sails"));
 		ModBlocks.BLOCKS.getEntries().stream().map(DeferredHolder::get).filter(Membrane.class::isInstance).forEach(windmillSailsTag::add);
 	}
 
 	private void addQuarkTags() {
 		String modId = "quark";
 
-		TagAppender<Block, Block> nonDoubleDoorTag = tag(tagKey(modId, "non_double_door"));
+		EnhancedTagAppender<Block> nonDoubleDoorTag = enhancedTag(tagKey(modId, "non_double_door"));
 		Predicate<Block> predicate = block -> block instanceof FleshDoorBlock || block instanceof FullFleshDoorBlock;
 		ModBlocks.BLOCKS.getEntries().stream().map(DeferredHolder::get).filter(predicate).forEach(nonDoubleDoorTag::add);
 	}

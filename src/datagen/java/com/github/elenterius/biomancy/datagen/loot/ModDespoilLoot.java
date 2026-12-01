@@ -6,6 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -29,52 +30,52 @@ import java.util.function.Predicate;
 public class ModDespoilLoot extends DespoilLootProvider {
 
 	protected static final Set<EntityType<?>> BONE_MARROW_MOBS = Set.of(
-			EntityType.SKELETON_HORSE, EntityType.SKELETON, EntityType.STRAY,
-			EntityType.WARDEN
+			EntityTypes.SKELETON_HORSE, EntityTypes.SKELETON, EntityTypes.STRAY,
+			EntityTypes.WARDEN
 	);
 
 	protected static final Set<EntityType<?>> WITHERED_BONE_MARROW_MOBS = Set.of(
-			EntityType.WITHER_SKELETON, EntityType.WITHER
+			EntityTypes.WITHER_SKELETON, EntityTypes.WITHER
 	);
 
 	protected static final Set<EntityType<?>> TOXIC_MOBS = Set.of(
-			EntityType.CAVE_SPIDER,
-			EntityType.PUFFERFISH,
-			EntityType.BEE
+			EntityTypes.CAVE_SPIDER,
+			EntityTypes.PUFFERFISH,
+			EntityTypes.BEE
 	);
 
 	protected static final Set<EntityType<?>> VOLATILE_MOBS = Set.of(
-			EntityType.CREEPER,
-			EntityType.GHAST, EntityType.BLAZE,
-			EntityType.WITHER, EntityType.ENDER_DRAGON
+			EntityTypes.CREEPER,
+			EntityTypes.GHAST, EntityTypes.BLAZE,
+			EntityTypes.WITHER, EntityTypes.ENDER_DRAGON
 	);
 
 	protected static final Set<EntityType<?>> SHARP_CLAW_MOBS = Set.of(
-			EntityType.BAT, EntityType.PARROT,
-			EntityType.CAT, EntityType.OCELOT,
-			EntityType.WOLF, EntityType.FOX,
-			EntityType.POLAR_BEAR, EntityType.PANDA,
-			EntityType.ENDER_DRAGON
+			EntityTypes.BAT, EntityTypes.PARROT,
+			EntityTypes.CAT, EntityTypes.OCELOT,
+			EntityTypes.WOLF, EntityTypes.FOX,
+			EntityTypes.POLAR_BEAR, EntityTypes.PANDA,
+			EntityTypes.ENDER_DRAGON
 	);
 
 	protected static final Set<EntityType<?>> SHARP_FANG_MOBS = Set.of(
-			EntityType.BAT,
-			EntityType.CAT, EntityType.OCELOT,
-			EntityType.WOLF, EntityType.FOX,
-			EntityType.POLAR_BEAR, EntityType.PANDA,
-			EntityType.HOGLIN, EntityType.ZOGLIN,
-			EntityType.ENDER_DRAGON
+			EntityTypes.BAT,
+			EntityTypes.CAT, EntityTypes.OCELOT,
+			EntityTypes.WOLF, EntityTypes.FOX,
+			EntityTypes.POLAR_BEAR, EntityTypes.PANDA,
+			EntityTypes.HOGLIN, EntityTypes.ZOGLIN,
+			EntityTypes.ENDER_DRAGON
 	);
 
 	protected static final Set<EntityType<?>> INVALID_MOBS_FOR_MEATY_LOOT = Set.of(
-			EntityType.SLIME, EntityType.MAGMA_CUBE,
-			EntityType.IRON_GOLEM, EntityType.SNOW_GOLEM, EntityType.SHULKER,
-			EntityType.VEX, EntityType.GHAST, EntityType.ALLAY, EntityType.PHANTOM,
-			EntityType.BLAZE,
-			EntityType.HUSK, EntityType.DROWNED, EntityType.ZOMBIE, EntityType.ZOMBIE_HORSE, EntityType.ZOMBIE_VILLAGER,
-			EntityType.SKELETON, EntityType.SKELETON_HORSE, EntityType.STRAY, EntityType.WITHER_SKELETON, EntityType.WITHER,
-			EntityType.WARDEN,
-			EntityType.CREEPER
+			EntityTypes.SLIME, EntityTypes.MAGMA_CUBE,
+			EntityTypes.IRON_GOLEM, EntityTypes.SNOW_GOLEM, EntityTypes.SHULKER,
+			EntityTypes.VEX, EntityTypes.GHAST, EntityTypes.ALLAY, EntityTypes.PHANTOM,
+			EntityTypes.BLAZE,
+			EntityTypes.HUSK, EntityTypes.DROWNED, EntityTypes.ZOMBIE, EntityTypes.ZOMBIE_HORSE, EntityTypes.ZOMBIE_VILLAGER,
+			EntityTypes.SKELETON, EntityTypes.SKELETON_HORSE, EntityTypes.STRAY, EntityTypes.WITHER_SKELETON, EntityTypes.WITHER,
+			EntityTypes.WARDEN,
+			EntityTypes.CREEPER
 	);
 
 	public ModDespoilLoot(HolderLookup.Provider registries) {
@@ -87,7 +88,7 @@ public class ModDespoilLoot extends DespoilLootProvider {
 		Predicate<EntityType<?>> allowedNamespace = entityType -> validNamespaces.contains(Objects.requireNonNull(BuiltInRegistries.ENTITY_TYPE.getKey(entityType)).getNamespace());
 
 		Predicate<EntityType<?>> validEntityType = entityType -> entityType.getCategory() != MobCategory.MISC;
-		Predicate<EntityType<?>> ignoreEntityType = entityType -> entityType != EntityType.WARDEN;
+		Predicate<EntityType<?>> ignoreEntityType = entityType -> entityType != EntityTypes.WARDEN;
 
 		BuiltInRegistries.ENTITY_TYPE.stream()
 				.filter(allowedNamespace)
@@ -95,10 +96,10 @@ public class ModDespoilLoot extends DespoilLootProvider {
 				.filter(ignoreEntityType)
 				.forEach(this::add);
 
-		add(EntityType.PLAYER);
-		add(EntityType.VILLAGER);
+		add(EntityTypes.PLAYER);
+		add(EntityTypes.VILLAGER);
 
-		add(EntityType.WARDEN, lootTable -> lootTable.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(Items.ECHO_SHARD))));
+		add(EntityTypes.WARDEN, lootTable -> lootTable.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(Items.ECHO_SHARD))));
 	}
 
 	protected void add(EntityType<?> entityType) {

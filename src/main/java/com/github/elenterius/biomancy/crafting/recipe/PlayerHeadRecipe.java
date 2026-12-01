@@ -11,7 +11,7 @@ import com.github.elenterius.biomancy.init.ModItems;
 import com.github.elenterius.biomancy.init.ModRecipes;
 import com.github.elenterius.biomancy.item.EssenceItem;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -54,7 +54,7 @@ public class PlayerHeadRecipe extends CustomRecipe {
 			else if (item instanceof EssenceItem essenceItem) {
 				if (hasPlayerUUID) return false;
 
-				if (essenceItem.getEntityType(stack).filter(entityType -> entityType == EntityType.PLAYER).isPresent()) {
+				if (essenceItem.getEntityType(stack).filter(entityType -> entityType == EntityTypes.PLAYER).isPresent()) {
 					hasPlayerUUID = essenceItem.getEntityUUID(stack).isPresent();
 				}
 			}
@@ -90,7 +90,7 @@ public class PlayerHeadRecipe extends CustomRecipe {
 				if (uuid != null) {
 					return ItemStack.EMPTY;
 				}
-				if (essenceItem.getEntityType(stack).filter(entityType -> entityType == EntityType.PLAYER).isPresent()) {
+				if (essenceItem.getEntityType(stack).filter(entityType -> entityType == EntityTypes.PLAYER).isPresent()) {
 					uuid = essenceItem.getEntityUUID(stack).orElse(null);
 					EssenceData essenceData = stack.get(ModDataComponents.ESSENCE);
 					playerName = essenceData != null ? essenceData.playerName().orElse("") : "";

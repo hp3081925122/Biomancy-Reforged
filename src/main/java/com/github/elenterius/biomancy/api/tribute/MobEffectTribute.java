@@ -127,7 +127,7 @@ public record MobEffectTribute(int lifeEnergy, int successModifier, int diseaseM
 		}
 
 		public Builder addEffect(Holder<MobEffect> effect, int amplifier, int duration, float multiplier) {
-			boolean isInstantEffect = effect.value().isInstantenous();
+			boolean isInstantEffect = effect.value().isInstantaneous();
 			if (ModMobEffectTags.isCradleLifeEnergySource(effect)) {
 				lifeEnergy += calculateEffectModifier(isInstantEffect, amplifier, duration, 60) * multiplier;
 			}

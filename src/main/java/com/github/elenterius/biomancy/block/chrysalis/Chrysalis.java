@@ -78,7 +78,7 @@ public interface Chrysalis {
 	}
 
 	static boolean spawnEntity(ServerLevel level, Vec3 pos, CompoundTag entityTag) {
-		Entity entityToSpawn = EntityType.loadEntityRecursive(entityTag.getCompoundOrEmpty(ENTITY_DATA_KEY), level, EntitySpawnReason.LOAD, entity -> {
+		Entity entityToSpawn = EntityType.loadEntityRecursive(entityTag.getCompoundOrEmpty(ENTITY_DATA_KEY), level, new EntitySpawnRequest(EntitySpawnReason.LOAD, false), entity -> {
 			entity.snapTo(pos.x, pos.y, pos.z, Mth.wrapDegrees(level.getRandom().nextFloat() * 360), 0);
 
 			if (entity instanceof LivingEntity living) {

@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.140'
+    id 'net.neoforged.moddev' version '2.0.148'
 }
 
 version = project.mod_version
@@ -121,9 +121,8 @@ configurations {
 
 dependencies {
     implementation "net.neoforged:neoforge:${project.neo_version}"
-    implementation "curse.maven:jei-238222:8771077"
-    implementation "curse.maven:just-enough-characters-250702:8413185"
-    implementation "curse.maven:jade-324717:8651070"
+    implementation "maven.modrinth:u6dRKJwZ:${project.jei_file_id}"
+    runtimeOnly "maven.modrinth:nvQzSEkH:${project.jade_file_id}"
 
     api "org.jspecify:jspecify:${project.jspecify_version}"
     api "org.jetbrains:annotations:${project.jetbrains_annotations_version}"
@@ -140,7 +139,7 @@ dependencies {
     compileOnly "curse.maven:kubejs-238086:${project.kubejs_file_id}"
     compileOnly "curse.maven:rhino-416294:${project.rhino_file_id}"
 
-    runtimeOnly "maven.modrinth:appleskin:${project.appleskin_version}"
+    runtimeOnly "maven.modrinth:EsAfCjCV:${project.appleskin_file_id}"
 }
 
 tasks.withType(ProcessResources).configureEach {
@@ -158,7 +157,8 @@ tasks.withType(ProcessResources).configureEach {
             mod_credits: project.mod_credits,
             mod_description: project.mod_description,
             mod_url: project.mod_url,
-            geckolib_version: project.geckolib_version
+            geckolib_version: project.geckolib_version,
+            geckolib_version_range: project.geckolib_version_range
     ]
     inputs.properties replaceProperties
 

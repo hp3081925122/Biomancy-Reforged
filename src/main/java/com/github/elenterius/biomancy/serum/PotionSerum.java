@@ -69,8 +69,8 @@ public class PotionSerum implements Serum {
 
 		for (MobEffectInstance effectInstance : effects) {
 			MobEffect effect = effectInstance.getEffect().value();
-			if (effect.isInstantenous()) {
-				effect.applyInstantenousEffect(level, source, source, target, effectInstance.getAmplifier(), 1);
+			if (effect.isInstantaneous()) {
+				effect.applyInstantaneousEffect(level, source, source, target, effectInstance.getAmplifier(), 1);
 			}
 			else {
 				target.addEffect(new MobEffectInstance(effectInstance), source);

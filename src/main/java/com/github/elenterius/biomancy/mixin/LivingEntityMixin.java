@@ -106,7 +106,7 @@ public abstract class LivingEntityMixin extends Entity implements LivingEntityDa
 		}
 	}
 
-	@Inject(method = "applyItemBlocking", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;blockUsingItem(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;)V"))
+	@Inject(method = "applyItemBlocking", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;blockUsingItem(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/damagesource/DamageSource;F)V"))
 	private void onBlockUsingShield(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Float> cir, @Local LivingEntity attacker) {
 		if (useItem.getItem() instanceof ShieldBlockingListener listener) {
 			listener.onShieldBlocking(useItem, (LivingEntity) (Object) this, attacker);

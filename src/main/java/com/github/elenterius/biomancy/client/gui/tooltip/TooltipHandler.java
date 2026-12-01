@@ -37,7 +37,7 @@ public final class TooltipHandler {
 	public static void onRenderTooltipColor(final RenderTooltipEvent.Texture tooltipEvent) {
 		ItemStack stack = tooltipEvent.getItemStack();
 
-		if (stack.isEmpty() && Minecraft.getInstance().screen instanceof ScreenTooltipStyleProvider styleProvider) {
+		if (stack.isEmpty() && Minecraft.getInstance().gui.screen() instanceof ScreenTooltipStyleProvider styleProvider) {
 			styleProvider.getTooltipStyle().applyColorTo(tooltipEvent);
 		}
 		else if (stack.getItem() instanceof ItemTooltipStyleProvider styleProvider) {
@@ -85,7 +85,7 @@ public final class TooltipHandler {
 	}
 
 	private static void appendComponents(List<Either<FormattedText, TooltipComponent>> tooltipElements, ItemStack stack) {
-		if (Minecraft.getInstance().screen instanceof ScreenNutrientFuelConsumer) {
+		if (Minecraft.getInstance().gui.screen() instanceof ScreenNutrientFuelConsumer) {
 			int fuelValue = Nutrients.getFuelValue(stack);
 			int repairValue = Nutrients.getRepairValue(stack);
 			if (fuelValue > 0 || repairValue > 0) {

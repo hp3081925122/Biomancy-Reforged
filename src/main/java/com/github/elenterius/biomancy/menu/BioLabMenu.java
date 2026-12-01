@@ -71,7 +71,7 @@ public class BioLabMenu extends PlayerContainerMenu {
 
 	@Override
 	public boolean clickMenuButton(Player player, int id) {
-		if (id == 0 && !level.isClientSide()) {
+		if (id == 0 && !level.isClientSide() && bioLab != null) {
 			bioLab.getInputInventory().get().toggleLock();
 			return true;
 		}
@@ -82,13 +82,15 @@ public class BioLabMenu extends PlayerContainerMenu {
 	@Override
 	public void sendAllDataToRemote() {
 		super.sendAllDataToRemote();
-		if (player instanceof ServerPlayer serverPlayer) {
+		if (player instanceof ServerPlayer serverPlayer && bioLab != null) {
 			ModNetworkHandler.sendBioLabFilterToClient(serverPlayer, containerId, bioLab.getInputInventory().get().getFilters());
 		}
 	}
 
 	public void setFilters(List<@Nullable ItemStack> filters) {
-		bioLab.getInputInventory().get().setFilters(filters);
+		if (bioLab != null) {
+			bioLab.getInputInventory().get().setFilters(filters);
+		}
 	}
 
 	public List<Slot> getInputSlots() {
@@ -105,28 +107,29 @@ public class BioLabMenu extends PlayerContainerMenu {
 	}
 
 	public float getCraftingProgressNormalized() {
-		if (bioLab.getStateData().timeForCompletion == 0) return 0f;
+		if (bioLab == null || bioLab.getStateData().timeForCompletion == 0) return 0f;
 		return Mth.clamp(bioLab.getStateData().timeElapsed / (float) bioLab.getStateData().timeForCompletion, 0f, 1f);
 	}
 
 	public int getFuelCost() {
-		return bioLab.getStateData().getFuelCost();
+		return bioLab != null ? bioLab.getStateData().getFuelCost() : 0;
 	}
 
 	public float getFuelAmountNormalized() {
+		if (bioLab == null) return 0f;
 		return Mth.clamp((float) bioLab.getStateData().fuelHandler.getFuelAmount() / bioLab.getStateData().fuelHandler.getMaxFuelAmount(), 0f, 1f);
 	}
 
 	public int getFuelAmount() {
-		return bioLab.getStateData().fuelHandler.getFuelAmount();
+		return bioLab != null ? bioLab.getStateData().fuelHandler.getFuelAmount() : 0;
 	}
 
 	public int getMaxFuelAmount() {
-		return bioLab.getStateData().fuelHandler.getMaxFuelAmount();
+		return bioLab != null ? bioLab.getStateData().fuelHandler.getMaxFuelAmount() : 0;
 	}
 
 	public boolean isFilterLocked() {
-		return bioLab.getStateData().isFilterLocked();
+		return bioLab != null && bioLab.getStateData().isFilterLocked();
 	}
 
 	@Override

@@ -44,7 +44,7 @@ public class BlockEntityItemSpecialRenderer implements SpecialModelRenderer<Bloc
 
 		Minecraft minecraft = Minecraft.getInstance();
 		float partialTick = minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(false);
-		Vec3 cameraPos = minecraft.gameRenderer.getMainCamera().position();
+		Vec3 cameraPos = minecraft.gameRenderer.mainCamera().position();
 		return extractRenderState(minecraft.getBlockEntityRenderDispatcher(), blockEntity, partialTick, cameraPos);
 	}
 

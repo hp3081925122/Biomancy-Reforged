@@ -94,7 +94,7 @@ class MalignantFleshSpreaderConfig extends MultifaceSpreader.DefaultSpreaderConf
 		if (blockstate == null) return false;
 
 		if (markForPostprocessing) {
-			level.getChunk(spreadPos.pos()).markPosForPostprocessing(spreadPos.pos());
+			level.getChunk(spreadPos.pos()).markPosForPostProcessing(spreadPos.pos());
 		}
 
 		return level.setBlock(spreadPos.pos(), blockstate, Block.UPDATE_CLIENTS);

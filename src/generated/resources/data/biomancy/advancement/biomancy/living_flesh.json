@@ -8,7 +8,7 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "type": "biomancy:flesh_blob"
+              "minecraft:entity_type": "biomancy:flesh_blob"
             }
           }
         ]
@@ -22,7 +22,7 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "type": "biomancy:hungry_flesh_blob"
+              "minecraft:entity_type": "biomancy:hungry_flesh_blob"
             }
           }
         ]
@@ -36,7 +36,7 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "type": "biomancy:legacy_flesh_blob"
+              "minecraft:entity_type": "biomancy:legacy_flesh_blob"
             }
           }
         ]

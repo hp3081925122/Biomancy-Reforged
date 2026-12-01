@@ -1,13 +1,12 @@
 package com.github.elenterius.biomancy.client.extensions;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.Lightmap;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.resources.model.sprite.Material;
@@ -36,7 +35,7 @@ public class TintedFluidTypeExtensions implements IClientFluidTypeExtensions {
 		return new FluidModel.Unbaked(new Material(STILL_TEXTURE), new Material(FLOWING_TEXTURE), new Material(OVERLAY_TEXTURE), FluidTintSources.constant(colorARGB));
 	}
 
-	public static void renderTintedScreenOverlay(Minecraft minecraft, PoseStack poseStack, MultiBufferSource buffers, Identifier texture, int colorARGB) {
+	public static void renderTintedScreenOverlay(Minecraft minecraft, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, Identifier texture, int colorARGB) {
 		LocalPlayer player = minecraft.player;
 
 		BlockPos blockPos = BlockPos.containing(player.getX(), player.getEyeY(), player.getZ());
@@ -50,12 +49,13 @@ public class TintedFluidTypeExtensions implements IClientFluidTypeExtensions {
 		float vOffset = player.getXRot() / 64f;
 		float depth = -0.5f;
 
-		Matrix4f matrix4f = poseStack.last().pose();
-		VertexConsumer consumer = buffers.getBuffer(RenderTypes.blockScreenEffect(texture));
-		consumer.addVertex(matrix4f, -1f, -1f, depth).setUv(4f + uOffset, 4f + vOffset).setColor(color);
-		consumer.addVertex(matrix4f, 1f, -1f, depth).setUv(uOffset, 4f + vOffset).setColor(color);
-		consumer.addVertex(matrix4f, 1f, 1f, depth).setUv(uOffset, vOffset).setColor(color);
-		consumer.addVertex(matrix4f, -1f, 1f, depth).setUv(4f + uOffset, vOffset).setColor(color);
+		submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.blockScreenEffect(texture), (pose, consumer) -> {
+			Matrix4f matrix4f = pose.pose();
+			consumer.addVertex(matrix4f, -1f, -1f, depth).setUv(4f + uOffset, 4f + vOffset).setColor(color);
+			consumer.addVertex(matrix4f, 1f, -1f, depth).setUv(uOffset, 4f + vOffset).setColor(color);
+			consumer.addVertex(matrix4f, 1f, 1f, depth).setUv(uOffset, vOffset).setColor(color);
+			consumer.addVertex(matrix4f, -1f, 1f, depth).setUv(4f + uOffset, vOffset).setColor(color);
+		});
 	}
 
 	@Override
@@ -72,8 +72,8 @@ public class TintedFluidTypeExtensions implements IClientFluidTypeExtensions {
 	}
 
 	@Override
-	public void renderOverlay(Minecraft mc, PoseStack poseStack, MultiBufferSource buffers) {
-		renderTintedScreenOverlay(mc, poseStack, buffers, INSIDE_FLUID_TEXTURE, colorARGB);
+	public void renderOverlay(Minecraft mc, PoseStack poseStack, SubmitNodeCollector submitNodeCollector) {
+		renderTintedScreenOverlay(mc, poseStack, submitNodeCollector, INSIDE_FLUID_TEXTURE, colorARGB);
 	}
 
 }

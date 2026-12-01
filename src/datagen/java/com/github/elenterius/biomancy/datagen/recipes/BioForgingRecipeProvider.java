@@ -7,7 +7,7 @@ import com.github.elenterius.biomancy.datagen.recipes.builder.ItemData;
 import com.github.elenterius.biomancy.init.ModBioForgeTabs;
 import com.github.elenterius.biomancy.init.ModItems;
 import com.github.elenterius.biomancy.datagen.recipes.builder.FinishedRecipe;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -371,7 +371,7 @@ public class BioForgingRecipeProvider {
 				.unlockedBy(Items.STRING).save(consumer);
 
 		BioForgingRecipeBuilder.create("scute", new ItemData(Items.TURTLE_SCUTE))
-				.addIngredient(EssenceIngredient.of(EntityType.TURTLE))
+				.addIngredient(EssenceIngredient.of(EntityTypes.TURTLE))
 				.addIngredient(ModItems.TOUGH_FIBERS.get(), 10)
 				.addIngredient(ModItems.MINERAL_FRAGMENT.get(), 6)
 				.addIngredient(ModItems.STONE_POWDER.get(), 1)
@@ -379,7 +379,7 @@ public class BioForgingRecipeProvider {
 				.unlockedBy(Items.TURTLE_SCUTE).save(consumer);
 
 		BioForgingRecipeBuilder.create(Items.PHANTOM_MEMBRANE)
-				.addIngredient(EssenceIngredient.of(EntityType.PHANTOM))
+				.addIngredient(EssenceIngredient.of(EntityTypes.PHANTOM))
 				.addIngredient(ModItems.TOUGH_FIBERS.get(), 14)
 				.addIngredient(ModItems.MINERAL_FRAGMENT.get(), 4)
 				.addIngredient(ModItems.EXOTIC_DUST.get(), 6)
@@ -411,7 +411,7 @@ public class BioForgingRecipeProvider {
 		BioForgingRecipeBuilder.create(Items.PLAYER_HEAD)
 				.setCraftingCost(4)
 				.addIngredient(Items.SKELETON_SKULL)
-				.addIngredient(EssenceIngredient.of(EntityType.PLAYER))
+				.addIngredient(EssenceIngredient.of(EntityTypes.PLAYER))
 				.addIngredient(ModItems.FLESH_BITS.get(), 32 + 6)
 				.addIngredient(ModItems.ELASTIC_FIBERS.get(), 9 + 6)
 				.setCategory(ModBioForgeTabs.COMPONENTS)
@@ -420,7 +420,7 @@ public class BioForgingRecipeProvider {
 		BioForgingRecipeBuilder.create(Items.PIGLIN_HEAD)
 				.setCraftingCost(4)
 				.addIngredient(Items.SKELETON_SKULL)
-				.addIngredient(EssenceIngredient.of(EntityType.PIGLIN))
+				.addIngredient(EssenceIngredient.of(EntityTypes.PIGLIN))
 				.addIngredient(ModItems.FLESH_BITS.get(), 36 + 6)
 				.addIngredient(ModItems.ELASTIC_FIBERS.get(), 12 + 6)
 				.setCategory(ModBioForgeTabs.COMPONENTS)
@@ -434,7 +434,7 @@ public class BioForgingRecipeProvider {
 				.unlockedBy(ModItems.GELLING_AGENT).save(consumer);
 
 		BioForgingRecipeBuilder.create(Items.HONEY_BOTTLE)
-				.addIngredient(Items.YELLOW_DYE, 1)
+				.addIngredient(Items.DYE.yellow(), 1)
 				.addIngredient(Items.SUGAR, 4)
 				.addIngredient(ModItems.BILE.get(), 4)
 				.addIngredient(ModItems.GELLING_AGENT.get(), 1)
@@ -635,7 +635,7 @@ public class BioForgingRecipeProvider {
 
 		BioForgingRecipeBuilder.create(ModItems.YELLOW_BIO_LANTERN.get())
 				.addIngredient(ModItems.BIO_LUMENS.get(), 10)
-				.addIngredient(Items.YELLOW_DYE, 1)
+				.addIngredient(Items.DYE.yellow(), 1)
 				.addIngredient(ModItems.FLESH_BITS.get(), 2)
 				.addIngredient(ModItems.ELASTIC_FIBERS.get(), 4)
 				.setCategory(ModBioForgeTabs.MISC)
@@ -650,7 +650,7 @@ public class BioForgingRecipeProvider {
 
 		BioForgingRecipeBuilder.create(Items.SHROOMLIGHT)
 				.addIngredient(ModItems.BIO_LUMENS.get(), 10)
-				.addIngredient(Items.YELLOW_DYE, 2)
+				.addIngredient(Items.DYE.yellow(), 2)
 				.addIngredient(ModItems.ORGANIC_MATTER.get(), 4)
 				.setCategory(ModBioForgeTabs.COMPONENTS)
 				.unlockedBy(Items.SHROOMLIGHT).save(consumer);

@@ -29,7 +29,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Display;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -141,7 +141,7 @@ public class BiomancyCommands {
 				BiomancyMod.LOGGER.debug("Creating platform...");
 				int n = 0;
 				for (BlockPos pos : BlockPos.betweenClosed(cursor, cursor.offset(1 + templateSize.getX(), 0, 1 + templateSize.getZ()))) {
-					BlockState state = n++ % 2 == 0 ? Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState() : Blocks.GRAY_CONCRETE.defaultBlockState();
+					BlockState state = n++ % 2 == 0 ? Blocks.CONCRETE.lightGray().defaultBlockState() : Blocks.CONCRETE.gray().defaultBlockState();
 					level.setBlock(pos, state, Block.UPDATE_ALL);
 				}
 
@@ -234,7 +234,7 @@ public class BiomancyCommands {
 	}
 
 	private static void spawnTextDisplay(ServerLevel level, double x, double y, double z, Display.TextDisplay.Align textAlignment, Component text) {
-		Display.TextDisplay textDisplay = EntityType.TEXT_DISPLAY.create(level, EntitySpawnReason.COMMAND);
+		Display.TextDisplay textDisplay = EntityTypes.TEXT_DISPLAY.create(level, EntitySpawnReason.COMMAND);
 		if (textDisplay != null) {
 			textDisplay.setPos(x, y, z);
 

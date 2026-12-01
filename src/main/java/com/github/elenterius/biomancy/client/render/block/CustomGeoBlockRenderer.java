@@ -37,7 +37,7 @@ public abstract class CustomGeoBlockRenderer<T extends BlockEntity & GeoBlockEnt
 	}
 
 	public boolean shouldAnimate(T blockEntity) {
-		Vec3 cameraPos = Minecraft.getInstance().gameRenderer.getMainCamera().position();
+		Vec3 cameraPos = Minecraft.getInstance().gameRenderer.mainCamera().position();
 		return Vec3.atCenterOf(blockEntity.getBlockPos()).closerThan(cameraPos, getAnimationDistance());
 	}
 

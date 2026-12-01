@@ -50,7 +50,7 @@ public class ThickFurSheep extends Sheep {
 	}
 
 	@Override
-	protected EntityDimensions getDefaultDimensions(Pose pose) {
+	public EntityDimensions getDefaultDimensions(Pose pose) {
 		float widthFactor = 1f + ((float) getWoolSize() / MAX_WOOL_SIZE) * 0.5f;
 		return super.getDefaultDimensions(pose).scale(widthFactor, 1f);
 	}

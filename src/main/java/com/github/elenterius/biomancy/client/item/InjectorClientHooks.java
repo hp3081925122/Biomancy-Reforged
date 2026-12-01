@@ -19,9 +19,9 @@ public final class InjectorClientHooks {
 	private InjectorClientHooks() {}
 
 	public static void tryToOpenScreen(InteractionHand hand) {
-		Screen currScreen = Minecraft.getInstance().screen;
+		Screen currScreen = Minecraft.getInstance().gui.screen();
 		if (currScreen == null && Minecraft.getInstance().player != null) {
-			Minecraft.getInstance().setScreen(new InjectorScreen(hand));
+			Minecraft.getInstance().gui.setScreen(new InjectorScreen(hand));
 			LocalPlayer localPlayer = Minecraft.getInstance().player;
 			localPlayer.level().playLocalSound(localPlayer.getX(), localPlayer.getY(), localPlayer.getZ(), ModSoundEvents.UI_RADIAL_MENU_OPEN.get(), SoundSource.PLAYERS, 1f, 1f, false);
 		}

@@ -21,7 +21,7 @@ public final class GuideBookClientHooks {
 
 	public static void openScreen(Player player) {
 		if (player instanceof LocalPlayer localPlayer) {
-			Minecraft.getInstance().setScreen(new AdvancementsScreen(localPlayer.connection.getAdvancements()));
+			Minecraft.getInstance().gui.setScreen(new AdvancementsScreen(localPlayer.connection.getAdvancements()));
 		}
 	}
 

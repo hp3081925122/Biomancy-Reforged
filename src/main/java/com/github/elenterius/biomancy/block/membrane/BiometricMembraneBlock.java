@@ -11,9 +11,11 @@ import com.github.elenterius.biomancy.init.ModItems;
 import com.github.elenterius.biomancy.util.ComponentUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -99,7 +101,8 @@ public class BiometricMembraneBlock extends MembraneBlock implements BlockToolti
 			tooltip.accept(ComponentUtil.literal("UUID: " + entityUUID).withStyle(ChatFormatting.GRAY));
 		}
 		else {
-			Optional<EntityType<?>> optional = EntityType.byString(tag.getStringOr(BiometricMembraneBlockEntity.ENTITY_TYPE_KEY, ""));
+			Identifier entityTypeId = Identifier.tryParse(tag.getStringOr(BiometricMembraneBlockEntity.ENTITY_TYPE_KEY, ""));
+			Optional<EntityType<?>> optional = entityTypeId != null ? BuiltInRegistries.ENTITY_TYPE.getOptional(entityTypeId) : Optional.empty();
 			optional.ifPresent(entityType -> tooltip.accept(ComponentUtil.literal("Type: ").append(entityType.getDescription()).withStyle(ChatFormatting.GRAY)));
 		}
 	}

@@ -15,12 +15,12 @@ public abstract class ClientPackListenerMixin {
 
 	@Inject(method = "handleRecipeBookAdd", at = @At(value = "TAIL"))
 	private void onRecipeBookAdd(ClientboundRecipeBookAddPacket packet, CallbackInfo ci) {
-		if (Minecraft.getInstance().screen instanceof BioForgeScreen screen) screen.onRecipeBookUpdated();
+		if (Minecraft.getInstance().gui.screen() instanceof BioForgeScreen screen) screen.onRecipeBookUpdated();
 	}
 
 	@Inject(method = "handleRecipeBookRemove", at = @At(value = "TAIL"))
 	private void onRecipeBookRemove(ClientboundRecipeBookRemovePacket packet, CallbackInfo ci) {
-		if (Minecraft.getInstance().screen instanceof BioForgeScreen screen) screen.onRecipeBookUpdated();
+		if (Minecraft.getInstance().gui.screen() instanceof BioForgeScreen screen) screen.onRecipeBookUpdated();
 	}
 
 }

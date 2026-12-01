@@ -1,13 +1,14 @@
 package com.github.elenterius.biomancy.init.client;
 
 import com.github.elenterius.biomancy.BiomancyMod;
+import com.mojang.blaze3d.PrimitiveTopology;
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.ColorTargetState;
 import com.mojang.blaze3d.pipeline.DepthStencilState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.CompareOp;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -24,22 +25,25 @@ import java.util.function.Function;
 @EventBusSubscriber(modid = BiomancyMod.MOD_ID, value = Dist.CLIENT)
 public final class ModRenderTypes {
 
-	public static final RenderPipeline ENTITY_CUTOUT_PARTY_TIME_PIPELINE = RenderPipeline.builder(RenderPipelines.ENTITY_SNIPPET, RenderPipelines.GLOBALS_SNIPPET)
+	public static final RenderPipeline ENTITY_CUTOUT_PARTY_TIME_PIPELINE = RenderPipeline.builder(RenderPipelines.ENTITY_SNIPPET)
 			.withLocation(BiomancyMod.rl("pipeline/entity_cutout_party_time"))
 			.withVertexShader(BiomancyMod.rl("core/entity_cutout_party_time"))
 			.withFragmentShader(BiomancyMod.rl("core/entity_cutout_party_time"))
 			.withShaderDefine("ALPHA_CUTOUT", 0.1f)
-			.withSampler("Sampler1")
+			.withBindGroupLayout(BindGroupLayouts.SAMPLER1)
 			.build();
 
-	public static final RenderPipeline PROJECTILE_TRAIL_PIPELINE = RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
+	public static final RenderPipeline PROJECTILE_TRAIL_PIPELINE = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+			.withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
 			.withLocation(BiomancyMod.rl("pipeline/projectile_trail"))
 			.withVertexShader("core/position_color")
 			.withFragmentShader("core/position_color")
 			.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
 			.withCull(false)
-			.withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.TRIANGLE_STRIP)
-			.withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false))
+			.withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+			.withPrimitiveTopology(PrimitiveTopology.TRIANGLE_STRIP)
+			// 26.2 启用了 Reverse-Z 深度缓冲，对应不写入深度的测试条件为 GREATER_THAN_OR_EQUAL
+			.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
 			.build();
 
 	private static final Function<Identifier, RenderType> ENTITY_CUTOUT_PARTY_TIME = Util.memoize(texture -> RenderType.create(
@@ -53,14 +57,16 @@ public final class ModRenderTypes {
 					.createRenderSetup()
 	));
 
-	public static final RenderPipeline POSITION_TEX_COLOR_PIPELINE = RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
+	public static final RenderPipeline POSITION_TEX_COLOR_PIPELINE = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+			.withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
+			.withBindGroupLayout(BindGroupLayouts.SAMPLER0)
 			.withLocation(BiomancyMod.rl("pipeline/position_tex_color"))
 			.withVertexShader("core/position_tex_color")
 			.withFragmentShader("core/position_tex_color")
-			.withSampler("Sampler0")
 			.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
 			.withCull(false)
-			.withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS)
+			.withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
+			.withPrimitiveTopology(PrimitiveTopology.QUADS)
 			.withDepthStencilState(DepthStencilState.DEFAULT)
 			.build();
 
@@ -93,13 +99,15 @@ public final class ModRenderTypes {
 			RenderSetup.builder(BLOCK_PREVIEW_PIPELINE)
 					.withTexture("Sampler0", TextureAtlas.LOCATION_BLOCKS)
 					.useLightmap()
+					.useOverlay()
 					.sortOnUpload()
 					.createRenderSetup()
 	);
 
 	private static final RenderType PROJECTILE_TRAIL = RenderType.create(
 			"biomancy_projectile_trail",
-			RenderSetup.builder(PROJECTILE_TRAIL_PIPELINE).sortOnUpload().createRenderSetup()
+			// 26.2 StagedVertexBuffer 仅允许 QUADS 拓扑启用 sortOnUpload，TRIANGLE_STRIP 不可排序
+			RenderSetup.builder(PROJECTILE_TRAIL_PIPELINE).createRenderSetup()
 	);
 
 	private ModRenderTypes() {}

@@ -7,8 +7,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 displayURL="${mod_url}"
-logoFile="text_logo_small.png"
-logoBlur=false
+bannerFile="text_logo_small.png"
 credits="${mod_credits}"
 authors="${mod_authors}"
 description='''${mod_description}'''
@@ -37,7 +36,7 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="geckolib"
 type="required"
-versionRange="[${geckolib_version},)"
+versionRange="${geckolib_version_range}"
 ordering="BEFORE"
 side="BOTH"
 

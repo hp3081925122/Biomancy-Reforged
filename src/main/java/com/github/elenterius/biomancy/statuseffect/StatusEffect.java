@@ -35,7 +35,7 @@ public class StatusEffect extends MobEffect {
 	}
 
 	@Override
-	public void applyInstantenousEffect(ServerLevel serverLevel, @Nullable Entity source, @Nullable Entity indirectSource, LivingEntity livingEntity, int amplifier, double health) {
+	public void applyInstantaneousEffect(ServerLevel serverLevel, @Nullable Entity source, @Nullable Entity indirectSource, LivingEntity livingEntity, int amplifier, double health) {
 	}
 
 	@Override

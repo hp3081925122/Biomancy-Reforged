@@ -8,7 +8,7 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "type": "minecraft:cat"
+              "minecraft:entity_type": "minecraft:cat"
             }
           }
         ]
@@ -22,7 +22,7 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "type": "minecraft:ocelot"
+              "minecraft:entity_type": "minecraft:ocelot"
             }
           }
         ]
