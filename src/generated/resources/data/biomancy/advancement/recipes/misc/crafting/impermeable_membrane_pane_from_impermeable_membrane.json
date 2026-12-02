@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/impermeable_membrane_pane_from_impermeable_membrane"
+        "recipes": "biomancy:crafting/impermeable_membrane_pane_from_impermeable_membrane"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

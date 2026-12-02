@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_brewing/exotic_compound"
+        "recipes": "biomancy:bio_brewing/exotic_compound"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -51,7 +51,6 @@ import java.util.List;
 
 public class BioForgeBlock extends BaseEntityBlock implements BlockTooltipProvider {
 
-	public static final MapCodec<BioForgeBlock> CODEC = simpleCodec(BioForgeBlock::new);
 
 	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 	protected static final VoxelShape SHAPE = createShape();
@@ -66,10 +65,6 @@ public class BioForgeBlock extends BaseEntityBlock implements BlockTooltipProvid
 		super(properties);
 	}
 
-	@Override
-	protected MapCodec<? extends BioForgeBlock> codec() {
-		return CODEC;
-	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

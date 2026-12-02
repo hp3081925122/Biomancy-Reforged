@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/c_bones_wither"
+        "recipes": "biomancy:decomposing/c_bones_wither"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

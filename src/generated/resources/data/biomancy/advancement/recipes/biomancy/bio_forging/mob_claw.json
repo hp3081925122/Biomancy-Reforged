@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/mob_claw"
+        "recipes": "biomancy:bio_forging/mob_claw"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

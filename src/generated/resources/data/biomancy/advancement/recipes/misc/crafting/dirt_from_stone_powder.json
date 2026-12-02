@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/dirt_from_stone_powder"
+        "recipes": "biomancy:crafting/dirt_from_stone_powder"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

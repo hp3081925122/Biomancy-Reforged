@@ -1,6 +1,6 @@
 package com.github.elenterius.biomancy.block.decomposer;
 
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import com.github.elenterius.biomancy.inventory.compat.IItemHandlerModifiable;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -42,7 +42,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.github.elenterius.biomancy.inventory.compat.IItemHandler;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.registries.DeferredHolder;

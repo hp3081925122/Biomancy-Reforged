@@ -61,7 +61,7 @@ public class CorrosiveEffect extends StatusEffect {
 		if (livingEntity instanceof Zombie zombie && EventHooks.canLivingConvert(zombie, EntityTypes.SKELETON, timer -> {})) {
 			Skeleton skeleton = zombie.convertTo(EntityTypes.SKELETON, ConversionParams.single(zombie, true, true), converted -> {});
 			if (skeleton != null) {
-				skeleton.invulnerableTime = 60;
+				skeleton.setInvulnerableTime(60);
 				EventHooks.onLivingConvert(zombie, skeleton);
 				if (!zombie.isSilent()) {
 					level.levelEvent(null, LevelEvent.SOUND_ZOMBIE_INFECTED, zombie.blockPosition(), 0);
@@ -72,7 +72,7 @@ public class CorrosiveEffect extends StatusEffect {
 		else if (livingEntity instanceof ZombieHorse zombieHorse && EventHooks.canLivingConvert(zombieHorse, EntityTypes.SKELETON_HORSE, timer -> {})) {
 			SkeletonHorse horse = zombieHorse.convertTo(EntityTypes.SKELETON_HORSE, ConversionParams.single(zombieHorse, true, true), converted -> {});
 			if (horse != null) {
-				horse.invulnerableTime = 60;
+				horse.setInvulnerableTime(60);
 				((AbstractHorseAccessor) horse).biomancy$setOwnerReference(zombieHorse.getOwnerReference());
 				horse.setTamed(zombieHorse.isTamed());
 				EventHooks.onLivingConvert(zombieHorse, horse);

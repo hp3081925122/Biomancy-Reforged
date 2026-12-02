@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/iron_nugget"
+        "recipes": "biomancy:decomposing/iron_nugget"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

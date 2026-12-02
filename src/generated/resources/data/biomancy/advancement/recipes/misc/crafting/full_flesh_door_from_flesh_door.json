@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/full_flesh_door_from_flesh_door"
+        "recipes": "biomancy:crafting/full_flesh_door_from_flesh_door"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

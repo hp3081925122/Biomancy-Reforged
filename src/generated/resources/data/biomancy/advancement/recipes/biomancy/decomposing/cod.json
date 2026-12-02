@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/cod"
+        "recipes": "biomancy:decomposing/cod"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

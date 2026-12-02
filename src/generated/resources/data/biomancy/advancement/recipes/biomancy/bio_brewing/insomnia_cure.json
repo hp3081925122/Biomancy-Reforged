@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_brewing/insomnia_cure"
+        "recipes": "biomancy:bio_brewing/insomnia_cure"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

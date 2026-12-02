@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/goat_horn"
+        "recipes": "biomancy:decomposing/goat_horn"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

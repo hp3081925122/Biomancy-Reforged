@@ -7,7 +7,7 @@ import com.github.elenterius.biomancy.api.nutrients.Nutrients;
 import net.minecraft.world.item.BundleItem;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.github.elenterius.biomancy.inventory.compat.IItemHandler;
 
 import java.util.List;
 import java.util.function.Predicate;

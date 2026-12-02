@@ -13,7 +13,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.Arrays;
 
@@ -26,7 +25,7 @@ public final class ClientInputHandler {
 
 	@SubscribeEvent
 	public static void onKeyInput(final InputEvent.Key event) {
-		if (event.getAction() != GLFW.GLFW_RELEASE) return;
+		if (event.getAction() != InputConstants.RELEASE) return;
 
 		LocalPlayer player = Minecraft.getInstance().player;
 		if (player == null) return;

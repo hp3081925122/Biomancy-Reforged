@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/vial"
+        "recipes": "biomancy:bio_forging/vial"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

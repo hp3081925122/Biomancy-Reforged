@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/bloomlight"
+        "recipes": "biomancy:decomposing/bloomlight"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

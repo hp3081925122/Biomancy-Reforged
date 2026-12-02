@@ -133,7 +133,7 @@ public class JumpPadBlock extends SimpleMultiFaceBlock {
 
 	@Override
 	public @Nullable PushReaction getPistonPushReaction(BlockState state) {
-		return PushReaction.DESTROY;
+		return PushReaction.POPPED;
 	}
 
 	@Override
@@ -211,7 +211,7 @@ public class JumpPadBlock extends SimpleMultiFaceBlock {
 
 			entity.setDeltaMovement(mutableImpulse.x, mutableImpulse.y, mutableImpulse.z);
 			entity.needsSync = true;
-			entity.hurtMarked = true;
+			entity.needsSync = true;
 
 			level.playSound(null, pos, ModSoundEvents.FLESH_BLOB_JUMP.get(), SoundSource.BLOCKS, 0.5f, 1.2f);
 		}

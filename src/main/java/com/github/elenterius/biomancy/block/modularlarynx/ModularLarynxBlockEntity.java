@@ -1,6 +1,6 @@
 package com.github.elenterius.biomancy.block.modularlarynx;
 
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import com.github.elenterius.biomancy.inventory.compat.IItemHandlerModifiable;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.core.HolderLookup;
@@ -20,7 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.github.elenterius.biomancy.inventory.compat.IItemHandler;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
@@ -126,7 +126,7 @@ public class ModularLarynxBlockEntity extends BlockEntity {
 	public void giveInventoryContentsTo(Level level, BlockPos pos, Player player) {
 		ItemStack stack = inventory.extractItem(inventory.getMaxAmount(), false);
 		if (!stack.isEmpty() && !player.addItem(stack)) {
-			player.drop(stack, false);
+			player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
 		}
 	}
 

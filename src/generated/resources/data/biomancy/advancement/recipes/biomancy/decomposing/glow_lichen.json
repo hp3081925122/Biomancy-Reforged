@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/glow_lichen"
+        "recipes": "biomancy:decomposing/glow_lichen"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -34,7 +34,7 @@ public class ChromaSheepFurLayer extends RenderLayer<SheepRenderState, SheepMode
 
 		EntityModel<SheepRenderState> model = state.isBaby ? babyModel : adultModel;
 		Identifier texture = state.isBaby ? BABY_TEXTURE : TEXTURE;
-		submitNodeCollector.submitModel(model, state, poseStack, ModRenderTypes.getCutoutPartyTime(texture), lightCoords, LivingEntityRenderer.getOverlayCoords(state, 0f), -1, null, state.outlineColor, null);
+		submitNodeCollector.submitModel(model, state, poseStack, ModRenderTypes.getCutoutPartyTime(texture), lightCoords, LivingEntityRenderer.getOverlayCoords(state, 0f), -1, null, state.outlineColor);
 	}
 
 }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/horn_coral"
+        "recipes": "biomancy:decomposing/horn_coral"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

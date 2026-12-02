@@ -5,12 +5,10 @@ import com.github.elenterius.biomancy.util.BlockItemUtil;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
@@ -19,6 +17,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 public class CopyBlockEntityDataFunction extends LootItemConditionalFunction {
@@ -29,13 +28,13 @@ public class CopyBlockEntityDataFunction extends LootItemConditionalFunction {
 
 	private final List<String> keys;
 
-	private CopyBlockEntityDataFunction(List<LootItemCondition> conditions, List<String> keys) {
-		super(conditions);
+	private CopyBlockEntityDataFunction(Optional<Holder<LootItemCondition>> condition, List<String> keys) {
+		super(condition);
 		this.keys = List.copyOf(keys);
 	}
 
 	public static LootItemConditionalFunction.Builder<?> copy(String... keys) {
-		return simpleBuilder(conditions -> new CopyBlockEntityDataFunction(conditions, List.of(keys)));
+		return simpleBuilder(condition -> new CopyBlockEntityDataFunction(condition, List.of(keys)));
 	}
 
 	@Override
@@ -50,7 +49,7 @@ public class CopyBlockEntityDataFunction extends LootItemConditionalFunction {
 
 	@Override
 	protected ItemStack run(ItemStack stack, LootContext context) {
-		BlockEntity blockEntity = context.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
+		BlockEntity blockEntity = context.getOptional(LootContextParams.BLOCK_ENTITY);
 		if (blockEntity == null) return stack;
 
 		CompoundTag source = blockEntity.saveCustomOnly(context.getLevel().registryAccess());

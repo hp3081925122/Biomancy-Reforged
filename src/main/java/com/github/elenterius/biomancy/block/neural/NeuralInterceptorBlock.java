@@ -26,7 +26,6 @@ import org.jspecify.annotations.Nullable;
 
 public class NeuralInterceptorBlock extends HorizontalDirectionalBlock {
 
-	public static final MapCodec<NeuralInterceptorBlock> CODEC = simpleCodec(NeuralInterceptorBlock::new);
 
 	protected static final VoxelShape SHAPE = createShape();
 
@@ -40,10 +39,6 @@ public class NeuralInterceptorBlock extends HorizontalDirectionalBlock {
 		super(properties);
 	}
 
-	@Override
-	protected MapCodec<? extends NeuralInterceptorBlock> codec() {
-		return CODEC;
-	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

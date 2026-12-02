@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/bone_meal_from_primal_bone_block"
+        "recipes": "biomancy:crafting/bone_meal_from_primal_bone_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

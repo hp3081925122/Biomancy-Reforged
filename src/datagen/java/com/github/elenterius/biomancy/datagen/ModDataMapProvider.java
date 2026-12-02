@@ -1,11 +1,8 @@
 package com.github.elenterius.biomancy.datagen;
 
-import com.github.elenterius.biomancy.init.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.DataMapProvider;
-import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
-import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -17,8 +14,8 @@ public class ModDataMapProvider extends DataMapProvider {
 
 	@Override
 	protected void gather(HolderLookup.Provider provider) {
-		builder(NeoForgeDataMaps.COMPOSTABLES)
-				.add(ModItems.ORGANIC_MATTER, new Compostable(0.25f), false);
+		// 26.3 已将原版堆肥几率迁移至 DataComponents.COMPOSTABLE 与 context_int_provider 注册表，
+		// ORGANIC_MATTER 的 25% 堆肥几率已在 ModItems 与 data/biomancy/context_int_provider/compostable/organic_matter.json 中配置
 	}
 
 }

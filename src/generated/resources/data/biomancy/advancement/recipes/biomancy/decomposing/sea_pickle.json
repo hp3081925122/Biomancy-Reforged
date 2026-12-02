@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/sea_pickle"
+        "recipes": "biomancy:decomposing/sea_pickle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

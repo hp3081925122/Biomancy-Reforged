@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/scute"
+        "recipes": "biomancy:bio_forging/scute"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

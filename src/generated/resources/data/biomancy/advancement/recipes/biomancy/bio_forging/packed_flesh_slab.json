@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/packed_flesh_slab"
+        "recipes": "biomancy:bio_forging/packed_flesh_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

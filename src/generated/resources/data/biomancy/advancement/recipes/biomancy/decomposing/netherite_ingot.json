@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/netherite_ingot"
+        "recipes": "biomancy:decomposing/netherite_ingot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

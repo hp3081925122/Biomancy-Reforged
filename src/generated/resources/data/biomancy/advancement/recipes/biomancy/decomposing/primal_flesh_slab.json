@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/primal_flesh_slab"
+        "recipes": "biomancy:decomposing/primal_flesh_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

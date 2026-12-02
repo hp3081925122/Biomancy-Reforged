@@ -7,6 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.SignApplicator;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.entity.SignTextSlot;
 
 public class BioluminescentGooItem extends SimpleItem implements SignApplicator {
 
@@ -15,8 +16,8 @@ public class BioluminescentGooItem extends SimpleItem implements SignApplicator 
 	}
 
 	@Override
-	public boolean tryApplyToSign(Level level, SignBlockEntity sign, boolean isFrontText, ItemStack item, Player player) {
-		if (sign.updateText(signText -> signText.setHasGlowingText(true), isFrontText)) {
+	public boolean tryApplyToSign(Level level, SignBlockEntity sign, SignTextSlot slot, ItemStack item, Player player) {
+		if (sign.updateText(signText -> signText.withGlowingText(true), slot)) {
 			level.playSound(null, sign.getBlockPos(), SoundEvents.GLOW_INK_SAC_USE, SoundSource.BLOCKS, 1f, 1f);
 			return true;
 		}

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/cocoa_beans"
+        "recipes": "biomancy:decomposing/cocoa_beans"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

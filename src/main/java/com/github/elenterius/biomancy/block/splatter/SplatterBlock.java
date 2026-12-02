@@ -41,7 +41,7 @@ public abstract class SplatterBlock extends MultifaceBlock {
 	protected final MultifaceSpreader spreader = new MultifaceSpreader(this);
 
 	protected SplatterBlock(Properties properties) {
-		super(properties.randomTicks().noOcclusion().noCollision().instabreak().replaceable().pushReaction(PushReaction.DESTROY));
+		super(properties.randomTicks().noOcclusion().noCollision().instabreak().replaceable().pushReaction(PushReaction.POPPED));
 		registerDefaultState(defaultBlockState().setValue(AGE.get(), AGE.getMin()));
 	}
 

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/tube_coral"
+        "recipes": "biomancy:decomposing/tube_coral"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -347,6 +347,7 @@
   "block.biomancy.water_gel_block": "Water Gel",
   "block.biomancy.water_gel_block.tooltip": "A hydrating water gel that supplies moisture to mobs and farmland without spilling liquids everywhere.",
   "fluid_type.biomancy.acid": "Acid",
+  "entity.biomancy.gas_cloud": "Gas Cloud",
   "entity.biomancy.hungry_flesh_blob": "Hungry Flesh Blob",
   "entity.biomancy.flesh_blob": "Flesh Blob",
   "entity.biomancy.legacy_flesh_blob": "Legacy Flesh Blob",

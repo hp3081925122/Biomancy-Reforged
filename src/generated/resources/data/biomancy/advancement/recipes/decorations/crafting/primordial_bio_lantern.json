@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/primordial_bio_lantern"
+        "recipes": "biomancy:crafting/primordial_bio_lantern"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

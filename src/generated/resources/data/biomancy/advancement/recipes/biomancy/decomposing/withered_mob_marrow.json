@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/withered_mob_marrow"
+        "recipes": "biomancy:decomposing/withered_mob_marrow"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

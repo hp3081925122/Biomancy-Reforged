@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/gray_dye"
+        "recipes": "biomancy:crafting/gray_dye"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

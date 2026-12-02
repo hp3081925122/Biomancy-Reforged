@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/primordial_cradle"
+        "recipes": "biomancy:crafting/primordial_cradle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

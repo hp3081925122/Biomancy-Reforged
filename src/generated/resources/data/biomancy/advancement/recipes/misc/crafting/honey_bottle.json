@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/honey_bottle"
+        "recipes": "biomancy:crafting/honey_bottle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

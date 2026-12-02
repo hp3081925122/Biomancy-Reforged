@@ -347,6 +347,7 @@
   "block.biomancy.water_gel_block": "水凝胶",
   "block.biomancy.water_gel_block.tooltip": "一种保湿水凝胶，可为生物和耕地提供水分，而不会四处流淌。",
   "fluid_type.biomancy.acid": "酸液",
+  "entity.biomancy.gas_cloud": "毒气云",
   "entity.biomancy.hungry_flesh_blob": "饥饿肉团",
   "entity.biomancy.flesh_blob": "肉团",
   "entity.biomancy.legacy_flesh_blob": "旧版肉块",

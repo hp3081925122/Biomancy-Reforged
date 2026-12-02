@@ -33,7 +33,7 @@ public class MawHopperRenderer extends CustomGeoBlockRenderer<MawHopperBlockEnti
 
 		PoseStack poseStack = renderPassInfo.poseStack();
 		poseStack.translate(0, 0.5, 0);
-		poseStack.mulPose(rotation);
+		poseStack.rotate(rotation);
 		poseStack.translate(0, -0.5, 0);
 	}
 

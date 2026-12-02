@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/fire_coral"
+        "recipes": "biomancy:decomposing/fire_coral"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

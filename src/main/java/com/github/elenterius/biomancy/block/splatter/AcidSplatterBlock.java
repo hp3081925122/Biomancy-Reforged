@@ -21,16 +21,11 @@ import java.util.List;
 
 public class AcidSplatterBlock extends SplatterBlock {
 
-	public static final MapCodec<AcidSplatterBlock> CODEC = simpleCodec(AcidSplatterBlock::new);
 
 	public AcidSplatterBlock(Properties properties) {
 		super(properties);
 	}
 
-	@Override
-	protected MapCodec<? extends AcidSplatterBlock> codec() {
-		return CODEC;
-	}
 
 	@Override
 	protected boolean reduceSplatter(BlockState state, Level level, BlockPos pos, RandomSource random) {

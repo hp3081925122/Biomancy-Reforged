@@ -9,86 +9,75 @@
           "name": "minecraft:potion",
           "weight": 2,
           "quality": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_potion",
-              "id": "minecraft:healing"
-            }
-          ]
+          "modifier": {
+            "type": "minecraft:set_potion",
+            "id": "minecraft:healing"
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:golden_apple",
           "weight": 5,
-          "quality": 5,
-          "functions": [ ]
+          "quality": 5
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:bone",
           "weight": 30,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "biomancy:bone_fragments",
           "weight": 30,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "biomancy:flesh_bits",
           "weight": 30,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
             }
-          ],
-          "conditions": [ ]
+          }
         }
-      ],
-      "functions": [ ]
+      ]
     },
     {
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:map",
+          "name": "minecraft:filled_map",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:exploration_map",
-              "destination": "biomancy:giant_worm",
+              "type": "minecraft:exploration_map",
+              "destination": "#biomancy:giant_worm",
               "decoration": "monument",
               "zoom": 1,
               "skip_existing_chunks": false
             },
             {
-              "function": "minecraft:set_name",
+              "type": "minecraft:set_name",
               "name": {
                 "translate": "filled_map.biomancy.giant_worm"
               }
@@ -98,10 +87,7 @@
       ]
     },
     {
-      "rolls": {
-        "type": "minecraft:constant",
-        "value": 1
-      },
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:empty",
@@ -109,18 +95,18 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:map",
+          "name": "minecraft:filled_map",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:exploration_map",
-              "destination": "biomancy:vault",
+              "type": "minecraft:exploration_map",
+              "destination": "#biomancy:vault",
               "decoration": "red_x",
               "zoom": 1,
               "skip_existing_chunks": false
             },
             {
-              "function": "minecraft:set_name",
+              "type": "minecraft:set_name",
               "name": {
                 "translate": "filled_map.biomancy.vault"
               }

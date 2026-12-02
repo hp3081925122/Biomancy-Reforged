@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/skeleton_skull"
+        "recipes": "biomancy:bio_forging/skeleton_skull"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

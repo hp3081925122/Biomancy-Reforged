@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/active_muscle"
+        "recipes": "biomancy:bio_forging/active_muscle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

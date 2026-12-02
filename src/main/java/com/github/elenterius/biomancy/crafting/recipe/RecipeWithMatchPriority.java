@@ -27,7 +27,9 @@ public interface RecipeWithMatchPriority extends Recipe<RecipeInput> {
 
 	@Override
 	default PlacementInfo placementInfo() {
-		return PlacementInfo.NOT_PLACEABLE;
+		// 26.3 RecipeManager 对非特殊配方会检查 placementInfo，按实际原料构建以消除空原料警告
+		List<Ingredient> ingredients = getIngredients();
+		return ingredients.isEmpty() ? PlacementInfo.NOT_PLACEABLE : PlacementInfo.create(ingredients);
 	}
 
 	static List<Ingredient> getIngredientsOf(Recipe<?> recipe) {

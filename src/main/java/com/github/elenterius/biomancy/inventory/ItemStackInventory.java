@@ -5,8 +5,8 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.github.elenterius.biomancy.inventory.compat.IItemHandler;
+import com.github.elenterius.biomancy.inventory.compat.ItemStackHandler;
 
 public class ItemStackInventory {
 

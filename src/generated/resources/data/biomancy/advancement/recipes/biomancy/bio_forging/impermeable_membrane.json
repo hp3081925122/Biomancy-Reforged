@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/impermeable_membrane"
+        "recipes": "biomancy:bio_forging/impermeable_membrane"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/gelling_agent"
+        "recipes": "biomancy:crafting/gelling_agent"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

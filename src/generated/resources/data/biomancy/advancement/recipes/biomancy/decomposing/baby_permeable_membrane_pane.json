@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/baby_permeable_membrane_pane"
+        "recipes": "biomancy:decomposing/baby_permeable_membrane_pane"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

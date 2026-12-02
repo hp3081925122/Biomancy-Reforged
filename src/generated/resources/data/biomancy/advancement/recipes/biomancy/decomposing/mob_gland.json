@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/mob_gland"
+        "recipes": "biomancy:decomposing/mob_gland"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

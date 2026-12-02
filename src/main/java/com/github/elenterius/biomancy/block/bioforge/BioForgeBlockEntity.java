@@ -1,6 +1,6 @@
 package com.github.elenterius.biomancy.block.bioforge;
 
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import com.github.elenterius.biomancy.inventory.compat.IItemHandlerModifiable;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.core.HolderLookup;
@@ -32,7 +32,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.github.elenterius.biomancy.inventory.compat.IItemHandler;
 import org.jspecify.annotations.Nullable;
 import com.geckolib.animatable.GeoBlockEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;

@@ -2,6 +2,7 @@ package com.github.elenterius.biomancy.datagen.loot;
 
 import com.github.elenterius.biomancy.loot.DespoilLootModifier;
 import com.google.common.collect.Sets;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -11,21 +12,29 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.storage.loot.LootTable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.BiConsumer;
 
 public abstract class DespoilLootProvider implements LootTableSubProvider {
 
-	protected final HolderLookup.Provider registries;
+	protected final LootTableSubProvider.@Nullable Context output;
+	protected final HolderGetter<Enchantment> enchantments;
 	private final Map<Identifier, LootTableBuilder> mobToDespoilLootMap = new HashMap<>();
 
+	protected DespoilLootProvider(LootTableSubProvider.Context output) {
+		this.output = output;
+		this.enchantments = output.lookup(Registries.ENCHANTMENT);
+	}
+
 	protected DespoilLootProvider(HolderLookup.Provider registries) {
-		this.registries = registries;
+		this.output = null;
+		this.enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
 	}
 
 	protected boolean canHaveLootTable(EntityType<?> entityType) {
@@ -57,7 +66,7 @@ public abstract class DespoilLootProvider implements LootTableSubProvider {
 	public abstract void generate();
 
 	@Override
-	public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+	public void run() {
 		generate();
 
 		Set<Identifier> uniqueLootTables = Sets.newHashSet();
@@ -69,7 +78,7 @@ public abstract class DespoilLootProvider implements LootTableSubProvider {
 					Identifier entityTypeId = entry.getKey();
 					throw new IllegalStateException(String.format(Locale.ROOT, "Duplicate despoil loottable '%s' for '%s'", lootTableBuilder.id, entityTypeId));
 				}
-				else {
+				else if (output != null) {
 					output.accept(ResourceKey.create(Registries.LOOT_TABLE, lootTableBuilder.id), lootTableBuilder.builder);
 				}
 			}

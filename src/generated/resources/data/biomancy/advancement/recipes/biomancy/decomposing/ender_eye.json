@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/ender_eye"
+        "recipes": "biomancy:decomposing/ender_eye"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

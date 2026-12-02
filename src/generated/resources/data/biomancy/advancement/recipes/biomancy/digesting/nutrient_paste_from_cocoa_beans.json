@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:digesting/nutrient_paste_from_cocoa_beans"
+        "recipes": "biomancy:digesting/nutrient_paste_from_cocoa_beans"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

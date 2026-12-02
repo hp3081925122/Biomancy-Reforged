@@ -30,9 +30,9 @@ public class OrientedGeoProjectileRenderer<T extends Entity & GeoAnimatable> ext
 
 	@Override
 	protected void applyRotations(RenderPassInfo<EntityRenderState> renderPassInfo, PoseStack poseStack, float nativeScale) {
-		poseStack.mulPose(Axis.YP.rotationDegrees(renderPassInfo.getOrDefaultGeckolibData(Y_ROT, 0f)));
-		poseStack.mulPose(Axis.XP.rotationDegrees(-renderPassInfo.getOrDefaultGeckolibData(X_ROT, 0f)));
-		poseStack.mulPose(Axis.YP.rotationDegrees(180f));
+		poseStack.rotate(Axis.YP.rotationDegrees(renderPassInfo.getOrDefaultGeckolibData(Y_ROT, 0f)));
+		poseStack.rotate(Axis.XP.rotationDegrees(-renderPassInfo.getOrDefaultGeckolibData(X_ROT, 0f)));
+		poseStack.rotate(Axis.YP.rotationDegrees(180f));
 	}
 
 }

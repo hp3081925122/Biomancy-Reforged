@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/crimson_fungus"
+        "recipes": "biomancy:decomposing/crimson_fungus"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

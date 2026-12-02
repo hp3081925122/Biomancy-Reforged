@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:digesting/nutrient_paste_from_melon_juice"
+        "recipes": "biomancy:digesting/nutrient_paste_from_melon_juice"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

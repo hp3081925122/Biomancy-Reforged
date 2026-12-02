@@ -1,14 +1,17 @@
 {
   "type": "biomancy:cat_morning_gift",
-  "conditions": [
-    {
-      "condition": "minecraft:entity_properties",
-      "entity": "this",
-      "predicate": {}
-    },
-    {
-      "condition": "neoforge:loot_table_id",
-      "loot_table_id": "minecraft:gameplay/cat_morning_gift"
-    }
-  ]
+  "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+      {
+        "type": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {}
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:gameplay/cat_morning_gift"
+      }
+    ]
+  }
 }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/melon_slice"
+        "recipes": "biomancy:decomposing/melon_slice"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -89,7 +89,7 @@ public abstract class OwnableBlock extends BaseEntityBlock implements BlockToolt
 
 	@Override
 	public PushReaction getPistonPushReaction(BlockState state) {
-		return PushReaction.BLOCK;
+		return PushReaction.IMMOVEABLE;
 	}
 
 }

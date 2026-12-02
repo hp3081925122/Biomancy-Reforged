@@ -85,7 +85,7 @@ public class ExtractorItem extends Item implements KeyPressListener, ItemTooltip
 				if (!essenceStack.isEmpty()) {
 					if (player != null) {
 						if (!player.addItem(essenceStack)) {
-							player.drop(essenceStack, false);
+							player.drop(essenceStack, false, net.minecraft.util.Prediction.SERVER_ONLY);
 						}
 						stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
 					}

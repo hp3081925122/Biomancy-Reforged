@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/oxeye_daisy"
+        "recipes": "biomancy:decomposing/oxeye_daisy"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

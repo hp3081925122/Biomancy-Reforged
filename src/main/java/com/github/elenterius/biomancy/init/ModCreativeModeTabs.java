@@ -19,8 +19,9 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.crafting.RecipeMap;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.level.Level;
@@ -121,45 +122,34 @@ public final class ModCreativeModeTabs {
 					output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, ModPotions.PRIMORDIAL_INFESTATION));
 					output.accept(PotionContents.createItemStack(Items.LINGERING_POTION, ModPotions.PRIMORDIAL_INFESTATION));
 
-					PotionBrewing potionBrewing = resolvePotionBrewing();
-					if (potionBrewing != null) {
-						Set<Holder<Potion>> potions = PotionSerumRecipes.getPotions(potionBrewing);
+					RecipeMap recipeMap = resolveRecipeMap();
+					if (recipeMap != null) {
+						Set<Holder<Potion>> potions = PotionSerumRecipes.getPotions(recipeMap);
 						for (Holder<Potion> potion : potions) {
 							output.accept(ModItems.POTION_SERUM.get().getInstanceFrom(potion));
 						}
 						BiomancyMod.LOGGER.debug("Populated {} potion serums for bio_alchemy creative tab on dist {}", potions.size(), FMLEnvironment.getDist());
 					}
 					else {
-						BiomancyMod.LOGGER.debug("Skipped potion serums for bio_alchemy creative tab: PotionBrewing unavailable on dist {}", FMLEnvironment.getDist());
+						BiomancyMod.LOGGER.debug("Skipped potion serums for bio_alchemy creative tab: RecipeMap unavailable on dist {}", FMLEnvironment.getDist());
 					}
 
 				});
 	}
 
-	private static @Nullable PotionBrewing resolvePotionBrewing() {
-		// 仅在客户端环境通过独立静态内部类读取客户端维度，避免专用服加载 ClientLevel
-		if (FMLEnvironment.getDist().isClient()) {
-			PotionBrewing clientBrewing = ClientPotionBrewingAccess.getPotionBrewing();
-			if (clientBrewing != null) {
-				return clientBrewing;
-			}
+	private static @Nullable RecipeMap resolveRecipeMap() {
+		// 优先读取已同步的客户端配方表；服务端或集成服回退到当前服务器的 RecipeManager，全程无客户端类引用
+		RecipeMap clientRecipes = com.github.elenterius.biomancy.crafting.recipe.RecipeMaps.getClientRecipeMap();
+		if (!clientRecipes.byType(RecipeType.BREWING).isEmpty()) {
+			return clientRecipes;
 		}
 
 		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
 		if (server != null) {
-			return server.potionBrewing();
+			return server.getRecipeManager().recipeMap();
 		}
 
 		return null;
-	}
-
-	private static final class ClientPotionBrewingAccess {
-		private ClientPotionBrewingAccess() {}
-
-		private static @Nullable PotionBrewing getPotionBrewing() {
-			Level level = com.github.elenterius.biomancy.util.ClientUtil.getLevel();
-			return level != null ? level.potionBrewing() : null;
-		}
 	}
 
 	private static CreativeModeTab.Builder devTab(CreativeModeTab.Builder builder) {
@@ -187,7 +177,7 @@ public final class ModCreativeModeTabs {
 
 					ServerLevel level = server.getLevel(Level.OVERWORLD);
 					if (level != null) {
-						Stream<Identifier> templates = level.getStructureManager().listTemplates().filter(id -> id.getNamespace().equals(BiomancyMod.MOD_ID));
+						Stream<Identifier> templates = level.getStructureTemplateManager().listTemplates().filter(id -> id.getNamespace().equals(BiomancyMod.MOD_ID));
 						templates.forEach(id -> {
 							ItemStack stack = new ItemStack(Blocks.STRUCTURE_BLOCK);
 							stack.set(DataComponents.CUSTOM_NAME, ComponentUtil.literal(id.toString()));

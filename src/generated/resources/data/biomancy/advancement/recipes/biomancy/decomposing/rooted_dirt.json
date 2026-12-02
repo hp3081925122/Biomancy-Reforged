@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/rooted_dirt"
+        "recipes": "biomancy:decomposing/rooted_dirt"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

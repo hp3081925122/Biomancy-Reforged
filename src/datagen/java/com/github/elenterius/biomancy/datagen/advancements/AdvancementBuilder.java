@@ -13,6 +13,7 @@ import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.advancements.triggers.ImpossibleTrigger;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -21,7 +22,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 
 import java.util.Objects;
-import java.util.function.Consumer;
 
 public class AdvancementBuilder {
 
@@ -148,6 +148,11 @@ public class AdvancementBuilder {
 		return this;
 	}
 
+	public AdvancementBuilder rewardsRecipe(String recipePath) {
+		internalBuilder.rewards(AdvancementRewards.Builder.recipe(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, createRL(recipePath))));
+		return this;
+	}
+
 	public AdvancementBuilder rewardsExperience(int amount) {
 		internalBuilder.rewards(AdvancementRewards.Builder.experience(amount));
 		return this;
@@ -163,14 +168,20 @@ public class AdvancementBuilder {
 		return this;
 	}
 
-	public AdvancementHolder save(Consumer<AdvancementHolder> consumer) throws IllegalStateException {
-		return save(consumer, modId);
+	public AdvancementHolder save(BootstrapContext<Advancement> output) throws IllegalStateException {
+		return save(output, modId);
 	}
 
-	public AdvancementHolder save(Consumer<AdvancementHolder> consumer, String category) throws IllegalStateException {
+	public AdvancementHolder save(BootstrapContext<Advancement> output, String category) throws IllegalStateException {
 		if (empty) {
-			internalBuilder.display(icon.isEmpty() ? new ItemStackTemplate(Items.STRUCTURE_VOID) : ItemStackTemplate.fromNonEmptyStack(icon), ComponentUtil.EMPTY, ComponentUtil.EMPTY, background, frameType, showToast, announceToChat, hidden);
-			return internalBuilder.save(consumer, createRL(category + "/" + id).toString());
+			ItemStackTemplate iconTemplate = icon.isEmpty() ? new ItemStackTemplate(Items.STRUCTURE_VOID) : ItemStackTemplate.fromNonEmptyStack(icon);
+			if (background != null) {
+				internalBuilder.rootDisplay(iconTemplate, ComponentUtil.EMPTY, ComponentUtil.EMPTY, background, frameType, showToast, announceToChat, hidden);
+			}
+			else {
+				internalBuilder.display(iconTemplate, ComponentUtil.EMPTY, ComponentUtil.EMPTY, frameType, showToast, announceToChat, hidden);
+			}
+			return internalBuilder.save(output, createRL(category + "/" + id).toString());
 		}
 
 		if (title == null || title.isBlank()) throw new IllegalStateException("Missing title for advancement " + createRL(category + "/" + id));
@@ -178,8 +189,14 @@ public class AdvancementBuilder {
 
 		lang.add(titleTranslationKey, title);
 		lang.add(descriptionTranslationKey, description);
-		internalBuilder.display(ItemStackTemplate.fromNonEmptyStack(icon), ComponentUtil.translatable(titleTranslationKey), ComponentUtil.translatable(descriptionTranslationKey), background, frameType, showToast, announceToChat, hidden);
-		return internalBuilder.save(consumer, createRL(category + "/" + id).toString());
+		ItemStackTemplate iconTemplate = ItemStackTemplate.fromNonEmptyStack(icon);
+		if (background != null) {
+			internalBuilder.rootDisplay(iconTemplate, ComponentUtil.translatable(titleTranslationKey), ComponentUtil.translatable(descriptionTranslationKey), background, frameType, showToast, announceToChat, hidden);
+		}
+		else {
+			internalBuilder.display(iconTemplate, ComponentUtil.translatable(titleTranslationKey), ComponentUtil.translatable(descriptionTranslationKey), frameType, showToast, announceToChat, hidden);
+		}
+		return internalBuilder.save(output, createRL(category + "/" + id).toString());
 	}
 
 	private Identifier createRL(String path) {

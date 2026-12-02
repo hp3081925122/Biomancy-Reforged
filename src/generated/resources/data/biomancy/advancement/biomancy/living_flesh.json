@@ -3,43 +3,37 @@
   "criteria": {
     "has_killed_flesh_blob": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "biomancy:flesh_blob"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "biomancy:flesh_blob"
           }
-        ]
+        }
       },
       "trigger": "minecraft:player_killed_entity"
     },
     "has_killed_hungry_flesh_blob": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "biomancy:hungry_flesh_blob"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "biomancy:hungry_flesh_blob"
           }
-        ]
+        }
       },
       "trigger": "minecraft:player_killed_entity"
     },
     "has_killed_legacy_flesh_blob": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "biomancy:legacy_flesh_blob"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "biomancy:legacy_flesh_blob"
           }
-        ]
+        }
       },
       "trigger": "minecraft:player_killed_entity"
     }

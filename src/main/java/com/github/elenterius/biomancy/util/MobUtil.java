@@ -172,7 +172,7 @@ public final class MobUtil {
 			T newMob = oldMob.convertTo(outcomeMobType, ConversionParams.single(oldMob, copyEquipment, copyEquipment), converted -> {});
 			if (newMob != null) {
 				newMob.finalizeSpawn(world, world.getCurrentDifficultyAt(oldMob.blockPosition()), EntitySpawnReason.CONVERSION, null);
-				newMob.invulnerableTime = 60;
+				newMob.setInvulnerableTime(60);
 				onConvert.accept(oldMob, newMob);
 				EventHooks.onLivingConvert(oldMob, newMob);
 				return true;
@@ -195,7 +195,7 @@ public final class MobUtil {
 						if (livingEntity instanceof Mob mob) {
 							mob.finalizeSpawn(world, world.getCurrentDifficultyAt(oldEntity.blockPosition()), EntitySpawnReason.CONVERSION, null);
 						}
-						livingEntity.invulnerableTime = 60;
+						livingEntity.setInvulnerableTime(60);
 						EventHooks.onLivingConvert(oldEntity, livingEntity);
 						return true;
 					}

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/enchanted_golden_apple"
+        "recipes": "biomancy:decomposing/enchanted_golden_apple"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

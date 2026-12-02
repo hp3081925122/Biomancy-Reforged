@@ -57,5 +57,8 @@
         -4.5
       ]
     }
+  },
+  "textures": {
+    "particle": "biomancy:item/extractor_icon"
   }
 }

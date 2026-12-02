@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:stonecutting/fibrous_flesh_slab_from_fibrous_flesh"
+        "recipes": "biomancy:stonecutting/fibrous_flesh_slab_from_fibrous_flesh"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

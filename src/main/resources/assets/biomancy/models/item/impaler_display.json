@@ -75,5 +75,8 @@
         -4.5
       ]
     }
+  },
+  "textures": {
+    "particle": "biomancy:item/weapon/impaler_icon"
   }
 }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/pearlescent_froglight"
+        "recipes": "biomancy:decomposing/pearlescent_froglight"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/verdant_froglight"
+        "recipes": "biomancy:decomposing/verdant_froglight"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

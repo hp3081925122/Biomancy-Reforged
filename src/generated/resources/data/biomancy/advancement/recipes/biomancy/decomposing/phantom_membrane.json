@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/phantom_membrane"
+        "recipes": "biomancy:decomposing/phantom_membrane"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

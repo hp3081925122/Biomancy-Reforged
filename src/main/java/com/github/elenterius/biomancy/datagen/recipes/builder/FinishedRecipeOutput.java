@@ -6,6 +6,9 @@ import com.google.gson.JsonObject;
 import com.mojang.serialization.DynamicOps;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.Registry;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
@@ -15,6 +18,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.stream.Stream;
 
 public record FinishedRecipeOutput(Consumer<FinishedRecipe> consumer) implements RecipeOutput {
 
@@ -33,7 +37,14 @@ public record FinishedRecipeOutput(Consumer<FinishedRecipe> consumer) implements
 	}
 
 	@Override
-	public void includeRootAdvancement() {
+	public <S> HolderGetter<S> lookup(ResourceKey<? extends Registry<? extends S>> key) {
+		throw new UnsupportedOperationException("FinishedRecipeOutput does not provide registry lookup for " + key);
+	}
+
+	@Override
+	@SuppressWarnings("deprecation")
+	public <S> Stream<Holder.Reference<S>> listContextElements(ResourceKey<? extends Registry<? extends S>> key) {
+		return Stream.empty();
 	}
 
 	public record VanillaRecipe(Identifier id, Recipe<?> recipe, @Nullable AdvancementHolder advancement, List<ICondition> conditions) implements FinishedRecipe {
@@ -60,7 +71,7 @@ public record FinishedRecipeOutput(Consumer<FinishedRecipe> consumer) implements
 
 		@Override
 		public void serializeRecipeData(JsonObject json, DynamicOps<JsonElement> ops) {
-			JsonObject encoded = Recipe.CODEC.encodeStart(ops, recipe).getOrThrow().getAsJsonObject();
+			JsonObject encoded = Recipe.DIRECT_CODEC.encodeStart(ops, recipe).getOrThrow().getAsJsonObject();
 			encoded.entrySet().forEach(entry -> {
 				if (!entry.getKey().equals("type")) json.add(entry.getKey(), entry.getValue());
 			});

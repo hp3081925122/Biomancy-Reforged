@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/warped_fungus"
+        "recipes": "biomancy:decomposing/warped_fungus"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/packed_flesh_stairs"
+        "recipes": "biomancy:bio_forging/packed_flesh_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

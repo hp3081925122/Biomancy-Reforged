@@ -5,7 +5,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import com.github.elenterius.biomancy.util.ItemStackFilter;
 import com.github.elenterius.biomancy.util.ItemStackFilterList;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.github.elenterius.biomancy.inventory.compat.IItemHandler;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;

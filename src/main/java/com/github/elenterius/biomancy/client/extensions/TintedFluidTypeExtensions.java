@@ -1,21 +1,18 @@
 package com.github.elenterius.biomancy.client.extensions;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.Lightmap;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.ScreenEffectRenderer;
 import net.minecraft.client.renderer.block.FluidModel;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.fluid.FluidTintSources;
-import org.joml.Matrix4f;
 import org.joml.Vector4f;
 
 public class TintedFluidTypeExtensions implements IClientFluidTypeExtensions {
@@ -35,29 +32,6 @@ public class TintedFluidTypeExtensions implements IClientFluidTypeExtensions {
 		return new FluidModel.Unbaked(new Material(STILL_TEXTURE), new Material(FLOWING_TEXTURE), new Material(OVERLAY_TEXTURE), FluidTintSources.constant(colorARGB));
 	}
 
-	public static void renderTintedScreenOverlay(Minecraft minecraft, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, Identifier texture, int colorARGB) {
-		LocalPlayer player = minecraft.player;
-
-		BlockPos blockPos = BlockPos.containing(player.getX(), player.getEyeY(), player.getZ());
-		float brightness = Lightmap.getBrightness(player.level().dimensionType(), player.level().getMaxLocalRawBrightness(blockPos));
-		float red = (ARGB.red(colorARGB) / 255f) * brightness;
-		float green = (ARGB.green(colorARGB) / 255f) * brightness;
-		float blue = (ARGB.blue(colorARGB) / 255f) * brightness;
-		int color = ARGB.colorFromFloat(0.5f, red, green, blue);
-
-		float uOffset = -player.getYRot() / 64f;
-		float vOffset = player.getXRot() / 64f;
-		float depth = -0.5f;
-
-		submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.blockScreenEffect(texture), (pose, consumer) -> {
-			Matrix4f matrix4f = pose.pose();
-			consumer.addVertex(matrix4f, -1f, -1f, depth).setUv(4f + uOffset, 4f + vOffset).setColor(color);
-			consumer.addVertex(matrix4f, 1f, -1f, depth).setUv(uOffset, 4f + vOffset).setColor(color);
-			consumer.addVertex(matrix4f, 1f, 1f, depth).setUv(uOffset, vOffset).setColor(color);
-			consumer.addVertex(matrix4f, -1f, 1f, depth).setUv(4f + uOffset, vOffset).setColor(color);
-		});
-	}
-
 	@Override
 	public void modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkenWorldAmount, Vector4f fluidFogColor) {
 		float red = (ARGB.red(colorARGB) / 255f) * fluidFogColor.x();
@@ -72,8 +46,17 @@ public class TintedFluidTypeExtensions implements IClientFluidTypeExtensions {
 	}
 
 	@Override
-	public void renderOverlay(Minecraft mc, PoseStack poseStack, SubmitNodeCollector submitNodeCollector) {
-		renderTintedScreenOverlay(mc, poseStack, submitNodeCollector, INSIDE_FLUID_TEXTURE, colorARGB);
+	public void extractOverlay(Minecraft minecraft, LocalPlayer player, PlayerRenderState playerRenderState, BlockPos eyePos, float brightness) {
+		// 26.3 通过 PlayerRenderState 提取染色流体视角覆盖层，完整保留 0.5 透明度与光照调制
+		float red = (ARGB.red(colorARGB) / 255f) * brightness;
+		float green = (ARGB.green(colorARGB) / 255f) * brightness;
+		float blue = (ARGB.blue(colorARGB) / 255f) * brightness;
+		int color = ARGB.colorFromFloat(0.5f, red, green, blue);
+		PlayerRenderState.WaterOverlay overlay = new PlayerRenderState.WaterOverlay(color, -player.getYRot() / 64f, player.getXRot() / 64f);
+		playerRenderState.customFluidOverlayRenderer = (_, _, submitNodeCollector, poseStack, _, _, _) -> {
+			ScreenEffectRenderer.submitFluid(overlay, poseStack, submitNodeCollector, INSIDE_FLUID_TEXTURE);
+			return true;
+		};
 	}
 
 }

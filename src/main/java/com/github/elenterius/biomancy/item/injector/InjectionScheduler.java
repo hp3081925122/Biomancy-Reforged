@@ -54,9 +54,9 @@ final class InjectionScheduler {
 
 		if (victim instanceof LivingEntity target) {
 			if (!injectionSuccess) {
-				Item injectorItem = stack.getItem();
+				ItemStack brokenCopy = stack.copy();
 				stack.hurtAndBreak(2, level, player, item -> {});
-				player.onEquippedItemBroken(injectorItem, EquipmentSlot.MAINHAND);
+				player.onEquippedItemBroken(brokenCopy, EquipmentSlot.MAINHAND);
 				injector.broadcastAnimation(level, player, stack, InjectorItem.InjectorAnimation.REGROW_NEEDLE);
 				player.getCooldowns().addCooldown(stack, InjectorItem.COOL_DOWN_TICKS * 2);
 				return;

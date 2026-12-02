@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/shroomlight"
+        "recipes": "biomancy:decomposing/shroomlight"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

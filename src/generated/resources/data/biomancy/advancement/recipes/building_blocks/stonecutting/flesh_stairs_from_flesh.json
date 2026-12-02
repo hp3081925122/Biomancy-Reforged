@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:stonecutting/flesh_stairs_from_flesh"
+        "recipes": "biomancy:stonecutting/flesh_stairs_from_flesh"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

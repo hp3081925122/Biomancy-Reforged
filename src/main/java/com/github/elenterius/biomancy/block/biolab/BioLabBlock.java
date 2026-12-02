@@ -52,7 +52,6 @@ import java.util.stream.Stream;
 
 public class BioLabBlock extends HorizontalFacingMachineBlock implements BlockTooltipProvider {
 
-	public static final MapCodec<BioLabBlock> CODEC = simpleCodec(BioLabBlock::new);
 
 	public static final VoxelShape SHAPE_NORTH = createShape(Direction.NORTH);
 	public static final VoxelShape SHAPE_SOUTH = createShape(Direction.SOUTH);
@@ -63,10 +62,6 @@ public class BioLabBlock extends HorizontalFacingMachineBlock implements BlockTo
 		super(properties);
 	}
 
-	@Override
-	protected MapCodec<? extends BioLabBlock> codec() {
-		return CODEC;
-	}
 
 	private static VoxelShape createShape(Direction direction) {
 		return Stream.of(

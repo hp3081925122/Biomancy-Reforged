@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/bio_lantern_yellow"
+        "recipes": "biomancy:bio_forging/bio_lantern_yellow"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

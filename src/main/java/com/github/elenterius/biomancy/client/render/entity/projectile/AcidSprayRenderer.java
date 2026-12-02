@@ -73,7 +73,7 @@ public class AcidSprayRenderer extends EntityRenderer<AcidSprayProjectile, AcidS
 		float b = (state.color & 255) / 255f;
 
 		poseStack.pushPose();
-		poseStack.mulPose(camera.orientation);
+		poseStack.rotate(camera.orientation);
 		poseStack.scale(0.5f, 0.5f, 0.5f);
 		poseStack.translate(0f, -(0.5f + Y_OFFSET), 0f);
 		submitNodeCollector.submitCustomGeometry(poseStack, ModRenderTypes.positionTexColor(TEXTURE), (pose, consumer) -> {

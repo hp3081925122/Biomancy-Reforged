@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/bloomberry"
+        "recipes": "biomancy:decomposing/bloomberry"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

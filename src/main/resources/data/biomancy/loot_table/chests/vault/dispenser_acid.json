@@ -6,11 +6,9 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "biomancy:acid_bucket",
-          "functions": [ ]
+          "name": "biomancy:acid_bucket"
         }
       ]
     }
-  ],
-  "functions": [ ]
+  ]
 }

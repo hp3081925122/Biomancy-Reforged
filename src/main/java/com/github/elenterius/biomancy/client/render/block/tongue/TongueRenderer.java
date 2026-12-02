@@ -64,8 +64,8 @@ public class TongueRenderer extends CustomGeoBlockRenderer<TongueBlockEntity> {
 
 		poseStack.pushPose();
 		poseStack.translate(0, 0.385, 0);
-		poseStack.mulPose(Axis.XP.rotationDegrees(90));
-		poseStack.mulPose(Axis.YP.rotationDegrees(180));
+		poseStack.rotate(Axis.XP.rotationDegrees(90));
+		poseStack.rotate(Axis.YP.rotationDegrees(180));
 		poseStack.scale(0.75f, 0.75f, 0.75f);
 
 		boolean isGUI3d = heldItem.state().usesBlockLight();

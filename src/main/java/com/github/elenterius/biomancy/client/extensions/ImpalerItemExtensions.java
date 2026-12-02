@@ -4,8 +4,10 @@ import com.github.elenterius.biomancy.init.client.ModArmPoses;
 import com.github.elenterius.biomancy.item.weapon.gun.ImpalerItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
@@ -23,8 +25,8 @@ public class ImpalerItemExtensions implements IClientItemExtensions {
 	private static void applyArmTransform(PoseStack poseStack, HumanoidArm arm, float progress, float ticks) {
 		float direction = arm == HumanoidArm.RIGHT ? 1f : -1f;
 		float invProgress = 1f - progress;
-		poseStack.mulPose(Axis.YP.rotationDegrees(10f * invProgress + direction * Mth.cos(ticks * 0.09f) * 1f));
-		poseStack.mulPose(Axis.XP.rotationDegrees(-15f * invProgress + direction * Mth.sin(ticks * 0.067f) * 1f));
+		poseStack.rotate(Axis.YP.rotationDegrees(10f * invProgress + direction * Mth.cos(ticks * 0.09f) * 1f));
+		poseStack.rotate(Axis.XP.rotationDegrees(-15f * invProgress + direction * Mth.sin(ticks * 0.067f) * 1f));
 		poseStack.translate(0.56f * direction, -0.52f, -0.72f);
 	}
 
@@ -34,7 +36,10 @@ public class ImpalerItemExtensions implements IClientItemExtensions {
 	}
 
 	@Override
-	public boolean applyForgeHandTransform(PoseStack poseStack, LocalPlayer player, HumanoidArm arm, ItemStack itemInHand, float partialTick, float equipProcess, float swingProcess) {
+	public boolean applyForgeHandTransform(PoseStack poseStack, PlayerRenderState playerRenderState, HumanoidArm arm, ItemStack itemInHand, float partialTick, float equipProcess, float swingProcess) {
+		LocalPlayer player = Minecraft.getInstance().player;
+		if (player == null) return false;
+
 		if (player.isUsingItem() && player.getUseItemRemainingTicks() > 0 && isHandPartOfArm(player, arm, player.getUsedItemHand())) {
 			float elapsedDuration = (float) itemInHand.getUseDuration(player) - ((float) player.getUseItemRemainingTicks() - partialTick + 1f);
 			float maxChargeDuration = itemInHand.getItem() instanceof ImpalerItem impaler ? impaler.getDelayBetweenShots(itemInHand) : 1f;
@@ -47,7 +52,7 @@ public class ImpalerItemExtensions implements IClientItemExtensions {
 			return true;
 		}
 
-		if (!player.isAutoSpinAttack() && !player.swinging) {
+		if (!player.isAutoSpinAttack() && !player.isSwinging()) {
 			applyArmTransform(poseStack, arm, 0f, player.tickCount + partialTick);
 			return true;
 		}

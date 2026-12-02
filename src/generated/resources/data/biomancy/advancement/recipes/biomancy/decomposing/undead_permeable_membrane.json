@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/undead_permeable_membrane"
+        "recipes": "biomancy:decomposing/undead_permeable_membrane"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

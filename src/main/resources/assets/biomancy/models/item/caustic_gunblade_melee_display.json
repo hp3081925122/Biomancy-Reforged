@@ -116,5 +116,8 @@
         1.5
       ]
     }
+  },
+  "textures": {
+    "particle": "biomancy:item/weapon/caustic_gunblade_melee_icon"
   }
 }

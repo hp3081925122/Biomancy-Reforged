@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/toxin_grenade"
+        "recipes": "biomancy:bio_forging/toxin_grenade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

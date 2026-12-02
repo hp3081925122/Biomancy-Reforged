@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/fibrous_flesh_wall"
+        "recipes": "biomancy:crafting/fibrous_flesh_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

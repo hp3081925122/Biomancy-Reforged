@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/digester"
+        "recipes": "biomancy:bio_forging/digester"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

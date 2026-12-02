@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/beef"
+        "recipes": "biomancy:decomposing/beef"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

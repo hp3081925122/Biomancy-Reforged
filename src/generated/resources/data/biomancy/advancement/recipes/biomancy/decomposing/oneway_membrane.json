@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/oneway_membrane"
+        "recipes": "biomancy:decomposing/oneway_membrane"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

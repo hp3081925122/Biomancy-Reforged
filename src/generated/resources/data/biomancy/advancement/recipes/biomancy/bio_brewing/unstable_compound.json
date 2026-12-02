@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_brewing/unstable_compound"
+        "recipes": "biomancy:bio_brewing/unstable_compound"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

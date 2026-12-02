@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/volatile_gland"
+        "recipes": "biomancy:decomposing/volatile_gland"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

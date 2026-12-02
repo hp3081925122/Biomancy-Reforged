@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/decomposer"
+        "recipes": "biomancy:crafting/decomposer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

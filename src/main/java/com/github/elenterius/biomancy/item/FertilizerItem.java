@@ -203,7 +203,7 @@ public class FertilizerItem extends SimpleItem {
 	}
 
 	private static boolean growBonmealableBlock(Level level, BlockPos pos, BlockState state, BonemealableBlock block) {
-		if (!block.isValidBonemealTarget(level, pos, state)) return false;
+		if (!block.isValidBonemealTarget(level, pos, state, net.minecraft.world.level.block.BonemealSource.INTERACTION)) return false;
 		if (!(level instanceof ServerLevel serverLevel)) return true;
 
 		final BlockState prevState = state;
@@ -225,7 +225,7 @@ public class FertilizerItem extends SimpleItem {
 		if (state != prevState) {
 			serverLevel.setBlock(pos, state, Block.UPDATE_CLIENTS);
 		}
-		block.performBonemeal(serverLevel, serverLevel.getRandom(), pos, state);
+		block.performBonemeal(serverLevel, serverLevel.getRandom(), pos, state, net.minecraft.world.level.block.BonemealSource.INTERACTION);
 
 		serverLevel.levelEvent(LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, pos, 5);
 

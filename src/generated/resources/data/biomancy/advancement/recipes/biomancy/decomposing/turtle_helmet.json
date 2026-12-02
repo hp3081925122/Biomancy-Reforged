@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/turtle_helmet"
+        "recipes": "biomancy:decomposing/turtle_helmet"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

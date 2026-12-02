@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/acolyte_armor_leggings"
+        "recipes": "biomancy:bio_forging/acolyte_armor_leggings"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

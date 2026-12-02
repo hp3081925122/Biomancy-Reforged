@@ -17,9 +17,9 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Holder;
 import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -32,15 +32,16 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import com.github.elenterius.biomancy.loot.CopyBlockEntityDataFunction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.CopyNameFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.apache.logging.log4j.Marker;
 
@@ -61,13 +62,13 @@ public class ModBlockLoot extends BlockLootSubProvider {
 
 	private static final Set<Item> EXPLOSION_RESISTANT = Set.of();
 
-	public ModBlockLoot(HolderLookup.Provider registries) {
-		super(EXPLOSION_RESISTANT, FeatureFlags.REGISTRY.allFlags(), registries);
+	public ModBlockLoot(LootTableSubProvider.Context context) {
+		super(EXPLOSION_RESISTANT, FeatureFlags.REGISTRY.allFlags(), context);
 
 		hasSilkTouch = MatchTool.toolMatches(ItemPredicate.Builder.item().withComponents(DataComponentMatchers.Builder.components()
-				.partial(DataComponentPredicates.ENCHANTMENTS, EnchantmentsPredicate.enchantments(List.of(new EnchantmentPredicate(registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH), MinMaxBounds.Ints.atLeast(1)))))
+				.partial(DataComponentPredicates.ENCHANTMENTS, EnchantmentsPredicate.enchantments(List.of(new EnchantmentPredicate(this.enchantments.getOrThrow(Enchantments.SILK_TOUCH), MinMaxBounds.Ints.atLeast(1)))))
 				.build()));
-		hasShears = MatchTool.toolMatches(ItemPredicate.Builder.item().of(registries.lookupOrThrow(Registries.ITEM), Items.SHEARS));
+		hasShears = MatchTool.toolMatches(ItemPredicate.Builder.item().of(this.items, Items.SHEARS));
 		hasShearsOrSilkTouch = hasShears.or(hasSilkTouch);
 	}
 
@@ -79,11 +80,11 @@ public class ModBlockLoot extends BlockLootSubProvider {
 	}
 
 	protected LootTable.Builder createShearsOrSilkTouchOnlyDrop(ItemLike item) {
-		return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).when(hasShearsOrSilkTouch).add(LootItem.lootTableItem(item)));
+		return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).when(hasShearsOrSilkTouch).add(LootItem.lootTableItem(item)));
 	}
 
 	protected LootTable.Builder createNameableBioMachineTable(Block block) {
-		return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+		return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
 				.add(LootItem.lootTableItem(block)
 						.apply(CopyNameFunction.copyName(LootContext.BlockEntityTarget.BLOCK_ENTITY))
 						.apply(CopyBlockEntityDataFunction.copy("Fuel"))
@@ -91,7 +92,7 @@ public class ModBlockLoot extends BlockLootSubProvider {
 	}
 
 	protected LootTable.Builder createPrimordialCradleTable(Block block) {
-		return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+		return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
 				.add(LootItem.lootTableItem(block)
 						.apply(CopyBlockEntityDataFunction.copy("PrimalEnergy"))
 						.apply(CopyBlockEntityDataFunction.copy("ProcGenValues"))
@@ -100,7 +101,7 @@ public class ModBlockLoot extends BlockLootSubProvider {
 	}
 
 	protected LootTable.Builder dropWithInventory(Block block) {
-		return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+		return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
 				.add(LootItem.lootTableItem(block)
 						.apply(CopyNameFunction.copyName(LootContext.BlockEntityTarget.BLOCK_ENTITY))
 						.apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY).include(DataComponents.CONTAINER))
@@ -108,7 +109,7 @@ public class ModBlockLoot extends BlockLootSubProvider {
 	}
 
 	protected LootTable.Builder dropChrysalisWithEntity(Block block) {
-		return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+		return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
 				.add(LootItem.lootTableItem(block)
 						.apply(CopyNameFunction.copyName(LootContext.BlockEntityTarget.BLOCK_ENTITY))
 						.apply(CopyBlockEntityDataFunction.copy(Chrysalis.ENTITY_KEY))
@@ -116,14 +117,14 @@ public class ModBlockLoot extends BlockLootSubProvider {
 	}
 
 	protected LootTable.Builder dropMembraneSettings(Block block) {
-		return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+		return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
 				.add(LootItem.lootTableItem(block)
 						.apply(CopyBlockEntityDataFunction.copy(BiometricMembraneBlockEntity.MEMBRANE_KEY))
 				)));
 	}
 
 	protected LootTable.Builder dropOwnableInventory(Block block) {
-		return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+		return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
 				.add(LootItem.lootTableItem(block)
 						.apply(CopyNameFunction.copyName(LootContext.BlockEntityTarget.BLOCK_ENTITY))
 						.apply(CopyBlockEntityDataFunction.copy("Inventory"))
@@ -133,7 +134,7 @@ public class ModBlockLoot extends BlockLootSubProvider {
 	}
 
 	protected LootTable.Builder dropWithOwnableData(Block container) {
-		return LootTable.lootTable().withPool(applyExplosionCondition(container, LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+		return LootTable.lootTable().withPool(applyExplosionCondition(container, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
 				.add(LootItem.lootTableItem(container)
 						.apply(CopyBlockEntityDataFunction.copy("OwnerUUID"))
 						.apply(CopyBlockEntityDataFunction.copy("UserList"))
@@ -146,55 +147,51 @@ public class ModBlockLoot extends BlockLootSubProvider {
 
 	protected LootTable.Builder createDirectionalSlabTable(Block slab) {
 		return LootTable.lootTable().withPool(
-				LootPool.lootPool().setRolls(ConstantValue.exactly(1))
-						.add(applyExplosionDecay(slab, LootItem.lootTableItem(slab)
+				LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
+						.add((LootPoolEntryContainer.Builder<?>) applyExplosionDecay(slab, LootItem.lootTableItem(slab)
 								.apply(
-										SetItemCountFunction.setCount(ConstantValue.exactly(2)).when(
-												LootItemBlockStatePropertyCondition
-														.hasBlockStateProperties(slab)
-														.setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DirectionalSlabBlock.TYPE, DirectionalSlabType.FULL))
+										SetItemCountFunction.setCount(ContextIntProviders.exactly(2)).when(
+												MatchBlock.blockMatches(this.blocks, slab, StatePropertiesPredicate.Builder.properties().hasProperty(DirectionalSlabBlock.TYPE, DirectionalSlabType.FULL))
 										))
 						)));
 	}
 
 	protected LootTable.Builder createFleshSpikeTable(FleshSpikeBlock block) {
 		return LootTable.lootTable().withPool(LootPool.lootPool()
-				.setRolls(ConstantValue.exactly(1))
-				.add(applyExplosionDecay(block, LootItem.lootTableItem(block).apply(
+				.setRolls(ContextIntProviders.exactly(1))
+				.add((LootPoolEntryContainer.Builder<?>) applyExplosionDecay(block, LootItem.lootTableItem(block).apply(
 						IntStream.range(FleshSpikeBlock.SPIKES.getMin() + 1, FleshSpikeBlock.SPIKES.getMax() + 1).boxed().toList(),
-						spikes -> SetItemCountFunction.setCount(ConstantValue.exactly(spikes))
-								.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(FleshSpikeBlock.SPIKES.get(), spikes)))
+						spikes -> SetItemCountFunction.setCount(ContextIntProviders.exactly(spikes))
+								.when(MatchBlock.blockMatches(this.blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(FleshSpikeBlock.SPIKES.get(), spikes)))
 				))));
 	}
 
 	protected LootTable.Builder drop(Item item) {
 		return LootTable.lootTable().withPool(LootPool.lootPool()
-				.setRolls(ConstantValue.exactly(1))
-				.add(applyExplosionDecay(item, LootItem.lootTableItem(item))));
+				.setRolls(ContextIntProviders.exactly(1))
+				.add((LootPoolEntryContainer.Builder<?>) applyExplosionDecay(item, LootItem.lootTableItem(item))));
 	}
 
 	protected LootTable.Builder createMultifaceBlockDrops(SimpleMultiFaceBlock block) {
 		return LootTable.lootTable().withPool(LootPool.lootPool()
-				.add(applyExplosionDecay(block, LootItem.lootTableItem(block)
+				.add((LootPoolEntryContainer.Builder<?>) applyExplosionDecay(block, LootItem.lootTableItem(block)
 						.apply(
 								Direction.values(),
-								face -> SetItemCountFunction.setCount(ConstantValue.exactly(1), true)
-										.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-												.setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SimpleMultiFaceBlock.getFaceProperty(face), true)))
+								face -> SetItemCountFunction.setCount(ContextIntProviders.exactly(1), true)
+										.when(MatchBlock.blockMatches(this.blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(SimpleMultiFaceBlock.getFaceProperty(face), true)))
 						)
-						.apply(SetItemCountFunction.setCount(ConstantValue.exactly(-1), true)))));
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(-1), true)))));
 	}
 
 	protected LootTable.Builder createMultifaceBlockDrops(MultifaceBlock block) {
 		return LootTable.lootTable().withPool(LootPool.lootPool()
-				.add(applyExplosionDecay(block, LootItem.lootTableItem(block)
+				.add((LootPoolEntryContainer.Builder<?>) applyExplosionDecay(block, LootItem.lootTableItem(block)
 						.apply(
 								Direction.values(),
-								face -> SetItemCountFunction.setCount(ConstantValue.exactly(1), true)
-										.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-												.setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(MultifaceBlock.getFaceProperty(face), true)))
+								face -> SetItemCountFunction.setCount(ContextIntProviders.exactly(1), true)
+										.when(MatchBlock.blockMatches(this.blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(MultifaceBlock.getFaceProperty(face), true)))
 						)
-						.apply(SetItemCountFunction.setCount(ConstantValue.exactly(-1), true)))));
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(-1), true)))));
 	}
 
 	@Override
@@ -260,7 +257,7 @@ public class ModBlockLoot extends BlockLootSubProvider {
 		add(ModBlocks.MALIGNANT_FLESH_SLAB.get(), this::createDirectionalSlabTable);
 		dropSelf(ModBlocks.MALIGNANT_FLESH_STAIRS.get());
 		dropSelf(ModBlocks.MALIGNANT_FLESH_WALL.get());
-		add(ModBlocks.MALIGNANT_FLESH_VEINS.get(), block -> createMultifaceBlockDrops(block, hasShearsOrSilkTouch));
+		add(ModBlocks.MALIGNANT_FLESH_VEINS.get(), block -> createMultifaceBlockDrops(block, Holder.direct(hasShearsOrSilkTouch.build())));
 		add(ModBlocks.PRIMAL_BLOOM.get(), this::createShearsOrSilkTouchOnlyDrop);
 		dropSelf(ModBlocks.PRIMAL_ORIFICE.get());
 		dropSelf(ModBlocks.PRIMAL_BONE.get());

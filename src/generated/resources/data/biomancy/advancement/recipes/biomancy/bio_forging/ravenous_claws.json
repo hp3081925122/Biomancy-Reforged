@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/ravenous_claws"
+        "recipes": "biomancy:bio_forging/ravenous_claws"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

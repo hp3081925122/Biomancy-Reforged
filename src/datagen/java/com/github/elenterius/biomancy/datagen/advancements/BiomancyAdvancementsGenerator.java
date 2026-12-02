@@ -7,10 +7,12 @@ import com.github.elenterius.biomancy.init.ModEntityTypes;
 import com.github.elenterius.biomancy.init.ModItems;
 import com.github.elenterius.biomancy.init.ModVillagerTrades;
 import com.github.elenterius.biomancy.init.tags.ModItemTags;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementType;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -20,15 +22,15 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.data.advancements.AdvancementSubProvider;
 
 import java.util.Comparator;
-import java.util.function.Consumer;
 
 import static com.github.elenterius.biomancy.datagen.advancements.ModAdvancementProvider.*;
 
-public class BiomancyAdvancementsGenerator implements AdvancementSubProvider {
+public class BiomancyAdvancementsGenerator extends AdvancementSubProvider {
 
 	private final LangProvider lang;
 
-	public BiomancyAdvancementsGenerator(LangProvider lang) {
+	public BiomancyAdvancementsGenerator(BootstrapContext<Advancement> output, LangProvider lang) {
+		super(output);
 		this.lang = lang;
 	}
 
@@ -42,16 +44,16 @@ public class BiomancyAdvancementsGenerator implements AdvancementSubProvider {
 	}
 
 	@Override
-	public void generate(HolderLookup.Provider provider, Consumer<AdvancementHolder> consumer) {
+	public void generate() {
 		try {
-			saveAdvancements(consumer);
+			saveAdvancements(output);
 		}
 		catch (Exception e) {
 			throw new RuntimeException(e);
 		}
 	}
 
-	private void saveAdvancements(Consumer<AdvancementHolder> consumer) {
+	private void saveAdvancements(BootstrapContext<Advancement> consumer) {
 		AdvancementHolder root = createAdvancement("root").icon(ModItems.FLESH_BITS.get()).background("block/smooth_primal_flesh")
 				.title("Whispers in the Meat")
 				.description("You feel a presence in the flesh, faint whispers reach your ears:\n\n  \"Raw Meat is useful...\"\n")
@@ -68,14 +70,14 @@ public class BiomancyAdvancementsGenerator implements AdvancementSubProvider {
 				.addCriterion("has_raw_beef", ModAdvancementProvider.hasItems(Items.BEEF))
 				.addCriterion("has_raw_chicken", ModAdvancementProvider.hasItems(Items.CHICKEN))
 				.addCriterion("has_raw_mutton", ModAdvancementProvider.hasItems(Items.MUTTON))
-				.rewardsDefaultRecipe(ModItems.PRIMORDIAL_CORE.get())
+				.rewardsRecipe("crafting/primordial_core")
 				.save(consumer);
 
 		AdvancementHolder craftPrimalCore = createAdvancement("craft_primal_core").parent(meatCollection).icon(Items.SPIDER_EYE)
 				.title("Primal Crafting")
 				.description("The presence seems lost, fading into the dark...\n\nCraft the Primordial Core from raw meats and ender pearls to bridge the gap.")
 				.hidden()
-				.addCriterion("has_unlocked_recipe", hasUnlockedDefaultRecipe(ModItems.PRIMORDIAL_CORE.get()))
+				.addCriterion("has_unlocked_recipe", hasUnlockedRecipe(consumer, net.minecraft.resources.ResourceKey.create(Registries.RECIPE, BiomancyMod.rl("crafting/primordial_core"))))
 				.save(consumer);
 
 		AdvancementHolder primalCore = createAdvancement("primal_vision").parent(craftPrimalCore).icon(ModItems.PRIMORDIAL_CORE.get())
@@ -130,7 +132,7 @@ public class BiomancyAdvancementsGenerator implements AdvancementSubProvider {
 				.title("Cradle of Life")
 				.description("The Primordial Core is whispering of a bowl filled with life... build the flesh construct and feed it with organic materials.")
 				.showToast()
-				.addCriterion("has_placed_cradle", hasPlacedBlock(ModBlocks.PRIMORDIAL_CRADLE.get()))
+				.addCriterion("has_placed_cradle", hasPlacedBlock(consumer.lookup(Registries.BLOCK), ModBlocks.PRIMORDIAL_CRADLE.get()))
 				.save(consumer);
 
 		AdvancementHolder healingActivator = createAdvancement("healing_activator_sacrifice").parent(primalCradle).icon(PotionContents.createItemStack(Items.POTION, Potions.STRONG_HEALING))

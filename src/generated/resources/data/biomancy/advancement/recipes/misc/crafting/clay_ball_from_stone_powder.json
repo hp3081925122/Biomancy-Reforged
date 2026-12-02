@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/clay_ball_from_stone_powder"
+        "recipes": "biomancy:crafting/clay_ball_from_stone_powder"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

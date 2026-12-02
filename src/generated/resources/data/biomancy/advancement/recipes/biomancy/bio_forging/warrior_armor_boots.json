@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/warrior_armor_boots"
+        "recipes": "biomancy:bio_forging/warrior_armor_boots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

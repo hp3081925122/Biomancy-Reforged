@@ -2,8 +2,10 @@ package com.github.elenterius.biomancy.datagen.loot;
 
 import com.github.elenterius.biomancy.BiomancyMod;
 import com.github.elenterius.biomancy.init.ModItems;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
@@ -19,9 +21,9 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -78,6 +80,10 @@ public class ModDespoilLoot extends DespoilLootProvider {
 			EntityTypes.CREEPER
 	);
 
+	public ModDespoilLoot(LootTableSubProvider.Context context) {
+		super(context);
+	}
+
 	public ModDespoilLoot(HolderLookup.Provider registries) {
 		super(registries);
 	}
@@ -99,7 +105,7 @@ public class ModDespoilLoot extends DespoilLootProvider {
 		add(EntityTypes.PLAYER);
 		add(EntityTypes.VILLAGER);
 
-		add(EntityTypes.WARDEN, lootTable -> lootTable.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(Items.ECHO_SHARD))));
+		add(EntityTypes.WARDEN, lootTable -> lootTable.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(Items.ECHO_SHARD))));
 	}
 
 	protected void add(EntityType<?> entityType) {
@@ -124,7 +130,7 @@ public class ModDespoilLoot extends DespoilLootProvider {
 	}
 
 	protected Optional<LootPool.Builder> createCommonPool(EntityType<? extends LivingEntity> entityType) {
-		LootPool.Builder builder = LootPool.lootPool().setRolls(ConstantValue.exactly(1));
+		LootPool.Builder builder = LootPool.lootPool().setRolls(ContextIntProviders.exactly(1));
 		boolean hasLoot = false;
 
 		AttributeSupplier baseAttributes = DefaultAttributes.getSupplier(entityType);
@@ -147,12 +153,12 @@ public class ModDespoilLoot extends DespoilLootProvider {
 			if (attackDamage >= 5d) minCount += 1;
 			if (attackDamage >= 3d) maxCount += 1;
 
-			NumberProvider countProvider = maxCount > minCount ? UniformGenerator.between(minCount, maxCount) : ConstantValue.exactly(minCount);
+			Holder<ContextIntProvider> countProvider = maxCount > minCount ? ContextIntProviders.between(minCount, maxCount) : ContextIntProviders.exactly(minCount);
 
 			builder.add(
 					LootItem.lootTableItem(ModItems.MOB_FANG.get()).setWeight(144)
 							.apply(SetItemCountFunction.setCount(countProvider))
-							.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0, 1)))
+							.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0, 1)))
 			);
 
 			despoilDropSources.computeIfAbsent(ModItems.MOB_FANG.get(), k -> new HashSet<>()).add(entityType);
@@ -167,12 +173,12 @@ public class ModDespoilLoot extends DespoilLootProvider {
 			if (attackDamage >= 5d) minCount += 1;
 			if (attackDamage >= 3d) maxCount += 1;
 
-			NumberProvider countProvider = maxCount > minCount ? UniformGenerator.between(minCount, maxCount) : ConstantValue.exactly(minCount);
+			Holder<ContextIntProvider> countProvider = maxCount > minCount ? ContextIntProviders.between(minCount, maxCount) : ContextIntProviders.exactly(minCount);
 
 			builder.add(
 					LootItem.lootTableItem(ModItems.MOB_CLAW.get()).setWeight(150)
 							.apply(SetItemCountFunction.setCount(countProvider))
-							.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0, 1)))
+							.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0, 1)))
 			);
 
 			despoilDropSources.computeIfAbsent(ModItems.MOB_CLAW.get(), k -> new HashSet<>()).add(entityType);
@@ -182,12 +188,12 @@ public class ModDespoilLoot extends DespoilLootProvider {
 
 		if (volume >= 0.25f && !INVALID_MOBS_FOR_MEATY_LOOT.contains(entityType)) {
 			int maxCount = Mth.ceil(Math.log(volume * sinewMultiplier + 1));
-			NumberProvider countProvider = maxCount > 1 ? UniformGenerator.between(1, maxCount) : ConstantValue.exactly(1);
+			Holder<ContextIntProvider> countProvider = maxCount > 1 ? ContextIntProviders.between(1, maxCount) : ContextIntProviders.exactly(1);
 
 			builder.add(
 					LootItem.lootTableItem(ModItems.MOB_SINEW.get()).setWeight(50)
 							.apply(SetItemCountFunction.setCount(countProvider))
-							.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0, 1)))
+							.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0, 1)))
 			);
 
 			despoilDropSources.computeIfAbsent(ModItems.MOB_SINEW.get(), k -> new HashSet<>()).add(entityType);
@@ -197,7 +203,7 @@ public class ModDespoilLoot extends DespoilLootProvider {
 
 		if (volume >= 0.25f && !hasToxinGland && !hasVolatileGland && !INVALID_MOBS_FOR_MEATY_LOOT.contains(entityType)) {
 			int maxCount = Mth.ceil(Math.log(volume * bileGlandMultiplier + 1));
-			NumberProvider countProvider = UniformGenerator.between(0, maxCount);
+			Holder<ContextIntProvider> countProvider = ContextIntProviders.between(0, maxCount);
 
 			int weight = 40;
 
@@ -217,12 +223,12 @@ public class ModDespoilLoot extends DespoilLootProvider {
 
 		if (BONE_MARROW_MOBS.contains(entityType)) {
 			int maxCount = Mth.ceil(Math.log(volume * marrowMultiplier + 1));
-			NumberProvider countProvider = maxCount > 1 ? UniformGenerator.between(1, maxCount) : ConstantValue.exactly(1);
+			Holder<ContextIntProvider> countProvider = maxCount > 1 ? ContextIntProviders.between(1, maxCount) : ContextIntProviders.exactly(1);
 
 			builder.add(
 					LootItem.lootTableItem(ModItems.MOB_MARROW.get()).setWeight(45)
 							.apply(SetItemCountFunction.setCount(countProvider))
-							.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0, 1)))
+							.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0, 1)))
 			);
 
 			despoilDropSources.computeIfAbsent(ModItems.MOB_MARROW.get(), k -> new HashSet<>()).add(entityType);
@@ -236,7 +242,7 @@ public class ModDespoilLoot extends DespoilLootProvider {
 	}
 
 	protected Optional<LootPool.Builder> createSpecialPool(EntityType<? extends LivingEntity> entityType) {
-		LootPool.Builder builder = LootPool.lootPool().setRolls(ConstantValue.exactly(1));
+		LootPool.Builder builder = LootPool.lootPool().setRolls(ContextIntProviders.exactly(1));
 		boolean hasLoot = false;
 
 		final float volume = entityType.getWidth() * entityType.getHeight() * entityType.getWidth();
@@ -248,7 +254,7 @@ public class ModDespoilLoot extends DespoilLootProvider {
 
 		if (hasToxinGland) {
 			int maxCount = Mth.ceil(Math.log(volume * organMultiplier + 1));
-			NumberProvider countProvider = maxCount > 1 ? UniformGenerator.between(1, maxCount) : ConstantValue.exactly(1);
+			Holder<ContextIntProvider> countProvider = maxCount > 1 ? ContextIntProviders.between(1, maxCount) : ContextIntProviders.exactly(1);
 
 			builder.add(
 					LootItem.lootTableItem(ModItems.TOXIN_GLAND.get()).setWeight(75)
@@ -262,7 +268,7 @@ public class ModDespoilLoot extends DespoilLootProvider {
 
 		if (hasVolatileGland) {
 			int maxCount = Mth.ceil(Math.log(volume * organMultiplier + 1));
-			NumberProvider countProvider = maxCount > 1 ? UniformGenerator.between(1, maxCount) : ConstantValue.exactly(1);
+			Holder<ContextIntProvider> countProvider = maxCount > 1 ? ContextIntProviders.between(1, maxCount) : ContextIntProviders.exactly(1);
 
 			builder.add(
 					LootItem.lootTableItem(ModItems.VOLATILE_GLAND.get()).setWeight(50)
@@ -276,12 +282,12 @@ public class ModDespoilLoot extends DespoilLootProvider {
 
 		if (WITHERED_BONE_MARROW_MOBS.contains(entityType)) {
 			int maxCount = Mth.ceil(Math.log(volume * witheredMarrowMultiplier + 1));
-			NumberProvider countProvider = maxCount > 1 ? UniformGenerator.between(1, maxCount) : ConstantValue.exactly(1);
+			Holder<ContextIntProvider> countProvider = maxCount > 1 ? ContextIntProviders.between(1, maxCount) : ContextIntProviders.exactly(1);
 
 			builder.add(
 					LootItem.lootTableItem(ModItems.WITHERED_MOB_MARROW.get()).setWeight(65)
 							.apply(SetItemCountFunction.setCount(countProvider))
-							.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0, 1)))
+							.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0, 1)))
 			);
 
 			despoilDropSources.computeIfAbsent(ModItems.WITHERED_MOB_MARROW.get(), k -> new HashSet<>()).add(entityType);

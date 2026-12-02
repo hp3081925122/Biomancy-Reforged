@@ -36,7 +36,6 @@ import java.util.List;
 
 public class VialHolderBlock extends BaseEntityBlock {
 
-	public static final MapCodec<VialHolderBlock> CODEC = simpleCodec(VialHolderBlock::new);
 
 	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -63,10 +62,6 @@ public class VialHolderBlock extends BaseEntityBlock {
 		registerDefaultState(defaultState.setValue(FACING, Direction.NORTH));
 	}
 
-	@Override
-	protected MapCodec<? extends VialHolderBlock> codec() {
-		return CODEC;
-	}
 
 	public static VoxelShape createShape(Direction direction) {
 		return VoxelShapeUtil.createYRotatedTowards(direction, 0, 6, 12, 16, 14, 16);

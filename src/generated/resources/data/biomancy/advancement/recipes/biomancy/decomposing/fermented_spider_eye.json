@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/fermented_spider_eye"
+        "recipes": "biomancy:decomposing/fermented_spider_eye"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

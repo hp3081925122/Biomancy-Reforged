@@ -19,7 +19,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.github.elenterius.biomancy.inventory.compat.IItemHandler;
 import com.geckolib.animatable.GeoBlockEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
@@ -141,7 +141,7 @@ public class TongueBlockEntity extends SimpleSyncedBlockEntity implements GeoBlo
 	public void giveInventoryContentsTo(Level level, BlockPos pos, Player player) {
 		ItemStack stack = inventory.extractItem(inventory.getMaxAmount(), false);
 		if (!stack.isEmpty() && !player.addItem(stack)) {
-			player.drop(stack, false);
+			player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
 		}
 	}
 

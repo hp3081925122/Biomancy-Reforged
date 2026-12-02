@@ -1,13 +1,13 @@
 package com.github.elenterius.biomancy.init.client;
 
 import com.github.elenterius.biomancy.BiomancyMod;
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.CompareOp;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
@@ -31,10 +31,12 @@ public final class ModRenderTypes {
 			.withFragmentShader(BiomancyMod.rl("core/entity_cutout_party_time"))
 			.withShaderDefine("ALPHA_CUTOUT", 0.1f)
 			.withBindGroupLayout(BindGroupLayouts.SAMPLER1)
+			.withColorTargetState(ColorTargetState.DEFAULT)
 			.build();
 
 	public static final RenderPipeline PROJECTILE_TRAIL_PIPELINE = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
-			.withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
+			.withBindGroupLayout(BindGroupLayouts.PROJECTION)
+			.withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
 			.withLocation(BiomancyMod.rl("pipeline/projectile_trail"))
 			.withVertexShader("core/position_color")
 			.withFragmentShader("core/position_color")
@@ -58,7 +60,8 @@ public final class ModRenderTypes {
 	));
 
 	public static final RenderPipeline POSITION_TEX_COLOR_PIPELINE = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
-			.withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
+			.withBindGroupLayout(BindGroupLayouts.PROJECTION)
+			.withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
 			.withBindGroupLayout(BindGroupLayouts.SAMPLER0)
 			.withLocation(BiomancyMod.rl("pipeline/position_tex_color"))
 			.withVertexShader("core/position_tex_color")

@@ -90,7 +90,7 @@ public class ChrysalisBlockItem extends SimpleBlockItem {
 
 				if (!player.isCreative()) stack.shrink(1);
 				if (!player.getInventory().add(copy)) {
-					player.drop(copy, true);
+					player.drop(copy, true, net.minecraft.util.Prediction.SERVER_ONLY);
 				}
 
 				return InteractionResult.SUCCESS;

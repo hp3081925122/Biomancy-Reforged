@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/acolyte_armor_chestplate"
+        "recipes": "biomancy:bio_forging/acolyte_armor_chestplate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

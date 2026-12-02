@@ -57,7 +57,6 @@ import java.util.List;
 
 public class DigesterBlock extends HorizontalFacingMachineBlock implements BlockTooltipProvider {
 
-	public static final MapCodec<DigesterBlock> CODEC = simpleCodec(DigesterBlock::new);
 
 	protected static final VoxelShape SHAPE = createShape();
 
@@ -65,10 +64,6 @@ public class DigesterBlock extends HorizontalFacingMachineBlock implements Block
 		super(properties);
 	}
 
-	@Override
-	protected MapCodec<? extends DigesterBlock> codec() {
-		return CODEC;
-	}
 
 	private static VoxelShape createShape() {
 		VoxelShape base = Block.box(3d, 0d, 3d, 13d, 12d, 13d);

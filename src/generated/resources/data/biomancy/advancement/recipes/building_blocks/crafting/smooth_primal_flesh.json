@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/smooth_primal_flesh"
+        "recipes": "biomancy:crafting/smooth_primal_flesh"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

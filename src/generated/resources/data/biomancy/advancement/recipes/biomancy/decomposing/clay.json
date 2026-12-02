@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/clay"
+        "recipes": "biomancy:decomposing/clay"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

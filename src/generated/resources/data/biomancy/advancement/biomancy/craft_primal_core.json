@@ -3,7 +3,7 @@
   "criteria": {
     "has_unlocked_recipe": {
       "conditions": {
-        "recipe": "biomancy:primordial_core"
+        "recipes": "biomancy:crafting/primordial_core"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

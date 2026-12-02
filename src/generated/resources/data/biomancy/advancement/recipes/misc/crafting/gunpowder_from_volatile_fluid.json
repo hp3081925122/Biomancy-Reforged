@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/gunpowder_from_volatile_fluid"
+        "recipes": "biomancy:crafting/gunpowder_from_volatile_fluid"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

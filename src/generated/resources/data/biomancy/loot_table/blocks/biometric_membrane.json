@@ -3,26 +3,22 @@
   "pools": [
     {
       "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "biomancy:copy_block_entity_data",
-              "keys": [
-                "membrane"
-              ]
-            }
-          ],
-          "name": "biomancy:biometric_membrane"
+          "name": "biomancy:biometric_membrane",
+          "modifier": {
+            "type": "biomancy:copy_block_entity_data",
+            "keys": [
+              "membrane"
+            ]
+          }
         }
       ],
-      "rolls": 1.0
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "biomancy:blocks/biometric_membrane"

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/slime_block"
+        "recipes": "biomancy:decomposing/slime_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

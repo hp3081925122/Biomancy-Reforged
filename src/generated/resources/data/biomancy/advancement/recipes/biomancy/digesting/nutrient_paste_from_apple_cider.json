@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:digesting/nutrient_paste_from_apple_cider"
+        "recipes": "biomancy:digesting/nutrient_paste_from_apple_cider"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

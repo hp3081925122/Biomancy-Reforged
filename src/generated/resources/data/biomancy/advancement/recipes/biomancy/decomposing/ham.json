@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/ham"
+        "recipes": "biomancy:decomposing/ham"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

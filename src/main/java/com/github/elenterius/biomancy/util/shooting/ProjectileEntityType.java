@@ -38,7 +38,7 @@ public class ProjectileEntityType<T extends BaseProjectile> extends EntityType<T
 			final Predicate<EntityType<?>> velocityUpdateSupplier, final ToIntFunction<EntityType<?>> trackingRangeSupplier, final ToIntFunction<EntityType<?>> updateIntervalSupplier,
 			float airDrag, float waterDrag, float gravity
 	) {
-		super(factory, MobCategory.MISC, serialize, summon, fireImmune, true, immuneTo, dimensions, 1f, clientTrackingRange, updateInterval, descriptionId, lootTable, requiredFeatures, true, velocityUpdateSupplier, trackingRangeSupplier, updateIntervalSupplier, false);
+		super(factory, MobCategory.MISC, serialize, summon, fireImmune, true, immuneTo, dimensions, 1f, clientTrackingRange, updateInterval, descriptionId, lootTable, requiredFeatures, true, true, velocityUpdateSupplier, trackingRangeSupplier, updateIntervalSupplier, false);
 		if (airDrag < 0f || airDrag > 1f) throw new IllegalArgumentException("Drag is outside of valid range");
 		if (waterDrag < 0f || waterDrag > 1f) throw new IllegalArgumentException("WaterDrag is outside of valid range");
 

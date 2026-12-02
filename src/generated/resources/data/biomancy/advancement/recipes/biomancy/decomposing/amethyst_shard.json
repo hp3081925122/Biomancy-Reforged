@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/amethyst_shard"
+        "recipes": "biomancy:decomposing/amethyst_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

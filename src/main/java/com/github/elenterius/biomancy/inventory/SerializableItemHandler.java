@@ -1,7 +1,7 @@
 package com.github.elenterius.biomancy.inventory;
 
 import net.neoforged.neoforge.common.util.ValueIOSerializable;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import com.github.elenterius.biomancy.inventory.compat.IItemHandlerModifiable;
 
 public interface SerializableItemHandler extends IItemHandlerModifiable, ValueIOSerializable {
 }

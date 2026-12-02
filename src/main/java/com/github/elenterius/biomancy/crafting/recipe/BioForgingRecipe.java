@@ -36,6 +36,7 @@ public class BioForgingRecipe implements Recipe<RecipeInput> {
 	private ItemStack resultStack;
 
 	private final NonNullList<Ingredient> vanillaIngredients;
+	private PlacementInfo cachedPlacementInfo;
 
 	private final int cost;
 
@@ -173,7 +174,11 @@ public class BioForgingRecipe implements Recipe<RecipeInput> {
 
 	@Override
 	public PlacementInfo placementInfo() {
-		return PlacementInfo.NOT_PLACEABLE;
+		// 26.3 RecipeManager 对非特殊配方会检查 placementInfo，按实际原料懒加载构建以消除空原料警告
+		if (cachedPlacementInfo == null) {
+			cachedPlacementInfo = vanillaIngredients.isEmpty() ? PlacementInfo.NOT_PLACEABLE : PlacementInfo.create(vanillaIngredients);
+		}
+		return cachedPlacementInfo;
 	}
 
 	@Override

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:digesting/nutrient_paste_from_fern"
+        "recipes": "biomancy:digesting/nutrient_paste_from_fern"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

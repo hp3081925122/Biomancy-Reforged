@@ -156,7 +156,7 @@ public class OwnablePressurePlateBlock extends PressurePlateBlock implements Blo
 
 	@Override
 	public PushReaction getPistonPushReaction(BlockState state) {
-		return PushReaction.BLOCK;
+		return PushReaction.IMMOVEABLE;
 	}
 
 	

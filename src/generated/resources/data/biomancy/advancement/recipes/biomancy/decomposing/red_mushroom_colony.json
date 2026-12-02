@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/red_mushroom_colony"
+        "recipes": "biomancy:decomposing/red_mushroom_colony"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

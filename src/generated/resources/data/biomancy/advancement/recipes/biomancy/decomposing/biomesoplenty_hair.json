@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/biomesoplenty_hair"
+        "recipes": "biomancy:decomposing/biomesoplenty_hair"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

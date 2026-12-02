@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/bio_lantern_blue"
+        "recipes": "biomancy:bio_forging/bio_lantern_blue"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

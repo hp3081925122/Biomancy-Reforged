@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/blaze_rod"
+        "recipes": "biomancy:decomposing/blaze_rod"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

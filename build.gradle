@@ -122,6 +122,7 @@ configurations {
 dependencies {
     implementation "net.neoforged:neoforge:${project.neo_version}"
     implementation "maven.modrinth:u6dRKJwZ:${project.jei_file_id}"
+    runtimeOnly "maven.modrinth:7tEfOcA7:${project.mezz_config_file_id}"
     runtimeOnly "maven.modrinth:nvQzSEkH:${project.jade_file_id}"
 
     api "org.jspecify:jspecify:${project.jspecify_version}"

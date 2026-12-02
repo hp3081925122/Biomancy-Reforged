@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/bone_meal"
+        "recipes": "biomancy:decomposing/bone_meal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

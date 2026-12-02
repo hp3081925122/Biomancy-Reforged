@@ -101,5 +101,8 @@
         1.75
       ]
     }
+  },
+  "textures": {
+    "particle": "biomancy:item/shield/thorn_shield_icon"
   }
 }

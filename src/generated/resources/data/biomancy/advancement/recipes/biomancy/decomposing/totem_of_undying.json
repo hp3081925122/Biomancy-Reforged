@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/totem_of_undying"
+        "recipes": "biomancy:decomposing/totem_of_undying"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

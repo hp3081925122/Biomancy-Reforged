@@ -84,7 +84,7 @@ public class BiomancyCommands {
 
 	private static void placeAllStructures(CommandContext<CommandSourceStack> ctx, BlockPos origin) {
 		ServerLevel level = ctx.getSource().getLevel();
-		StructureTemplateManager structureManager = level.getServer().getStructureManager();
+		StructureTemplateManager structureManager = level.getServer().getStructureTemplateManager();
 		ReloadableServerRegistries.Holder lootManager = level.getServer().reloadableRegistries();
 
 		List<Identifier> templateIds = structureManager.listTemplates()

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/porous_primal_flesh_wall"
+        "recipes": "biomancy:decomposing/porous_primal_flesh_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/despoil_sickle"
+        "recipes": "biomancy:crafting/despoil_sickle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -22,7 +22,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.RegisterCauldronInteractionEvent;
-import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 
 @EventBusSubscriber(modid = BiomancyMod.MOD_ID)
 public final class CommonSetupHandler {
@@ -45,11 +44,6 @@ public final class CommonSetupHandler {
 
 		ModFluids.registerInteractions();
 		ModsCompatHandler.onBiomancyCommonSetup(event);
-	}
-
-	@SubscribeEvent
-	public static void onRegisterBrewingRecipes(final RegisterBrewingRecipesEvent event) {
-		ModRecipes.registerBrewingRecipes(event.getBuilder());
 	}
 
 	private static void registerDispenserBehaviors() {

@@ -262,7 +262,7 @@ public class OwnableDoorBlock extends DoorBlock implements BlockTooltipProvider,
 
 	@Override
 	public PushReaction getPistonPushReaction(BlockState state) {
-		return PushReaction.BLOCK;
+		return PushReaction.IMMOVEABLE;
 	}
 
 }

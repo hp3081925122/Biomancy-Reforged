@@ -374,7 +374,7 @@ public class GasCloud extends Entity implements TraceableEntity, DebugInfo.Entit
 
 	@Override
 	public PushReaction getPistonPushReaction() {
-		return PushReaction.IGNORE;
+		return PushReaction.IGNORE_ENTITY;
 	}
 
 	@Override

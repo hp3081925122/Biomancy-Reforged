@@ -31,7 +31,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.List;
 import java.util.Locale;
@@ -125,8 +125,6 @@ public class BioForgeScreen extends AbstractContainerScreen<BioForgeMenu> implem
 	@Override
 	public boolean keyPressed(KeyEvent event) {
 		int keyCode = event.key();
-		int scanCode = event.scancode();
-		int modifiers = event.modifiers();
 		ignoreTextInput = false;
 
 		if (searchInput.keyPressed(event)) {
@@ -134,7 +132,7 @@ public class BioForgeScreen extends AbstractContainerScreen<BioForgeMenu> implem
 			return true;
 		}
 
-		if (searchInput.isFocused() && searchInput.isVisible() && keyCode != GLFW.GLFW_KEY_ESCAPE) {
+		if (searchInput.isFocused() && searchInput.isVisible() && keyCode != InputConstants.KEY_ESCAPE) {
 			return true;
 		}
 
@@ -149,9 +147,6 @@ public class BioForgeScreen extends AbstractContainerScreen<BioForgeMenu> implem
 
 	@Override
 	public boolean keyReleased(KeyEvent event) {
-		int keyCode = event.key();
-		int scanCode = event.scancode();
-		int modifiers = event.modifiers();
 		ignoreTextInput = false;
 		return super.keyReleased(event);
 	}

@@ -6,18 +6,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": 1.0,
-              "function": "minecraft:set_count"
-            }
-          ],
           "name": "biomancy:volatile_gland",
-          "weight": 50
+          "weight": 50,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "add": false,
+            "count": 1
+          }
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "minecraft:biomancy/despoil/creeper"

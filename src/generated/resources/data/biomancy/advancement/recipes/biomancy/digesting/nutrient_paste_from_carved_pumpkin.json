@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:digesting/nutrient_paste_from_carved_pumpkin"
+        "recipes": "biomancy:digesting/nutrient_paste_from_carved_pumpkin"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

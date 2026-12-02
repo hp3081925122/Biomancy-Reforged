@@ -61,7 +61,6 @@ import java.util.function.Predicate;
 
 public class FleshVeinsBlock extends MultifaceBlock implements SimpleWaterloggedBlock {
 
-	public static final MapCodec<FleshVeinsBlock> CODEC = simpleCodec(FleshVeinsBlock::new);
 
 	public static final Predicate<BlockState> BLOCKS_TO_AVOID_PREDICATE = blockState -> blockState.is(ModBlocks.PRIMAL_BLOOM.get());
 	protected static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -73,10 +72,6 @@ public class FleshVeinsBlock extends MultifaceBlock implements SimpleWaterlogged
 		registerDefaultState(defaultBlockState().setValue(WATERLOGGED, false).setValue(CHARGE.get(), CHARGE.getMin()));
 	}
 
-	@Override
-	protected MapCodec<? extends FleshVeinsBlock> codec() {
-		return CODEC;
-	}
 
 	public static boolean convert(BlockState state, ServerLevel level, BlockPos pos, int directNeighbors, @Nullable MoundShape mound, float nearBoundingCenterPct, @Nullable PrimalEnergyHandler energyHandler) {
 

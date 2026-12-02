@@ -2,7 +2,7 @@ package com.github.elenterius.biomancy.inventory;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.github.elenterius.biomancy.inventory.compat.IItemHandler;
 
 import java.util.Collection;
 import java.util.function.Predicate;

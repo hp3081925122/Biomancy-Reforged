@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/rabbit_foot"
+        "recipes": "biomancy:decomposing/rabbit_foot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

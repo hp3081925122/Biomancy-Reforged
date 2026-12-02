@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/slime_ball"
+        "recipes": "biomancy:bio_forging/slime_ball"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

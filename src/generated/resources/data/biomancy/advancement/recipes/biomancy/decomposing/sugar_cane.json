@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/sugar_cane"
+        "recipes": "biomancy:decomposing/sugar_cane"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

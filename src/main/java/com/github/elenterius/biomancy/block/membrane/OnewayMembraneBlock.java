@@ -17,7 +17,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class OnewayMembraneBlock extends FacingBlock implements Membrane {
 
-	public static final MapCodec<OnewayMembraneBlock> CODEC = simpleCodec(OnewayMembraneBlock::new);
 
 	public static final VoxelShape SOLID_SHAPE_UP = createShape(Direction.UP);
 	public static final VoxelShape SOLID_SHAPE_DOWN = createShape(Direction.DOWN);
@@ -30,10 +29,6 @@ public class OnewayMembraneBlock extends FacingBlock implements Membrane {
 		super(properties);
 	}
 
-	@Override
-	protected MapCodec<? extends OnewayMembraneBlock> codec() {
-		return CODEC;
-	}
 
 	private static VoxelShape createShape(Direction facing) {
 		return VoxelShapeUtil.createXZRotatedTowards(facing, 0, 12, 0, 16, 16, 16);

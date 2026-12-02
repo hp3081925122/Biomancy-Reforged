@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/baby_permeable_membrane_pane"
+        "recipes": "biomancy:bio_forging/baby_permeable_membrane_pane"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

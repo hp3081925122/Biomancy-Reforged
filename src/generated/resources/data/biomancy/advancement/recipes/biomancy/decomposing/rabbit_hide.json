@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/rabbit_hide"
+        "recipes": "biomancy:decomposing/rabbit_hide"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

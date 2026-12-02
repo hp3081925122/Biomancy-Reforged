@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/toxin_gland"
+        "recipes": "biomancy:decomposing/toxin_gland"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

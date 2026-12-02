@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/quartz"
+        "recipes": "biomancy:decomposing/quartz"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

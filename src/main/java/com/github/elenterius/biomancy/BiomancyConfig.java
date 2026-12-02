@@ -20,7 +20,7 @@ public final class BiomancyConfig {
 	}
 
 	public static void register(ModContainer modContainer) {
-		modContainer.registerConfig(ModConfig.Type.SERVER, BiomancyConfig.SERVER_SPECIFICATION);
+		modContainer.registerConfig(ModConfig.Type.SYNCED, BiomancyConfig.SERVER_SPECIFICATION);
 	}
 
 }

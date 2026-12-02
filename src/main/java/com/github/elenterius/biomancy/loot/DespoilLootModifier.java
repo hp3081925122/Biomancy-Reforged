@@ -26,6 +26,7 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
@@ -33,6 +34,8 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 
+import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Consumer;
 
@@ -46,18 +49,18 @@ public class DespoilLootModifier extends LootModifier {
 
 	public DespoilLootModifier() {
 		this(
-				new LootItemCondition[]{
-						LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity().flags(EntityFlagsPredicate.Builder.flags().setIsBaby(false))).build(),
-						LootItemKilledByPlayerCondition.killedByPlayer().build()
-				});
+				ConditionUserBuilder.buildCondition(List.of(
+						Holder.direct(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity().flags(EntityFlagsPredicate.Builder.flags().setIsBaby(false))).build()),
+						Holder.direct(LootItemKilledByPlayerCondition.killedByPlayer().build())
+				)));
 	}
 
-	public DespoilLootModifier(LootItemCondition[] conditions) {
-		this(conditions, IGlobalLootModifier.DEFAULT_PRIORITY);
+	public DespoilLootModifier(Optional<Holder<LootItemCondition>> condition) {
+		this(condition, IGlobalLootModifier.DEFAULT_PRIORITY);
 	}
 
-	public DespoilLootModifier(LootItemCondition[] conditions, int priority) {
-		super(conditions, priority);
+	public DespoilLootModifier(Optional<Holder<LootItemCondition>> condition, int priority) {
+		super(condition, priority);
 	}
 
 	public static Identifier getLootTableId(EntityType<?> entityType) {
@@ -70,7 +73,7 @@ public class DespoilLootModifier extends LootModifier {
 	}
 
 	protected static int getDespoilLevel(LootContext lootContext) {
-		Entity killer = lootContext.getOptionalParameter(LootContextParams.ATTACKING_ENTITY);
+		Entity killer = lootContext.getOptional(LootContextParams.ATTACKING_ENTITY);
 		if (killer instanceof LivingEntity livingEntity) {
 			Optional<Holder.Reference<Enchantment>> despoil = EnchantmentUtil.getHolder(livingEntity.registryAccess(), ModEnchantments.DESPOIL);
 			int itemDespoilLevel = despoil.map(enchantment -> enchantment.value().getSlotItems(livingEntity).values().stream()
@@ -88,7 +91,7 @@ public class DespoilLootModifier extends LootModifier {
 	}
 
 	protected static boolean isUsingTool(LootContext lootContext) {
-		Entity killer = lootContext.getOptionalParameter(LootContextParams.ATTACKING_ENTITY);
+		Entity killer = lootContext.getOptional(LootContextParams.ATTACKING_ENTITY);
 
 		if (killer instanceof LivingEntity livingEntity) {
 			ItemStack stack = livingEntity.getMainHandItem();
@@ -103,13 +106,13 @@ public class DespoilLootModifier extends LootModifier {
 		return CODEC;
 	}
 
-	public LootItemCondition[] getConditions() {
-		return conditions;
+	public Optional<Holder<LootItemCondition>> getCondition() {
+		return condition;
 	}
 
 	@Override
 	protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
-		Entity thisEntity = context.getOptionalParameter(LootContextParams.THIS_ENTITY);
+		Entity thisEntity = context.getOptional(LootContextParams.THIS_ENTITY);
 
 		if (thisEntity instanceof LivingEntity || thisEntity instanceof Player) {
 			LootTable lootTable = getLootTable(context.getLevel(), thisEntity);
@@ -144,14 +147,14 @@ public class DespoilLootModifier extends LootModifier {
 
 	protected LootParams createLootParams(LootContext context) {
 		LootParams.Builder builder = new LootParams.Builder(context.getLevel())
-				.withParameter(LootContextParams.THIS_ENTITY, context.getParameter(LootContextParams.THIS_ENTITY))
-				.withParameter(LootContextParams.ORIGIN, context.getParameter(LootContextParams.ORIGIN))
-				.withParameter(LootContextParams.DAMAGE_SOURCE, context.getParameter(LootContextParams.DAMAGE_SOURCE))
-				.withOptionalParameter(LootContextParams.ATTACKING_ENTITY, context.getOptionalParameter(LootContextParams.ATTACKING_ENTITY))
-				.withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, context.getOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY));
+				.withParameter(LootContextParams.THIS_ENTITY, Objects.requireNonNull(context.getOptional(LootContextParams.THIS_ENTITY)))
+				.withParameter(LootContextParams.ORIGIN, Objects.requireNonNull(context.getOptional(LootContextParams.ORIGIN)))
+				.withParameter(LootContextParams.DAMAGE_SOURCE, Objects.requireNonNull(context.getOptional(LootContextParams.DAMAGE_SOURCE)))
+				.withOptionalParameter(LootContextParams.ATTACKING_ENTITY, context.getOptional(LootContextParams.ATTACKING_ENTITY))
+				.withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, context.getOptional(LootContextParams.DIRECT_ATTACKING_ENTITY));
 
 		if (context.hasParameter(LootContextParams.LAST_DAMAGE_PLAYER)) {
-			Player player = context.getParameter(LootContextParams.LAST_DAMAGE_PLAYER);
+			Player player = Objects.requireNonNull(context.getOptional(LootContextParams.LAST_DAMAGE_PLAYER));
 			builder = builder.withParameter(LootContextParams.LAST_DAMAGE_PLAYER, player).withLuck(player.getLuck());
 		}
 

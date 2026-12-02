@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:stonecutting/ornate_flesh_slab_from_ornate_flesh"
+        "recipes": "biomancy:stonecutting/ornate_flesh_slab_from_ornate_flesh"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

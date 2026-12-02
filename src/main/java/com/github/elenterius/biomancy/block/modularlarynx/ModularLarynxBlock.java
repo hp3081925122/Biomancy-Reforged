@@ -53,7 +53,6 @@ import java.util.List;
 
 public class ModularLarynxBlock extends BaseEntityBlock implements BlockTooltipProvider {
 
-	public static final MapCodec<ModularLarynxBlock> CODEC = simpleCodec(ModularLarynxBlock::new);
 
 	public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 	public static final IntegerProperty NOTE = BlockStateProperties.NOTE;
@@ -70,10 +69,6 @@ public class ModularLarynxBlock extends BaseEntityBlock implements BlockTooltipP
 		);
 	}
 
-	@Override
-	protected MapCodec<? extends ModularLarynxBlock> codec() {
-		return CODEC;
-	}
 
 	private static VoxelShape createShape() {
 		return Shapes.join(

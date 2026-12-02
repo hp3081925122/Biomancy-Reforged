@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/impaler"
+        "recipes": "biomancy:bio_forging/impaler"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

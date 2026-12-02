@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/lapis_lazuli"
+        "recipes": "biomancy:decomposing/lapis_lazuli"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

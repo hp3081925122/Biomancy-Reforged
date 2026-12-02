@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/fibrous_flesh"
+        "recipes": "biomancy:bio_forging/fibrous_flesh"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

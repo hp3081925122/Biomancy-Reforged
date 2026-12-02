@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/fibrous_flesh_stairs"
+        "recipes": "biomancy:decomposing/fibrous_flesh_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

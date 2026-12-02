@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/mob_sinew"
+        "recipes": "biomancy:decomposing/mob_sinew"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

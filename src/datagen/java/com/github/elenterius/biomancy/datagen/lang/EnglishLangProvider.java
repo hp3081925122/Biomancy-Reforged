@@ -786,6 +786,7 @@ public class EnglishLangProvider extends AbstractLangProvider {
 		addEntityType(ModEntityTypes.FLESH_CHICKEN, "Flesh Chicken");
 		addEntityType(ModEntityTypes.CHROMA_SHEEP, "Chroma Sheep");
 		addEntityType(ModEntityTypes.THICK_FUR_SHEEP, "Thick Fur Sheep");
+		addEntityType(ModEntityTypes.GAS_CLOUD, "Gas Cloud");
 	}
 
 	private void addFluidTranslations() {

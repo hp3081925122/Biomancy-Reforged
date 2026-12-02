@@ -31,7 +31,6 @@ import org.jspecify.annotations.Nullable;
 
 public class TongueBlock extends HorizontalDirectionalBlock implements EntityBlock {
 
-	public static final MapCodec<TongueBlock> CODEC = simpleCodec(TongueBlock::new);
 
 	public static final VoxelShape SHAPE_NORTH = createVoxelShape(Direction.NORTH);
 	public static final VoxelShape SHAPE_SOUTH = createVoxelShape(Direction.SOUTH);
@@ -42,10 +41,6 @@ public class TongueBlock extends HorizontalDirectionalBlock implements EntityBlo
 		super(properties);
 	}
 
-	@Override
-	protected MapCodec<? extends TongueBlock> codec() {
-		return CODEC;
-	}
 
 	private static VoxelShape createVoxelShape(Direction direction) {
 		return VoxelShapeUtil.createYRotatedTowards(direction, 2, 3, 12, 14, 13, 16);

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/red_sand"
+        "recipes": "biomancy:decomposing/red_sand"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

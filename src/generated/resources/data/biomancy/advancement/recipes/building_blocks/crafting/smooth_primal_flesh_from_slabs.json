@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/smooth_primal_flesh_from_slabs"
+        "recipes": "biomancy:crafting/smooth_primal_flesh_from_slabs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

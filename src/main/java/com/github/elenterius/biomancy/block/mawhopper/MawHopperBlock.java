@@ -42,7 +42,6 @@ import org.jspecify.annotations.Nullable;
 
 public class MawHopperBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
 
-	public static final MapCodec<MawHopperBlock> CODEC = simpleCodec(MawHopperBlock::new);
 
 	public static final EnumProperty<DirectedConnection> CONNECTION = ModBlockProperties.DIRECTED_CONNECTION;
 	public static final EnumProperty<VertexType> VERTEX_TYPE = ModBlockProperties.VERTEX_TYPE;
@@ -54,10 +53,6 @@ public class MawHopperBlock extends BaseEntityBlock implements SimpleWaterlogged
 		MawHopperShapes.computePossibleShapes(stateDefinition.getPossibleStates());
 	}
 
-	@Override
-	protected MapCodec<? extends MawHopperBlock> codec() {
-		return CODEC;
-	}
 
 	public static DirectedConnection getConnection(BlockState state) {
 		return state.getValue(CONNECTION);

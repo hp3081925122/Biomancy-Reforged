@@ -196,7 +196,7 @@ public class InjectorItem extends Item implements SerumInjector, ItemTooltipStyl
 			}
 
 			if (!oldStack.isEmpty()) {
-				playerInventory.placeItemBackInInventory(oldStack);
+				playerInventory.placeItemBackInInventory(oldStack, net.minecraft.util.Prediction.SERVER_ONLY);
 			}
 		});
 	}
@@ -205,7 +205,7 @@ public class InjectorItem extends Item implements SerumInjector, ItemTooltipStyl
 		getItemHandler(injector).ifPresent(handler -> {
 			if (!handler.getStack().isEmpty()) {
 				ItemStack result = handler.extractItem(handler.getMaxAmount(), false);
-				player.getInventory().placeItemBackInInventory(result);
+				player.getInventory().placeItemBackInInventory(result, net.minecraft.util.Prediction.SERVER_ONLY);
 			}
 		});
 	}
@@ -297,7 +297,7 @@ public class InjectorItem extends Item implements SerumInjector, ItemTooltipStyl
 			if (stack.getCraftingRemainder() != null) {
 				ItemStack containerItem = stack.getCraftingRemainder().create();
 				if (!containerItem.isEmpty() && player != null && !player.addItem(containerItem)) {
-					player.drop(containerItem, false);
+					player.drop(containerItem, false, net.minecraft.util.Prediction.SERVER_ONLY);
 				}
 			}
 		}

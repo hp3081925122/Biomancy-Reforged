@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/bone_meal"
+        "recipes": "biomancy:crafting/bone_meal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

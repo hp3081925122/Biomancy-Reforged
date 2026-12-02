@@ -71,7 +71,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import com.github.elenterius.biomancy.inventory.compat.ItemHandlerHelper;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -79,7 +79,6 @@ import java.util.UUID;
 
 public class FleshkinChestBlock extends BaseEntityBlock implements BlockTooltipProvider, SimpleWaterloggedBlock, OwnableEntityBlock {
 
-	public static final MapCodec<FleshkinChestBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(propertiesCodec(), Codec.FLOAT.fieldOf("destroy_speed").forGetter(block -> block.destroySpeed)).apply(instance, FleshkinChestBlock::new));
 
 	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -94,10 +93,6 @@ public class FleshkinChestBlock extends BaseEntityBlock implements BlockTooltipP
 		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false));
 	}
 
-	@Override
-	protected MapCodec<? extends FleshkinChestBlock> codec() {
-		return CODEC;
-	}
 
 	public ItemStack createItemStackForCreativeTab() {
 		ItemStack stack = new ItemStack(this);

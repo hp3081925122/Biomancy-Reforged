@@ -1,22 +1,19 @@
 package com.github.elenterius.biomancy.inventory;
 
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import com.github.elenterius.biomancy.inventory.compat.IItemHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.Containers;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
-import net.neoforged.neoforge.items.wrapper.PlayerArmorInvWrapper;
-import net.neoforged.neoforge.items.wrapper.PlayerInvWrapper;
-import net.neoforged.neoforge.items.wrapper.PlayerMainInvWrapper;
-import net.neoforged.neoforge.items.wrapper.PlayerOffhandInvWrapper;
+import net.neoforged.neoforge.transfer.CombinedResourceHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -32,10 +29,10 @@ public final class ItemHandlerUtil {
 	public static @Nullable IItemHandler getEntityItemHandler(Entity entity, @Nullable Direction side) {
 		if (entity instanceof Player player) {
 			if (!player.isAlive()) return null;
-			Inventory inventory = player.getInventory();
-			if (side == null) return new PlayerInvWrapper(inventory);
-			if (side.getAxis().isVertical()) return new PlayerMainInvWrapper(inventory);
-			return new CombinedInvWrapper(new PlayerArmorInvWrapper(inventory), new PlayerOffhandInvWrapper(inventory));
+			PlayerInventoryWrapper wrapper = PlayerInventoryWrapper.of(player.getInventory());
+			if (side == null) return IItemHandler.of(wrapper);
+			if (side.getAxis().isVertical()) return IItemHandler.of(wrapper.getMainSlots());
+			return IItemHandler.of(new CombinedResourceHandler<>(wrapper.getArmorSlots(), wrapper.getHandSlot(InteractionHand.OFF_HAND)));
 		}
 
 		ResourceHandler<ItemResource> itemHandler = entity.getCapability(Capabilities.Item.ENTITY_AUTOMATION, side);

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/apple"
+        "recipes": "biomancy:decomposing/apple"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/ghast_tear"
+        "recipes": "biomancy:decomposing/ghast_tear"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

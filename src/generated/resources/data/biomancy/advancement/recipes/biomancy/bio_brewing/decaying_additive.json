@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_brewing/decaying_additive"
+        "recipes": "biomancy:bio_brewing/decaying_additive"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

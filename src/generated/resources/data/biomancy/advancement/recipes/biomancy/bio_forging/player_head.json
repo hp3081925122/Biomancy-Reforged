@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/player_head"
+        "recipes": "biomancy:bio_forging/player_head"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

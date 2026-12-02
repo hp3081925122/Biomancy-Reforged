@@ -285,7 +285,7 @@ public class WarriorArmorItem extends LivingArmorGeoItem implements KnowledgeRea
 		}
 
 		player.needsSync = true;
-		player.hurtMarked = true;
+		player.needsSync = true;
 
 		player.level().playSound(null, player.getX(), player.getY(), player.getZ(), ModSoundEvents.ARMOR_BULLET_JUMP.get(), player.getSoundSource(), 1f, 1f);
 

@@ -51,7 +51,6 @@ import java.util.stream.Stream;
 
 public class DecomposerBlock extends HorizontalFacingMachineBlock implements BlockTooltipProvider {
 
-	public static final MapCodec<DecomposerBlock> CODEC = simpleCodec(DecomposerBlock::new);
 
 	protected static final VoxelShape AABB = Stream.of(Block.box(0, 0, 0, 16, 14, 16), Block.box(1, 14, 1, 15, 17, 15), Block.box(2, 17, 2, 14, 18, 14)).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
 
@@ -59,10 +58,6 @@ public class DecomposerBlock extends HorizontalFacingMachineBlock implements Blo
 		super(properties);
 	}
 
-	@Override
-	protected MapCodec<? extends DecomposerBlock> codec() {
-		return CODEC;
-	}
 
 	@Nullable
 	@Override

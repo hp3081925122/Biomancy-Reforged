@@ -7,7 +7,6 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.settings.IKeyConflictContext;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.client.settings.KeyModifier;
-import org.lwjgl.glfw.GLFW;
 
 public final class ModKeyBindings {
 
@@ -27,17 +26,17 @@ public final class ModKeyBindings {
 	public static final KeyMapping EQUIPPED_ARMOR_ACTION = new KeyMapping(
 			BiomancyMod.translationKey("key", "equipped_armor_action"),
 			CONFLICT_CONTEXT,
-			KeyModifier.CONTROL, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, MAIN_CATEGORY
+			KeyModifier.CONTROL, InputConstants.Type.KEYBOARD, InputConstants.KEY_V, MAIN_CATEGORY
 	);
 	public static final KeyMapping OFF_HAND_ITEM_ACTION = new KeyMapping(
 			BiomancyMod.translationKey("key", "off_hand_item_action"),
 			CONFLICT_CONTEXT,
-			InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, MAIN_CATEGORY
+			InputConstants.Type.KEYBOARD, InputConstants.KEY_V, MAIN_CATEGORY
 	);
 	public static final KeyMapping MAIN_HAND_ITEM_ACTION = new KeyMapping(
 			BiomancyMod.translationKey("key", "main_hand_item_action"),
 			CONFLICT_CONTEXT,
-			InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, MAIN_CATEGORY
+			InputConstants.Type.KEYBOARD, InputConstants.KEY_V, MAIN_CATEGORY
 	);
 
 	private ModKeyBindings() {}

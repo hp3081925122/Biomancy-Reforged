@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/glow_item_frame"
+        "recipes": "biomancy:crafting/glow_item_frame"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

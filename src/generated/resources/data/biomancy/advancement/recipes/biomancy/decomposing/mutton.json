@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/mutton"
+        "recipes": "biomancy:decomposing/mutton"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

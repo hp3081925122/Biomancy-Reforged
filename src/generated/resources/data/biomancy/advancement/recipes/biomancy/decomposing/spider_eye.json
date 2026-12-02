@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/spider_eye"
+        "recipes": "biomancy:decomposing/spider_eye"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -266,7 +266,7 @@ public class LivingArmorItem extends Item implements ConditionalEnchantable, Sim
 	}
 
 	@Override
-	public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<Item> onBroken) {
+	public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<ItemStack> onBroken) {
 		decreaseNutrients(stack, amount);
 		return 0;
 	}

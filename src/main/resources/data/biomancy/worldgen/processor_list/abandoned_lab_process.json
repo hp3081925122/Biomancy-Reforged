@@ -12,7 +12,7 @@
           "probability": 0.3
         },
         "output_state": {
-          "Name": "minecraft:air"
+          "id": "minecraft:air"
         }
       },
       {
@@ -25,7 +25,7 @@
           "probability": 0.5
         },
         "output_state": {
-          "Name": "biomancy:flesh"
+          "id": "biomancy:flesh"
         }
       },
       {
@@ -35,16 +35,16 @@
         "input_predicate": {
           "predicate_type": "minecraft:random_blockstate_match",
           "block_state": {
-            "Name": "minecraft:dark_oak_slab",
-            "Properties": {
+            "id": "minecraft:dark_oak_slab",
+            "properties": {
               "type": "top"
             }
           },
           "probability": 0.5
         },
         "output_state": {
-          "Name": "biomancy:flesh_slab",
-          "Properties": {
+          "id": "biomancy:flesh_slab",
+          "properties": {
             "type": "half_down"
           }
         }
@@ -56,16 +56,16 @@
         "input_predicate": {
           "predicate_type": "minecraft:random_blockstate_match",
           "block_state": {
-            "Name": "minecraft:dark_oak_slab",
-            "Properties": {
+            "id": "minecraft:dark_oak_slab",
+            "properties": {
               "type": "bottom"
             }
           },
           "probability": 0.5
         },
         "output_state": {
-          "Name": "biomancy:flesh_slab",
-          "Properties": {
+          "id": "biomancy:flesh_slab",
+          "properties": {
             "type": "half_up"
           }
         }
@@ -80,7 +80,7 @@
           "probability": 0.3
         },
         "output_state": {
-          "Name": "minecraft:cracked_deepslate_bricks"
+          "id": "minecraft:cracked_deepslate_bricks"
         }
       }
     ]

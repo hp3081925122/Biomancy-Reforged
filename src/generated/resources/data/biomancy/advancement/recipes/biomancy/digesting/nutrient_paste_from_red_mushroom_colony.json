@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:digesting/nutrient_paste_from_red_mushroom_colony"
+        "recipes": "biomancy:digesting/nutrient_paste_from_red_mushroom_colony"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

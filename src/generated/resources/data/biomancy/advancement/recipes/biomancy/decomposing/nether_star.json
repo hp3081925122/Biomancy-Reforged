@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/nether_star"
+        "recipes": "biomancy:decomposing/nether_star"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

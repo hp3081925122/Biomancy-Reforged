@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/skeleton_skull"
+        "recipes": "biomancy:decomposing/skeleton_skull"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/warped_roots"
+        "recipes": "biomancy:decomposing/warped_roots"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

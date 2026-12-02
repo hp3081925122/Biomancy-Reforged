@@ -58,8 +58,9 @@ public class UnstableCompoundItem extends SimpleItem {
 
 		if (block instanceof TntBlock tnt) {
 			if (!level.isClientSide()) {
+				ItemStack ignitionStack = context.getItemInHand().copyWithCount(1);
 				context.getItemInHand().shrink(1);
-				tnt.onCaughtFire(state, level, pos, context.getClickedFace(), context.getPlayer());
+				tnt.onCaughtFire(state, level, pos, context.getClickedFace(), context.getPlayer(), ignitionStack);
 				level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL_IMMEDIATE);
 			}
 			return InteractionResult.SUCCESS;

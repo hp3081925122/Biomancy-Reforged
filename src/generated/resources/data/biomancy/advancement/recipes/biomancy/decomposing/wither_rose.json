@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/wither_rose"
+        "recipes": "biomancy:decomposing/wither_rose"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

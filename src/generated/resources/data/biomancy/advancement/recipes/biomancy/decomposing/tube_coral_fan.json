@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/tube_coral_fan"
+        "recipes": "biomancy:decomposing/tube_coral_fan"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

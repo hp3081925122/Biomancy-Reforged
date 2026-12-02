@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/sniffer_egg"
+        "recipes": "biomancy:decomposing/sniffer_egg"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

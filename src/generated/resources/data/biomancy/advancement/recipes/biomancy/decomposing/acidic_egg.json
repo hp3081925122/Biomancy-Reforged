@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/acidic_egg"
+        "recipes": "biomancy:decomposing/acidic_egg"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

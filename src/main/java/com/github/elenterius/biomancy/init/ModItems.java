@@ -55,7 +55,7 @@ public final class ModItems {
 	public static final DeferredItem<SimpleItem> MINERAL_FRAGMENT = registerSimpleItem("mineral_fragment");
 	public static final DeferredItem<SimpleItem> GEM_FRAGMENTS = registerSimpleItem("gem_fragments");
 	public static final DeferredItem<SimpleItem> NUTRIENTS = registerSimpleItem("nutrients");
-	public static final DeferredItem<SimpleItem> ORGANIC_MATTER = registerSimpleItem("organic_matter");
+	public static final DeferredItem<SimpleItem> ORGANIC_MATTER = registerItem("organic_matter", props -> new SimpleItem(props.compostable(ResourceKey.create(Registries.CONTEXT_INT_PROVIDER, BiomancyMod.rl("compostable/organic_matter")))));
 	public static final DeferredItem<BioluminescentGooItem> BIO_LUMENS = registerItem("bio_lumens", BioluminescentGooItem::new);
 	public static final DeferredItem<SimpleItem> EXOTIC_DUST = registerSimpleItem("exotic_dust");
 	public static final DeferredItem<SimpleItem> STONE_POWDER = registerSimpleItem("stone_powder");

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_brewing/cleansing_serum"
+        "recipes": "biomancy:bio_brewing/cleansing_serum"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

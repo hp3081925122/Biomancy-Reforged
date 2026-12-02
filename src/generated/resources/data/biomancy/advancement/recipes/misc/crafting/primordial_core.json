@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/primordial_core"
+        "recipes": "biomancy:crafting/primordial_core"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

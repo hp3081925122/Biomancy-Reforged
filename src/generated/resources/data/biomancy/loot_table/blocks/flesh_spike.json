@@ -6,43 +6,39 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
+          "name": "biomancy:flesh_spike",
+          "modifier": [
             {
+              "type": "minecraft:set_count",
               "add": false,
-              "conditions": [
-                {
-                  "block": "biomancy:flesh_spike",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "spikes": "2"
-                  }
+              "count": 2,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "biomancy:flesh_spike",
+                "state": {
+                  "spikes": "2"
                 }
-              ],
-              "count": 2.0,
-              "function": "minecraft:set_count"
+              }
             },
             {
+              "type": "minecraft:set_count",
               "add": false,
-              "conditions": [
-                {
-                  "block": "biomancy:flesh_spike",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "spikes": "3"
-                  }
+              "count": 3,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "biomancy:flesh_spike",
+                "state": {
+                  "spikes": "3"
                 }
-              ],
-              "count": 3.0,
-              "function": "minecraft:set_count"
+              }
             },
             {
-              "function": "minecraft:explosion_decay"
+              "type": "minecraft:explosion_decay"
             }
-          ],
-          "name": "biomancy:flesh_spike"
+          ]
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "biomancy:blocks/flesh_spike"

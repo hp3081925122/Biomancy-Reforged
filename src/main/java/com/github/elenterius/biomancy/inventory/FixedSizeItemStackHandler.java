@@ -3,7 +3,7 @@ package com.github.elenterius.biomancy.inventory;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.github.elenterius.biomancy.inventory.compat.ItemStackHandler;
 
 public class FixedSizeItemStackHandler extends ItemStackHandler implements SerializableItemHandler {
 

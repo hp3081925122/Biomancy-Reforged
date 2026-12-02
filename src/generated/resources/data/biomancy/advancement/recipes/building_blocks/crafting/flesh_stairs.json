@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/flesh_stairs"
+        "recipes": "biomancy:crafting/flesh_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/bio_forge"
+        "recipes": "biomancy:bio_forging/bio_forge"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

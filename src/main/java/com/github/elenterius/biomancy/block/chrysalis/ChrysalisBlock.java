@@ -26,7 +26,6 @@ import java.util.stream.Stream;
 
 public class ChrysalisBlock extends WaterloggedFacingEntityBlock {
 
-	public static final MapCodec<ChrysalisBlock> CODEC = simpleCodec(ChrysalisBlock::new);
 
 	public static final VoxelShape SHAPE_UP = createShape(Direction.UP);
 	public static final VoxelShape SHAPE_DOWN = createShape(Direction.DOWN);
@@ -39,10 +38,6 @@ public class ChrysalisBlock extends WaterloggedFacingEntityBlock {
 		super(properties);
 	}
 
-	@Override
-	protected MapCodec<? extends ChrysalisBlock> codec() {
-		return CODEC;
-	}
 
 	private static VoxelShape createShape(Direction direction) {
 		return Stream.of(

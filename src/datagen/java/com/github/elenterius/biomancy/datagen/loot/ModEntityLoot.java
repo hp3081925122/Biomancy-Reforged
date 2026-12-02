@@ -5,8 +5,8 @@ import com.github.elenterius.biomancy.init.ModItems;
 import com.github.elenterius.biomancy.init.ModLoot;
 import net.minecraft.advancements.predicates.entity.EntityFlagsPredicate;
 import net.minecraft.advancements.predicates.entity.EntityPredicate;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.EntityLootSubProvider;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Items;
@@ -21,8 +21,8 @@ import net.minecraft.world.level.storage.loot.functions.SmeltItemFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.stream.Stream;
@@ -31,8 +31,8 @@ import static com.github.elenterius.biomancy.BiomancyMod.LOGGER;
 
 public class ModEntityLoot extends EntityLootSubProvider {
 
-	protected ModEntityLoot(HolderLookup.Provider registries) {
-		super(FeatureFlags.REGISTRY.allFlags(), registries);
+	protected ModEntityLoot(LootTableSubProvider.Context context) {
+		super(FeatureFlags.REGISTRY.allFlags(), context);
 	}
 
 	private static LootItemCondition.Builder entityOnFire() {
@@ -41,68 +41,68 @@ public class ModEntityLoot extends EntityLootSubProvider {
 
 	private LootTable.Builder fleshBlobLootTableBuilderWithDrop(int rolls) {
 		return LootTable.lootTable()
-				.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(rolls)).add(LootItem.lootTableItem(ModItems.LIVING_FLESH.get())))
-				.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(NestedLootTable.lootTableReference(ModEntityTypes.FLESH_BLOB.get().getDefaultLootTable().orElseThrow())));
+				.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(rolls)).add(LootItem.lootTableItem(ModItems.LIVING_FLESH.get())))
+				.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(NestedLootTable.lootTableReference(this.lootTables.getOrThrow(ModEntityTypes.FLESH_BLOB.get().getDefaultLootTable().orElseThrow()))));
 	}
 
 	private LootTable.Builder fleshBlobLootTable() {
 		return LootTable.lootTable()
-				.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ModItems.LIVING_FLESH.get())
-						.apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))).apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0f, 1f)))))
-				.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
-						.add(LootItem.lootTableItem(ModItems.LIVING_FLESH.get()).apply(SetItemCountFunction.setCount(UniformGenerator.between(-4f, 1f)))
-								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0f, 1f))))
+				.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ModItems.LIVING_FLESH.get())
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))).apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0f, 1f)))))
+				.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
+						.add(LootItem.lootTableItem(ModItems.LIVING_FLESH.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(-4, 1)))
+								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0f, 1f))))
 						.when(LootItemKilledByPlayerCondition.killedByPlayer()));
 	}
 
 	private LootTable.Builder cowLootTable() {
 		return LootTable.lootTable()
-				.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(Items.BEEF)
-						.apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 4)))
+				.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(Items.BEEF)
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4)))
 						.apply(SmeltItemFunction.smelted().when(entityOnFire()))
-						.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0, 1))))
+						.apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0, 1))))
 				);
 	}
 
 	private LootTable.Builder fleshSheepLootTable() {
 		return LootTable.lootTable()
-				.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(Items.MUTTON)
-						.apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 4)))
+				.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(Items.MUTTON)
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4)))
 						.apply(SmeltItemFunction.smelted().when(entityOnFire()))
-						.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0, 1))))
+						.apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0, 1))))
 				);
 	}
 
 	private LootTable.Builder unshornFleshSheepLootTable() {
 		return LootTable.lootTable()
-				.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ModItems.FLESH_BITS.get())
-						.apply(SetItemCountFunction.setCount(UniformGenerator.between(0, 2)))))
-				.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(Items.STRING)
-						.apply(SetItemCountFunction.setCount(UniformGenerator.between(0, 2)))))
-				.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(NestedLootTable.lootTableReference(ModEntityTypes.FLESH_SHEEP.get().getDefaultLootTable().orElseThrow())));
+				.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ModItems.FLESH_BITS.get())
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))))
+				.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(Items.STRING)
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))))
+				.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(NestedLootTable.lootTableReference(this.lootTables.getOrThrow(ModEntityTypes.FLESH_SHEEP.get().getDefaultLootTable().orElseThrow()))));
 	}
 
 	private LootTable.Builder sheepLootTable() {
 		return LootTable.lootTable()
-				.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(Items.MUTTON)
-						.apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2)))
+				.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(Items.MUTTON)
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))
 						.apply(SmeltItemFunction.smelted().when(entityOnFire()))
-						.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0, 1)))));
+						.apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0, 1)))));
 	}
 
 	private LootTable.Builder pigLootTable() {
 		return LootTable.lootTable()
-				.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(Items.PORKCHOP)
-						.apply(SetItemCountFunction.setCount(UniformGenerator.between(3, 6)))
+				.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(Items.PORKCHOP)
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 6)))
 						.apply(SmeltItemFunction.smelted().when(entityOnFire()))
-						.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0, 1))))
+						.apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0, 1))))
 				);
 	}
 
 	private LootTable.Builder chickenLootTable() {
-		return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(Items.CHICKEN)
+		return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(Items.CHICKEN)
 				.apply(SmeltItemFunction.smelted().when(entityOnFire()))
-				.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0, 1))))
+				.apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0, 1))))
 		);
 	}
 

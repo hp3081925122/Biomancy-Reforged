@@ -115,7 +115,7 @@ public class FleshLanternBlock extends Block implements SimpleWaterloggedBlock {
 
 	@Override
 	public PushReaction getPistonPushReaction(BlockState state) {
-		return PushReaction.DESTROY;
+		return PushReaction.POPPED;
 	}
 
 }

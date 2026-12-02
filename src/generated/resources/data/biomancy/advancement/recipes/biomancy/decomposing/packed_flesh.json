@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/packed_flesh"
+        "recipes": "biomancy:decomposing/packed_flesh"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

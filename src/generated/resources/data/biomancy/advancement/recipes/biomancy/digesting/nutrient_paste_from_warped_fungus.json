@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:digesting/nutrient_paste_from_warped_fungus"
+        "recipes": "biomancy:digesting/nutrient_paste_from_warped_fungus"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

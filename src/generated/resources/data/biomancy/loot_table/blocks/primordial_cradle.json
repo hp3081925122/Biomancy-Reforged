@@ -3,38 +3,36 @@
   "pools": [
     {
       "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
+          "name": "biomancy:primordial_cradle",
+          "modifier": [
             {
-              "function": "biomancy:copy_block_entity_data",
+              "type": "biomancy:copy_block_entity_data",
               "keys": [
                 "PrimalEnergy"
               ]
             },
             {
-              "function": "biomancy:copy_block_entity_data",
+              "type": "biomancy:copy_block_entity_data",
               "keys": [
                 "ProcGenValues"
               ]
             },
             {
-              "function": "biomancy:copy_block_entity_data",
+              "type": "biomancy:copy_block_entity_data",
               "keys": [
                 "SacrificeHandler"
               ]
             }
-          ],
-          "name": "biomancy:primordial_cradle"
+          ]
         }
       ],
-      "rolls": 1.0
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "biomancy:blocks/primordial_cradle"

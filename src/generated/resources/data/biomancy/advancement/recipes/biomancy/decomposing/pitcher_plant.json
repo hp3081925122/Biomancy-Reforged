@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/pitcher_plant"
+        "recipes": "biomancy:decomposing/pitcher_plant"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -29,10 +29,10 @@ public class AcidSpitProjectileRenderer extends EntityRenderer<AcidSpitProjectil
 	public void submit(LlamaSpitRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
 		poseStack.pushPose();
 		poseStack.translate(0, 0.15f, 0);
-		poseStack.mulPose(Axis.YP.rotationDegrees(state.yRot - 90f));
-		poseStack.mulPose(Axis.ZP.rotationDegrees(state.xRot));
+		poseStack.rotate(Axis.YP.rotationDegrees(state.yRot - 90f));
+		poseStack.rotate(Axis.ZP.rotationDegrees(state.xRot));
 		int color = ARGB.opaque(ModMobEffects.CORROSIVE.get().getColor());
-		submitNodeCollector.submitModel(model, state, poseStack, model.renderType(TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, color, null, state.outlineColor, null);
+		submitNodeCollector.submitModel(model, state, poseStack, model.renderType(TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, color, null, state.outlineColor);
 		poseStack.popPose();
 		super.submit(state, poseStack, submitNodeCollector, camera);
 	}

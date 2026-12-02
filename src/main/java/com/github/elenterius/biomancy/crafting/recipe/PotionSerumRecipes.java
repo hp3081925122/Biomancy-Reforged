@@ -11,6 +11,7 @@ import com.github.elenterius.biomancy.serum.PotionSerum;
 import com.github.elenterius.biomancy.util.ItemStackCounter;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.component.predicates.PotionsPredicate;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;
@@ -19,15 +20,16 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.crafting.BrewingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.PotionIngredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.RecipeMap;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.brewing.BrewingRecipe;
-import net.neoforged.neoforge.common.brewing.IBrewingRecipe;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
@@ -38,18 +40,18 @@ public final class PotionSerumRecipes {
 
 	public static final String NAME_PREFIX = "potion_serum_";
 
-	private static final Map<PotionBrewing, Data> CACHE = Collections.synchronizedMap(new WeakHashMap<>());
+	private static final Map<RecipeMap, Data> CACHE = Collections.synchronizedMap(new WeakHashMap<>());
 
 	private PotionSerumRecipes() {}
 
 	public record Data(List<RecipeHolder<BioBrewingRecipe>> recipes, Map<Identifier, RecipeHolder<BioBrewingRecipe>> recipesById, Set<Holder<Potion>> potions) {}
 
-	public static Data get(PotionBrewing potionBrewing) {
-		return CACHE.computeIfAbsent(potionBrewing, PotionSerumRecipes::compute);
+	public static Data get(RecipeMap recipeMap) {
+		return CACHE.computeIfAbsent(recipeMap, PotionSerumRecipes::compute);
 	}
 
 	public static Data get(Level level) {
-		return get(level.potionBrewing());
+		return get(RecipeMaps.get(level));
 	}
 
 	public static List<RecipeHolder<BioBrewingRecipe>> getRecipes(Level level) {
@@ -60,8 +62,8 @@ public final class PotionSerumRecipes {
 		return get(level).potions();
 	}
 
-	public static Set<Holder<Potion>> getPotions(PotionBrewing potionBrewing) {
-		return get(potionBrewing).potions();
+	public static Set<Holder<Potion>> getPotions(RecipeMap recipeMap) {
+		return get(recipeMap).potions();
 	}
 
 	public static Optional<RecipeHolder<BioBrewingRecipe>> byId(Level level, @Nullable Identifier recipeId) {
@@ -85,30 +87,29 @@ public final class PotionSerumRecipes {
 		return topRecipe;
 	}
 
-	private static Data compute(PotionBrewing potionBrewing) {
+	private static Data compute(RecipeMap recipeMap) {
 		Set<Potion> bestPotions = getBestPotions();
 		List<PotionRecipe> bestPotionRecipes = new ArrayList<>();
 		Map<Potion, List<PotionRecipe>> recipeLookup = new HashMap<>();
+		ItemStack basePotionContainer = Items.POTION.getDefaultInstance();
 
-		for (PotionBrewing.Mix<Potion> mix : potionBrewing.potionMixes) {
-			PotionRecipe recipe = new PotionRecipe(mix.ingredient(), mix.from().value(), mix.to().value());
-			recipeLookup.computeIfAbsent(recipe.result, potion -> new ArrayList<>()).add(recipe);
-			if (bestPotions.contains(recipe.result)) {
-				bestPotionRecipes.add(recipe);
-			}
-		}
+		// 26.3 从数据驱动的 RecipeType.BREWING 采集所有基础药水瓶酿造配方
+		for (RecipeHolder<BrewingRecipe> holder : recipeMap.byType(RecipeType.BREWING)) {
+			BrewingRecipe brewingRecipe = holder.value();
+			Potion result = getPotion(brewingRecipe.getOutput().create());
+			if (result == null) continue;
 
-		for (IBrewingRecipe iBrewingRecipe : potionBrewing.getRecipes()) {
-			if (iBrewingRecipe instanceof BrewingRecipe brewingRecipe) {
-				Potion result = getPotion(brewingRecipe.getOutput());
-				Ingredient ingredient = brewingRecipe.getIngredient();
-				Set<Potion> possibleReactants = getPossiblePotions(brewingRecipe.getInput());
-				for (Potion reactant : possibleReactants) {
-					PotionRecipe recipe = new PotionRecipe(ingredient, reactant, result);
-					recipeLookup.computeIfAbsent(recipe.result, potion -> new ArrayList<>()).add(recipe);
-					if (bestPotions.contains(result)) {
-						bestPotionRecipes.add(recipe);
-					}
+			PotionIngredient input = brewingRecipe.getInput();
+			if (!input.ingredient().test(basePotionContainer)) continue;
+
+			Ingredient reagent = brewingRecipe.getReagent().ingredient();
+			Set<Potion> possibleReactants = getPossiblePotions(input);
+			for (Potion reactant : possibleReactants) {
+				if (reactant == result) continue;
+				PotionRecipe recipe = new PotionRecipe(reagent, reactant, result);
+				recipeLookup.computeIfAbsent(recipe.result, potion -> new ArrayList<>()).add(recipe);
+				if (bestPotions.contains(result)) {
+					bestPotionRecipes.add(recipe);
 				}
 			}
 		}
@@ -224,14 +225,13 @@ public final class PotionSerumRecipes {
 		return stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).potion().map(Holder::value).orElse(null);
 	}
 
-	private static Set<Potion> getPossiblePotions(Ingredient ingredient) {
+	private static Set<Potion> getPossiblePotions(PotionIngredient input) {
 		Set<Potion> possiblePotions = new HashSet<>();
-
-		for (ItemStack stack : IngredientStack.getItems(ingredient)) {
-			Potion potion = getPotion(stack);
-			if (potion != null) possiblePotions.add(potion);
-		}
-
+		input.potions().flatMap(PotionsPredicate::potions).ifPresent(holders -> {
+			for (Holder<Potion> holder : holders) {
+				possiblePotions.add(holder.value());
+			}
+		});
 		return possiblePotions;
 	}
 

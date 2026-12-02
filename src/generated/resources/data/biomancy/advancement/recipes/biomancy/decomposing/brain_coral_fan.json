@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/brain_coral_fan"
+        "recipes": "biomancy:decomposing/brain_coral_fan"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

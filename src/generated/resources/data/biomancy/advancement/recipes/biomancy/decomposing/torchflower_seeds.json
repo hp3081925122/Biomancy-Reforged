@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/torchflower_seeds"
+        "recipes": "biomancy:decomposing/torchflower_seeds"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

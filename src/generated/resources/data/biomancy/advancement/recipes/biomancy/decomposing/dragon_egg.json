@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/dragon_egg"
+        "recipes": "biomancy:decomposing/dragon_egg"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/biomesoplenty_flesh"
+        "recipes": "biomancy:decomposing/biomesoplenty_flesh"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

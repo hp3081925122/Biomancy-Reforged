@@ -26,8 +26,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
+import com.github.elenterius.biomancy.inventory.compat.ItemStackHandler;
+import com.github.elenterius.biomancy.inventory.compat.RecipeWrapper;
 
 import java.util.ArrayList;
 import java.util.List;

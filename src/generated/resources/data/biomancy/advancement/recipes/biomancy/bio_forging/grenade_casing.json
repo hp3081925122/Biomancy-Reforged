@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/grenade_casing"
+        "recipes": "biomancy:bio_forging/grenade_casing"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

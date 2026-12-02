@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/ink_sac"
+        "recipes": "biomancy:decomposing/ink_sac"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

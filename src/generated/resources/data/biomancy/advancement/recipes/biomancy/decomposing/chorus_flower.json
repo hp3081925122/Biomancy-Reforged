@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/chorus_flower"
+        "recipes": "biomancy:decomposing/chorus_flower"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

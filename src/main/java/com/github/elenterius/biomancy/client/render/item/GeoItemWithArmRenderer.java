@@ -66,14 +66,15 @@ public class GeoItemWithArmRenderer<T extends Item & GeoAnimatable> extends Biom
 
 	protected static void renderPlayerArm(PoseStack poseStack, SubmitNodeCollector collector, int packedLight, AbstractClientPlayer player, boolean isRightArm) {
 		float direction = isRightArm ? 1f : -1f;
-		poseStack.mulPose(Axis.YP.rotationDegrees(90f * direction));
+		poseStack.rotate(Axis.YP.rotationDegrees(90f * direction));
 		poseStack.translate(1f / 16f * direction, 0f, 0f);
 
 		renderHandWithEmptyPose(poseStack, collector, packedLight, player, isRightArm);
 	}
 
+	@SuppressWarnings("unchecked")
 	protected static void renderHandWithEmptyPose(PoseStack poseStack, SubmitNodeCollector collector, int packedLight, AbstractClientPlayer player, boolean isRightArm) {
-		AvatarRenderer<AbstractClientPlayer> playerRenderer = Minecraft.getInstance().getEntityRenderDispatcher().getPlayerRenderer(player);
+		AvatarRenderer<AbstractClientPlayer> playerRenderer = (AvatarRenderer<AbstractClientPlayer>) Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(player);
 		PlayerModel playerModel = playerRenderer.getModel();
 
 		ModelPart arm = isRightArm ? playerModel.rightArm : playerModel.leftArm;

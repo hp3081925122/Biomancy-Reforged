@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:stonecutting/porous_primal_flesh_wall_from_porous_primal_flesh"
+        "recipes": "biomancy:stonecutting/porous_primal_flesh_wall_from_porous_primal_flesh"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

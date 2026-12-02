@@ -247,7 +247,7 @@ public class RavenousClawsItem extends LivingClawsItem implements GeoItem, ItemC
 						}
 					}
 
-					target.invulnerableTime = 0;
+					target.setInvulnerableTime(0);
 				}
 
 				if (target.isDeadOrDying()) {
@@ -279,7 +279,7 @@ public class RavenousClawsItem extends LivingClawsItem implements GeoItem, ItemC
 						}
 					}
 
-					target.invulnerableTime = 0;
+					target.setInvulnerableTime(0);
 				}
 			}
 		}

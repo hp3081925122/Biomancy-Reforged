@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/tropical_fish"
+        "recipes": "biomancy:decomposing/tropical_fish"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

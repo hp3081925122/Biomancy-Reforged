@@ -3,30 +3,28 @@
   "pools": [
     {
       "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
+          "name": "biomancy:bio_lab",
+          "modifier": [
             {
-              "function": "minecraft:copy_name",
+              "type": "minecraft:copy_name",
               "source": "block_entity"
             },
             {
-              "function": "biomancy:copy_block_entity_data",
+              "type": "biomancy:copy_block_entity_data",
               "keys": [
                 "Fuel"
               ]
             }
-          ],
-          "name": "biomancy:bio_lab"
+          ]
         }
       ],
-      "rolls": 1.0
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "biomancy:blocks/bio_lab"

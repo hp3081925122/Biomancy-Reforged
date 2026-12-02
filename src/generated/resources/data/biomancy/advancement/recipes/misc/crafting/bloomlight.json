@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/bloomlight"
+        "recipes": "biomancy:crafting/bloomlight"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

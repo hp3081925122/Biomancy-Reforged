@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/c_seeds"
+        "recipes": "biomancy:decomposing/c_seeds"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

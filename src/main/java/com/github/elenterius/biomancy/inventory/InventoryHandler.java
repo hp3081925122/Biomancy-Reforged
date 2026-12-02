@@ -3,8 +3,8 @@ package com.github.elenterius.biomancy.inventory;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
+import com.github.elenterius.biomancy.inventory.compat.IItemHandler;
+import com.github.elenterius.biomancy.inventory.compat.RecipeWrapper;
 
 public final class InventoryHandler<T extends SerializableItemHandler> implements SerializableItemHandler {
 

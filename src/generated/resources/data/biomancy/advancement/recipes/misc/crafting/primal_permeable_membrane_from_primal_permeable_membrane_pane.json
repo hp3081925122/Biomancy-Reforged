@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/primal_permeable_membrane_from_primal_permeable_membrane_pane"
+        "recipes": "biomancy:crafting/primal_permeable_membrane_from_primal_permeable_membrane_pane"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/nutrient_paste"
+        "recipes": "biomancy:decomposing/nutrient_paste"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

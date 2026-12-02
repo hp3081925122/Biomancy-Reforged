@@ -33,7 +33,6 @@ import org.jspecify.annotations.Nullable;
 
 public class StorageSacBlock extends WaterloggedFacingEntityBlock {
 
-	public static final MapCodec<StorageSacBlock> CODEC = simpleCodec(StorageSacBlock::new);
 
 	public static final VoxelShape SHAPE_UP = createShape(Direction.UP);
 	public static final VoxelShape SHAPE_DOWN = createShape(Direction.DOWN);
@@ -46,10 +45,6 @@ public class StorageSacBlock extends WaterloggedFacingEntityBlock {
 		super(properties);
 	}
 
-	@Override
-	protected MapCodec<? extends StorageSacBlock> codec() {
-		return CODEC;
-	}
 
 	private static VoxelShape createShape(Direction direction) {
 		return Shapes.join(

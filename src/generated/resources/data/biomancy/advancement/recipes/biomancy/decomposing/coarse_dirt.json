@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/coarse_dirt"
+        "recipes": "biomancy:decomposing/coarse_dirt"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

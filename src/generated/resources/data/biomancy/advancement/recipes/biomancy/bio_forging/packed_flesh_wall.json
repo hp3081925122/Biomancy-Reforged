@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/packed_flesh_wall"
+        "recipes": "biomancy:bio_forging/packed_flesh_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

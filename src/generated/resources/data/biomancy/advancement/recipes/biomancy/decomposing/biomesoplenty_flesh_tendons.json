@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/biomesoplenty_flesh_tendons"
+        "recipes": "biomancy:decomposing/biomesoplenty_flesh_tendons"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

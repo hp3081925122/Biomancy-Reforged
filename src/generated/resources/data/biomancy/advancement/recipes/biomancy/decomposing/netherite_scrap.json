@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/netherite_scrap"
+        "recipes": "biomancy:decomposing/netherite_scrap"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

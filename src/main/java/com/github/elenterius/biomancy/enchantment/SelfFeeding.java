@@ -44,7 +44,7 @@ public final class SelfFeeding {
 				ItemStack craftingRemainder = repairItemStack.getCraftingRemainder().create();
 				repairItemStack.shrink(1);
 				if (!craftingRemainder.isEmpty() && !player.addItem(craftingRemainder)) {
-					player.drop(craftingRemainder, false);
+					player.drop(craftingRemainder, false, net.minecraft.util.Prediction.SERVER_ONLY);
 				}
 			}
 			else repairItemStack.shrink(1);

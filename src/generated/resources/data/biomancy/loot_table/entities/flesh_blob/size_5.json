@@ -9,7 +9,7 @@
           "name": "biomancy:living_flesh"
         }
       ],
-      "rolls": 4.0
+      "rolls": 4
     },
     {
       "bonus_rolls": 0.0,
@@ -19,7 +19,7 @@
           "value": "biomancy:entities/flesh_blob"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "biomancy:entities/flesh_blob/size_5"

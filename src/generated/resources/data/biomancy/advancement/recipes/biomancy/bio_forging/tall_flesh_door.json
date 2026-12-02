@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/tall_flesh_door"
+        "recipes": "biomancy:bio_forging/tall_flesh_door"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

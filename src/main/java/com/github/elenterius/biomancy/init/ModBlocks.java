@@ -243,7 +243,7 @@ public final class ModBlocks {
 		return createProperties()
 				.strength(FLESH_DESTROY_SPEED, FLESH_EXPLOSION_RESISTANCE)
 				.noCollision()
-				.pushReaction(PushReaction.DESTROY)
+				.pushReaction(PushReaction.POPPED)
 				.sound(ModSoundTypes.FLESH_BLOCK)
 				.isValidSpawn(ModBlocks::isValidFleshkinSpawn);
 	}
@@ -265,6 +265,10 @@ public final class ModBlocks {
 	}
 
 	public static boolean neverValid(BlockState state, BlockGetter level, BlockPos pos, EntityType<?> entityType) {
+		return false;
+	}
+
+	public static boolean neverValid(BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.phys.AABB box) {
 		return false;
 	}
 

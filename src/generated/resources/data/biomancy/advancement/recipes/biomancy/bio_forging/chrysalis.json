@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:bio_forging/chrysalis"
+        "recipes": "biomancy:bio_forging/chrysalis"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

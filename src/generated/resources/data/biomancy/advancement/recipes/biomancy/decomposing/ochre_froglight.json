@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/ochre_froglight"
+        "recipes": "biomancy:decomposing/ochre_froglight"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

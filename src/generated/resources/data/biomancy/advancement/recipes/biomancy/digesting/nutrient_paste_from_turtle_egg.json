@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:digesting/nutrient_paste_from_turtle_egg"
+        "recipes": "biomancy:digesting/nutrient_paste_from_turtle_egg"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

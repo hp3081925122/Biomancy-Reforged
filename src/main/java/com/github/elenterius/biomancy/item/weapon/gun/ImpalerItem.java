@@ -163,7 +163,7 @@ public class ImpalerItem extends LivingGunItem<ImpalerProjectile> implements Ite
 		shooter.push(recoil.x, recoil.y, recoil.z);
 		shooter.fallDistance = 0f;
 
-		if (!shooter.hurtMarked && shooter instanceof ServerPlayer serverPlayer) {
+		if (!shooter.needsSync && shooter instanceof ServerPlayer serverPlayer) {
 			serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(serverPlayer));
 		}
 	}

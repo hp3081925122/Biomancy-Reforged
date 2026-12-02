@@ -3,12 +3,10 @@
   "criteria": {
     "has_placed_cradle": {
       "conditions": {
-        "location": [
-          {
-            "block": "biomancy:primordial_cradle",
-            "condition": "minecraft:block_state_property"
-          }
-        ]
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "biomancy:primordial_cradle"
+        }
       },
       "trigger": "minecraft:placed_block"
     }

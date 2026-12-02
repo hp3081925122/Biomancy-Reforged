@@ -63,7 +63,7 @@ public class InjectorScreen extends Screen {
 
 		double x = minecraft.getWindow().getScreenWidth() / 2d;
 		double y = minecraft.getWindow().getScreenHeight() / 2d - 16;
-		InputConstants.grabOrReleaseMouse(minecraft.getWindow(), 212993, x, y);
+		InputConstants.releaseMouse(minecraft.getWindow(), x, y);
 	}
 
 	@Override

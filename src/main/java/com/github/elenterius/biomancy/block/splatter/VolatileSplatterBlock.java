@@ -18,16 +18,11 @@ import java.util.List;
 
 public class VolatileSplatterBlock extends SplatterBlock {
 
-	public static final MapCodec<VolatileSplatterBlock> CODEC = simpleCodec(VolatileSplatterBlock::new);
 
 	public VolatileSplatterBlock(Properties properties) {
 		super(properties);
 	}
 
-	@Override
-	protected MapCodec<? extends VolatileSplatterBlock> codec() {
-		return CODEC;
-	}
 
 	@Override
 	protected void entityInsideBoundingBox(Level level, BlockPos pos, BlockState state, Entity entity) {

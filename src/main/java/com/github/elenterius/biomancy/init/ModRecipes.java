@@ -6,19 +6,10 @@ import com.github.elenterius.biomancy.crafting.AnyFoodIngredient;
 import com.github.elenterius.biomancy.crafting.EssenceIngredient;
 import com.github.elenterius.biomancy.crafting.recipe.*;
 import com.github.elenterius.biomancy.crafting.recipe.SimpleRecipeType.AdvancedRecipeType;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionBrewing;
-import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
-import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.neoforged.neoforge.common.crafting.IngredientType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -62,27 +53,7 @@ public final class ModRecipes {
 
 	private ModRecipes() {}
 
-	public static void registerBrewingRecipes(PotionBrewing.Builder builder) {
-		registerBrewingRecipe(builder, ModItems.TOXIN_EXTRACT.get(), Potions.AWKWARD, Potions.POISON);
-		registerBrewingRecipe(builder, ModItems.TOXIN_GLAND.get(), Potions.MUNDANE, Potions.LONG_POISON);
-		registerBrewingRecipe(builder, ModItems.TOXIN_GLAND.get(), Potions.THICK, Potions.STRONG_POISON);
-		registerBrewingRecipe(builder, ModItems.WITHERING_OOZE.get(), Potions.POISON, Potions.HARMING);
-		registerBrewingRecipe(builder, ModItems.WITHERING_OOZE.get(), Potions.STRONG_POISON, Potions.STRONG_HARMING);
-		registerBrewingRecipe(builder, ModItems.BLOOMBERRY.get(), Potions.MUNDANE, ModPotions.PRIMORDIAL_INFESTATION);
-		registerBrewingRecipe(builder, Items.REDSTONE, ModPotions.PRIMORDIAL_INFESTATION, ModPotions.LONG_PRIMORDIAL_INFESTATION);
-	}
-
-	private static void registerBrewingRecipe(PotionBrewing.Builder builder, Item reactant, Holder<Potion> potionBase, Holder<Potion> potionResult) {
-		builder.addRecipe(createPotionIngredient(potionBase), Ingredient.of(reactant), createPotionStack(potionResult));
-	}
-
-	private static ItemStack createPotionStack(Holder<Potion> potion) {
-		return PotionContents.createItemStack(Items.POTION, potion);
-	}
-
-	private static Ingredient createPotionIngredient(Holder<Potion> potion) {
-		return DataComponentIngredient.of(true, createPotionStack(potion));
-	}
+	// 26.3 酿造台配方改为数据驱动，已迁移至 data/biomancy/recipe/brewing/*.json
 
 	private static <T extends RecipeType<?>, R extends Recipe<?>> DeferredHolder<RecipeSerializer<?>, RecipeSerializer<R>> registerRecipeSerializer(DeferredHolder<RecipeType<?>, T> recipeType, Supplier<RecipeSerializer<R>> serializerSupplier) {
 		return RECIPE_SERIALIZERS.register(recipeType.getId().getPath(), serializerSupplier);

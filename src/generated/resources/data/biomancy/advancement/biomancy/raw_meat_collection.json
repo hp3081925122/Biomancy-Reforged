@@ -70,7 +70,7 @@
   ],
   "rewards": {
     "recipes": [
-      "biomancy:primordial_core"
+      "biomancy:crafting/primordial_core"
     ]
   },
   "sends_telemetry_event": true

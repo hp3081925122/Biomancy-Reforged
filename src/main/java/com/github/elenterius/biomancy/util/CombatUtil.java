@@ -96,12 +96,12 @@ public final class CombatUtil {
 
 	public static void hurtWithAcid(LivingEntity livingEntity, float damage) {
 		livingEntity.hurt(ModDamageSources.acid(livingEntity.level(), null), damage);
-		livingEntity.invulnerableTime = 0;
+		livingEntity.setInvulnerableTime(0);
 	}
 
 	public static void hurtWithBleed(LivingEntity livingEntity, float damage) {
 		livingEntity.hurt(ModDamageSources.bleed(livingEntity.level(), null), damage);
-		livingEntity.invulnerableTime = 0;
+		livingEntity.setInvulnerableTime(0);
 	}
 
 	public static void applyBleedEffect(LivingEntity livingEntity, int seconds) {

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/red_sand_from_mineral_fragment"
+        "recipes": "biomancy:crafting/red_sand_from_mineral_fragment"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

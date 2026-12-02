@@ -84,5 +84,8 @@
         0
       ]
     }
+  },
+  "textures": {
+    "particle": "biomancy:item/injector_icon"
   }
 }

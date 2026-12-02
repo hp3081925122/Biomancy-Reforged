@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.github.elenterius.biomancy.inventory.compat.ItemStackHandler;
 
 public class VialHolderBlockEntity extends SimpleSyncedBlockEntity {
 
@@ -98,7 +98,7 @@ public class VialHolderBlockEntity extends SimpleSyncedBlockEntity {
 
 		ItemStack stack = inventory.extractItem(slot, inventory.getSlotLimit(slot), false);
 		if (!stack.isEmpty() && !player.addItem(stack)) {
-			player.drop(stack, false);
+			player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
 		}
 	}
 
@@ -106,7 +106,7 @@ public class VialHolderBlockEntity extends SimpleSyncedBlockEntity {
 		for (int slot = 0; slot < inventory.getSlots(); slot++) {
 			ItemStack stack = inventory.extractItem(slot, inventory.getSlotLimit(slot), false);
 			if (!stack.isEmpty() && !player.addItem(stack)) {
-				player.drop(stack, false);
+				player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
 			}
 		}
 	}

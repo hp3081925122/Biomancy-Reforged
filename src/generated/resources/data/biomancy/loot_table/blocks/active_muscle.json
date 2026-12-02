@@ -6,104 +6,92 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
+          "name": "biomancy:active_muscle",
+          "modifier": [
             {
+              "type": "minecraft:set_count",
               "add": true,
-              "conditions": [
-                {
-                  "block": "biomancy:active_muscle",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "down": "true"
-                  }
+              "count": 1,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "biomancy:active_muscle",
+                "state": {
+                  "down": "true"
                 }
-              ],
-              "count": 1.0,
-              "function": "minecraft:set_count"
+              }
             },
             {
+              "type": "minecraft:set_count",
               "add": true,
-              "conditions": [
-                {
-                  "block": "biomancy:active_muscle",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "up": "true"
-                  }
+              "count": 1,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "biomancy:active_muscle",
+                "state": {
+                  "up": "true"
                 }
-              ],
-              "count": 1.0,
-              "function": "minecraft:set_count"
+              }
             },
             {
+              "type": "minecraft:set_count",
               "add": true,
-              "conditions": [
-                {
-                  "block": "biomancy:active_muscle",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "north": "true"
-                  }
+              "count": 1,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "biomancy:active_muscle",
+                "state": {
+                  "north": "true"
                 }
-              ],
-              "count": 1.0,
-              "function": "minecraft:set_count"
+              }
             },
             {
+              "type": "minecraft:set_count",
               "add": true,
-              "conditions": [
-                {
-                  "block": "biomancy:active_muscle",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "south": "true"
-                  }
+              "count": 1,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "biomancy:active_muscle",
+                "state": {
+                  "south": "true"
                 }
-              ],
-              "count": 1.0,
-              "function": "minecraft:set_count"
+              }
             },
             {
+              "type": "minecraft:set_count",
               "add": true,
-              "conditions": [
-                {
-                  "block": "biomancy:active_muscle",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "west": "true"
-                  }
+              "count": 1,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "biomancy:active_muscle",
+                "state": {
+                  "west": "true"
                 }
-              ],
-              "count": 1.0,
-              "function": "minecraft:set_count"
+              }
             },
             {
+              "type": "minecraft:set_count",
               "add": true,
-              "conditions": [
-                {
-                  "block": "biomancy:active_muscle",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "east": "true"
-                  }
+              "count": 1,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "biomancy:active_muscle",
+                "state": {
+                  "east": "true"
                 }
-              ],
-              "count": 1.0,
-              "function": "minecraft:set_count"
+              }
             },
             {
+              "type": "minecraft:set_count",
               "add": true,
-              "count": -1.0,
-              "function": "minecraft:set_count"
+              "count": -1
             },
             {
-              "function": "minecraft:explosion_decay"
+              "type": "minecraft:explosion_decay"
             }
-          ],
-          "name": "biomancy:active_muscle"
+          ]
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "biomancy:blocks/active_muscle"

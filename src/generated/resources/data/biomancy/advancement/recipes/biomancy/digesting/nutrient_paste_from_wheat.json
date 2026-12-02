@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:digesting/nutrient_paste_from_wheat"
+        "recipes": "biomancy:digesting/nutrient_paste_from_wheat"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

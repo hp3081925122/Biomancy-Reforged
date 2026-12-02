@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:crafting/nutrient_paste_from_nutrient_bar"
+        "recipes": "biomancy:crafting/nutrient_paste_from_nutrient_bar"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

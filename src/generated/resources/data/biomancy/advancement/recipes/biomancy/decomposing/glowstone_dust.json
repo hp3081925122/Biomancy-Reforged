@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/glowstone_dust"
+        "recipes": "biomancy:decomposing/glowstone_dust"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

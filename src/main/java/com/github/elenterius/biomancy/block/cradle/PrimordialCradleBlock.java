@@ -65,7 +65,6 @@ import java.util.stream.Stream;
 
 public class PrimordialCradleBlock extends HorizontalDirectionalBlock implements BlockTooltipProvider, EntityBlock {
 
-	public static final MapCodec<PrimordialCradleBlock> CODEC = simpleCodec(PrimordialCradleBlock::new);
 
 	public static final Predicate<ItemStack> CANNOT_BE_SACRIFICED = stack -> {
 		if (stack.is(ModItemTags.CANNOT_BE_EATEN_BY_CRADLE)) return true;
@@ -97,10 +96,6 @@ public class PrimordialCradleBlock extends HorizontalDirectionalBlock implements
 		super(properties);
 	}
 
-	@Override
-	protected MapCodec<? extends PrimordialCradleBlock> codec() {
-		return CODEC;
-	}
 
 	public static float getYRotation(BlockState state) {
 		return state.getValue(FACING).toYRot();

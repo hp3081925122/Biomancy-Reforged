@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:stonecutting/smooth_primal_flesh_wall_from_smooth_primal_flesh"
+        "recipes": "biomancy:stonecutting/smooth_primal_flesh_wall_from_smooth_primal_flesh"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/tubular_flesh"
+        "recipes": "biomancy:decomposing/tubular_flesh"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

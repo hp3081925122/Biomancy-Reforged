@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomancy:decomposing/redstone"
+        "recipes": "biomancy:decomposing/redstone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
