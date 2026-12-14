@@ -20,7 +20,8 @@ public final class FluidTributes {
 
 	private static final Map<Identifier, FluidToTributeConversion> FLUIDS = new HashMap<>();
 
-	private static final FluidTribute MILK_MILLI_TRIBUTE = FluidTribute.of(Tributes.getTribute(Items.MILK_BUCKET.getDefaultInstance()), 1000);
+	// 避免静态初始化阶段在物品组件未绑定时调用 getDefaultInstance()
+	private static final FluidTribute MILK_MILLI_TRIBUTE = FluidTribute.of(Tributes.getTribute(Items.MILK_BUCKET), 1000);
 
 	static {
 		register(NeoForgeMod.MILK, resource -> MILK_MILLI_TRIBUTE);
