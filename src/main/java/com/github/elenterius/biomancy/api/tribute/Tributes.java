@@ -96,6 +96,11 @@ public final class Tributes {
 		return tribute;
 	}
 
+	public static Tribute getTribute(Item item) {
+		Tribute foundTribute = TRIBUTES.get(item);
+		return foundTribute != null ? foundTribute : WRONG_ITEM;
+	}
+
 	public static Tribute getTribute(ItemStack stack) {
 
 		Tribute mobEffectTribute = MobEffectTribute.from(stack);
