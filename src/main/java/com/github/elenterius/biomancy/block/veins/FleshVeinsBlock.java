@@ -495,19 +495,24 @@ public class FleshVeinsBlock extends MultifaceBlock implements SimpleWaterlogged
 			if (charge >= CHARGE.getMax()) return;
 
 			ItemStack stack = itemEntity.getItem();
-			if (stack.is(ModItems.LIVING_FLESH.get())) return;
+			if (stack.isEmpty() || stack.is(ModItems.LIVING_FLESH.get())) return;
 
 			int nutrition = getRawMeatNutrition(stack);
 			if (nutrition <= 0) return;
 
 			int optimalAmount = Mth.ceil((CHARGE.getMax() - (float) charge) / nutrition);
 			int amount = Math.min(stack.getCount(), optimalAmount);
+			// 粒子会复制物品栈，必须在最后一份生肉被消耗前创建。
+			ItemParticleOption particle = new ItemParticleOption(ParticleTypes.ITEM, stack);
 			stack.shrink(amount);
 			charge += amount * nutrition;
+			if (BiomancyMod.LOGGER.isDebugEnabled()) {
+				BiomancyMod.LOGGER.debug("Flesh veins consumed meat at {}: consumed={}, remaining={}", pos, amount, stack.getCount());
+			}
 			setCharge(level, pos, state, charge);
 
 			Vec3 motion = new Vec3((level.random.nextFloat() - 0.5d) * 0.1d, level.random.nextFloat() * 0.1d + 0.15d, (level.random.nextFloat() - 0.5d) * 0.1d);
-			((ServerLevel) level).sendParticles(new ItemParticleOption(ParticleTypes.ITEM, stack), itemEntity.getX(), itemEntity.getY(), itemEntity.getZ(), 8, motion.x, motion.y, motion.z, 0.05f);
+			((ServerLevel) level).sendParticles(particle, itemEntity.getX(), itemEntity.getY(), itemEntity.getZ(), 8, motion.x, motion.y, motion.z, 0.05f);
 
 			level.playSound(null, pos, ModSoundEvents.DECOMPOSER_EAT.get(), SoundSource.BLOCKS, 0.6f, 0.15f + level.random.nextFloat() * 0.5f);
 		}
