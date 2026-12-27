@@ -1,5 +1,7 @@
 package com.github.elenterius.biomancy.mixin;
 
+import com.github.elenterius.biomancy.block.veins.FleshVeinsBlock;
+import com.github.elenterius.biomancy.fluid.AcidFluid;
 import com.github.elenterius.biomancy.init.tags.ModBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,9 +29,23 @@ public abstract class FlowingFluidMixin extends Fluid {
 		return fluid instanceof LavaFluid;
 	}
 
+	@Unique
+	private boolean biomancy$canReplace(BlockState state) {
+		return (biomancy$isLavaFluid() && state.is(ModBlockTags.LAVA_DESTRUCTIBLE))
+				|| ((Object) this instanceof AcidFluid && state.getBlock() instanceof FleshVeinsBlock);
+	}
+
+	// Lithium 会先检查候选方块能否容纳源流体，再判断流动方向。
+	@Inject(method = "canHoldFluid", at = @At("HEAD"), cancellable = true)
+	private void biomancy$canHoldFluid(BlockGetter level, BlockPos pos, BlockState state, Fluid fluid, CallbackInfoReturnable<Boolean> cir) {
+		if (biomancy$canReplace(state) && fluid == ((FlowingFluid) (Object) this).getSource()) {
+			cir.setReturnValue(true);
+		}
+	}
+
 	@Inject(method = "canPassThrough", at = @At(value = "HEAD"), cancellable = true)
 	private void onCanPassThrough(BlockGetter level, Fluid fluid, BlockPos fromPos, BlockState fromBlockState, Direction direction, BlockPos toPos, BlockState toBlockState, FluidState toFluidState, CallbackInfoReturnable<Boolean> cir) {
-		if (biomancy$isLavaFluid() && toBlockState.is(ModBlockTags.LAVA_DESTRUCTIBLE)) {
+		if (biomancy$canReplace(toBlockState)) {
 			cir.setReturnValue(true);
 		}
 	}
