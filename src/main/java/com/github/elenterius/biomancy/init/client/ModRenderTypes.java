@@ -4,6 +4,7 @@ import com.github.elenterius.biomancy.BiomancyMod;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.Util;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ShaderInstance;
@@ -15,7 +16,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
-import java.util.Objects;
 import java.util.OptionalDouble;
 import java.util.function.Function;
 
@@ -36,8 +36,9 @@ public final class ModRenderTypes {
 		return ModRenderType.ENTITY_CUTOUT_PARTY_TIME.apply(textureLocation);
 	}
 
+	@Nullable
 	public static ShaderInstance getEntityCutoutPartyTimeShader() {
-		return Objects.requireNonNull(entityCutoutPartyTimeShader, "Attempted to call getEntityCutoutPartyTimeShader before shaders have finished loading.");
+		return entityCutoutPartyTimeShader;
 	}
 
 	public static RenderType trail() {
@@ -49,7 +50,10 @@ public final class ModRenderTypes {
 	}
 
 	private static final class ModRenderType extends RenderType {
-		private static final RenderStateShard.ShaderStateShard RENDER_TYPE_ENTITY_CUTOUT_PARTY_TIME_SHADER = new RenderStateShard.ShaderStateShard(ModRenderTypes::getEntityCutoutPartyTimeShader);
+		private static final RenderStateShard.ShaderStateShard RENDER_TYPE_ENTITY_CUTOUT_PARTY_TIME_SHADER = new RenderStateShard.ShaderStateShard(() -> {
+			ShaderInstance shader = getEntityCutoutPartyTimeShader();
+			return shader != null ? shader : GameRenderer.getRendertypeEntityCutoutShader();
+		});
 
 		private static final Function<ResourceLocation, RenderType> ENTITY_CUTOUT_PARTY_TIME = Util.memoize(tex -> {
 			CompositeState renderState = CompositeState.builder()
