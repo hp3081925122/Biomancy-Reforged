@@ -4,6 +4,8 @@ import com.github.elenterius.biomancy.BiomancyMod;
 import com.github.elenterius.biomancy.integration.alexscaves.AlexsCavesCompat;
 import com.github.elenterius.biomancy.integration.farmersdelight.FarmersDelightCompat;
 import com.github.elenterius.biomancy.integration.iceandfire.IceAndFireCompat;
+import com.github.elenterius.biomancy.integration.nerb.NerbCompat;
+import com.github.elenterius.biomancy.integration.nerb.NerbHelper;
 import com.github.elenterius.biomancy.integration.overweightfarming.OverweightFarmingHelper;
 import com.github.elenterius.biomancy.integration.overweightfarming.OverweightFarmingIntegration;
 import com.github.elenterius.biomancy.integration.pehkui.PehkuiHelper;
@@ -24,6 +26,7 @@ public final class ModsCompatHandler {
 	static PehkuiHelper PEHKUI_HELPER = PehkuiHelper.EMPTY;
 	static TetraHelper TETRA_HELPER = TetraHelper.EMPTY;
 	static OverweightFarmingHelper OVERWEIGHT_FARMING_HELPER = OverweightFarmingHelper.createEmpty();
+	static NerbHelper NERB_HELPER = NerbHelper.EMPTY;
 
 	private ModsCompatHandler() {}
 
@@ -44,7 +47,8 @@ public final class ModsCompatHandler {
 		}
 
 		if (ModList.get().isLoaded("nerb")) {
-			BiomancyMod.LOGGER.fatal(LOG_MARKER, "Detected incompatible mods: Biomancy is not compatible with 'Not Enough Recipe Book (NERB)'. Please remove/replace NERB with ORB.");
+			BiomancyMod.LOGGER.info(LOG_MARKER, "Initializing NERB compat...");
+			NerbCompat.init(helper -> NERB_HELPER = helper);
 		}
 	}
 
@@ -90,6 +94,10 @@ public final class ModsCompatHandler {
 
 	public static OverweightFarmingHelper getOverweightFarmingHelper() {
 		return OVERWEIGHT_FARMING_HELPER;
+	}
+
+	public static NerbHelper getNerbHelper() {
+		return NERB_HELPER;
 	}
 
 }

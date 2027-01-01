@@ -5,7 +5,10 @@ import com.github.elenterius.biomancy.crafting.IngredientStack;
 import com.github.elenterius.biomancy.crafting.recipe.BioForgingRecipe;
 import com.github.elenterius.biomancy.init.ModBioForgeTabs;
 import com.github.elenterius.biomancy.init.ModRecipeBookTypes;
+import com.github.elenterius.biomancy.init.ModRecipes;
 import com.github.elenterius.biomancy.init.client.ModRecipeBookCategories;
+import com.github.elenterius.biomancy.integration.ModsCompatHandler;
+import com.github.elenterius.biomancy.integration.nerb.NerbHelper;
 import com.github.elenterius.biomancy.menu.BioForgeMenu;
 import com.github.elenterius.biomancy.menu.BioForgeTab;
 import com.github.elenterius.biomancy.mixin.accessor.RecipeCollectionAccessor;
@@ -19,6 +22,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.stats.RecipeBook;
 import net.minecraft.util.Mth;
@@ -48,6 +53,8 @@ class BioForgeScreenController {
 	private int playerInvChanges;
 	private String currentSearchString = "";
 	private List<RecipeCollection> shownRecipes = List.of();
+	@Nullable
+	private List<RecipeCollection> fallbackCollections;
 	private int crossoverGridIndex = 0;
 
 	public BioForgeScreenController(Minecraft minecraft, BioForgeMenu menu) {
@@ -237,8 +244,8 @@ class BioForgeScreenController {
 	public void updateSearchString(String searchString) {
 		searchString = searchString.toLowerCase(Locale.ROOT);
 		if (searchString.equals(currentSearchString)) return;
-		updateAndSearchRecipes();
 		currentSearchString = searchString;
+		updateAndSearchRecipes();
 	}
 
 	private static void canCraftRecipe(RecipeCollection recipeCollection, ItemStackCounter itemCounter, RecipeBook book, boolean isCreativePlayer) {
@@ -276,17 +283,34 @@ class BioForgeScreenController {
 		boolean isCreativePlayer = player.isCreative() || !BiomancyConfig.SERVER_SYNCED.doBioForgeRecipeProgression.get();
 
 		ClientRecipeBook recipeBook = player.getRecipeBook();
+		NerbHelper nerbHelper = ModsCompatHandler.getNerbHelper();
+		boolean clientRecipeBookDisabled = nerbHelper.isClientRecipeBookDisabled();
+		List<RecipeCollection> bioForgeCollections = clientRecipeBookDisabled ? List.of() : recipeBook.getCollection(ModRecipeBookCategories.BIO_FORGE);
+		boolean useFallback = clientRecipeBookDisabled || bioForgeCollections.isEmpty();
+		if (useFallback) {
+			bioForgeCollections = getFallbackCollections();
+		}
+
+		// 当配方书被 NERB 禁用或客户端配方集为空时，直接回退到 RecipeManager 并跳过配方书解锁限制
+		boolean bypassProgression = isCreativePlayer || useFallback || nerbHelper.isServerRecipeBookDisabled();
+
 		BioForgeTab currentTab = tabs.get(activeTab);
-		List<RecipeCollection> recipesForCategory = recipeBook.getCollection(ModRecipeBookCategories.BIO_FORGE).stream().filter(recipeCollection -> ModRecipeBookCategories.isInTab(recipeCollection, currentTab)).toList();
-		recipesForCategory.forEach(recipeCollection -> canCraftRecipe(recipeCollection, itemCounter, recipeBook, isCreativePlayer));
+		List<RecipeCollection> recipesForCategory = bioForgeCollections.stream().filter(recipeCollection -> ModRecipeBookCategories.isInTab(recipeCollection, currentTab)).toList();
+		recipesForCategory.forEach(recipeCollection -> canCraftRecipe(recipeCollection, itemCounter, recipeBook, bypassProgression));
 
 		List<RecipeCollection> recipes = Lists.newArrayList(recipesForCategory);
-		if (!isCreativePlayer) recipes.removeIf(recipeCollection -> !recipeCollection.hasKnownRecipes());
+		if (!bypassProgression) recipes.removeIf(recipeCollection -> !recipeCollection.hasKnownRecipes());
 		recipes.removeIf(recipeCollection -> !recipeCollection.hasFitting());
 
-		if (!currentSearchString.isEmpty() && minecraft.getConnection() != null) {
-			ObjectSet<RecipeCollection> searchResult = new ObjectLinkedOpenHashSet<>(minecraft.getConnection().searchTrees().recipes().search(currentSearchString));
-			recipes.removeIf(recipeCollection -> !searchResult.contains(recipeCollection));
+		if (!currentSearchString.isEmpty()) {
+			if (useFallback || minecraft.getConnection() == null) {
+				RegistryAccess registryAccess = getLevel().registryAccess();
+				recipes.removeIf(recipeCollection -> !matchesFallbackSearch(recipeCollection, registryAccess, currentSearchString));
+			}
+			else {
+				ObjectSet<RecipeCollection> searchResult = new ObjectLinkedOpenHashSet<>(minecraft.getConnection().searchTrees().recipes().search(currentSearchString));
+				recipes.removeIf(recipeCollection -> !searchResult.contains(recipeCollection));
+			}
 		}
 
 		if (recipeBook.isFiltering(ModRecipeBookTypes.BIO_FORGE)) {
@@ -294,6 +318,42 @@ class BioForgeScreenController {
 		}
 
 		setShownRecipes(recipes);
+	}
+
+	private List<RecipeCollection> getFallbackCollections() {
+		if (fallbackCollections != null) return fallbackCollections;
+
+		ClientLevel level = getLevel();
+		RegistryAccess registryAccess = level.registryAccess();
+		List<RecipeCollection> collections = new ArrayList<>();
+		Map<String, List<RecipeHolder<?>>> grouped = new LinkedHashMap<>();
+
+		for (RecipeHolder<BioForgingRecipe> holder : level.getRecipeManager().getAllRecipesFor(ModRecipes.BIO_FORGING_RECIPE_TYPE.get())) {
+			String group = holder.value().getGroup();
+			if (group.isEmpty()) {
+				collections.add(new RecipeCollection(registryAccess, List.of(holder)));
+			}
+			else {
+				grouped.computeIfAbsent(group, ignored -> new ArrayList<>()).add(holder);
+			}
+		}
+
+		for (List<RecipeHolder<?>> groupRecipes : grouped.values()) {
+			collections.add(new RecipeCollection(registryAccess, groupRecipes));
+		}
+
+		fallbackCollections = collections;
+		return collections;
+	}
+
+	private static boolean matchesFallbackSearch(RecipeCollection recipeCollection, RegistryAccess registryAccess, String query) {
+		for (RecipeHolder<?> holder : recipeCollection.getRecipes()) {
+			ItemStack result = holder.value().getResultItem(registryAccess);
+			if (result.getHoverName().getString().toLowerCase(Locale.ROOT).contains(query)) return true;
+			ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(result.getItem());
+			if (itemId.toString().toLowerCase(Locale.ROOT).contains(query)) return true;
+		}
+		return false;
 	}
 
 	private void setShownRecipes(List<RecipeCollection> recipes) {
@@ -328,6 +388,7 @@ class BioForgeScreenController {
 	}
 
 	public void onRecipeBookUpdated() {
+		fallbackCollections = null;
 		updateAndSearchRecipes();
 	}
 
