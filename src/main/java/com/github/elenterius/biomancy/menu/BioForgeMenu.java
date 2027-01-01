@@ -8,6 +8,7 @@ import com.github.elenterius.biomancy.crafting.IngredientStack;
 import com.github.elenterius.biomancy.crafting.recipe.BioForgingRecipe;
 import com.github.elenterius.biomancy.init.ModMenuTypes;
 import com.github.elenterius.biomancy.init.ModSoundEvents;
+import com.github.elenterius.biomancy.integration.ModsCompatHandler;
 import com.github.elenterius.biomancy.sounds.SoundUtil;
 import com.github.elenterius.biomancy.util.ItemStackCounter;
 import net.minecraft.network.FriendlyByteBuf;
@@ -106,7 +107,7 @@ public class BioForgeMenu extends PlayerContainerMenu {
 		ItemStack resultStack = ItemStack.EMPTY;
 
 		RecipeHolder<BioForgingRecipe> recipe = getSelectedRecipe();
-		if (recipe != null && resultContainer.setRecipeUsed(serverPlayer, recipe) && canCraft(recipe.value())) {
+		if (recipe != null && canUseRecipe(serverPlayer, recipe) && canCraft(recipe.value())) {
 			resultStack = recipe.value().getResultItem(serverPlayer.level().registryAccess()).copy();
 		}
 
@@ -320,6 +321,15 @@ public class BioForgeMenu extends PlayerContainerMenu {
 			}
 		}
 
+	}
+
+	private boolean canUseRecipe(ServerPlayer serverPlayer, RecipeHolder<BioForgingRecipe> recipe) {
+		// 当 NERB 禁用服务端配方书时，绕过 limitedCrafting 对生物锻造台配方的拦截
+		if (ModsCompatHandler.getNerbHelper().isServerRecipeBookDisabled()) {
+			resultContainer.setRecipeUsed(recipe);
+			return true;
+		}
+		return resultContainer.setRecipeUsed(serverPlayer, recipe);
 	}
 
 	private boolean canCraft(@Nullable BioForgingRecipe recipe) {
