@@ -7,6 +7,8 @@ import com.github.elenterius.biomancy.crafting.recipe.RecipeMaps;
 import com.github.elenterius.biomancy.init.ModBioForgeTabs;
 import com.github.elenterius.biomancy.init.ModRecipeBookTypes;
 import com.github.elenterius.biomancy.init.ModRecipes;
+import com.github.elenterius.biomancy.integration.ModsCompatHandler;
+import com.github.elenterius.biomancy.integration.nerb.NerbHelper;
 import com.github.elenterius.biomancy.menu.BioForgeMenu;
 import com.github.elenterius.biomancy.menu.BioForgeTab;
 import com.github.elenterius.biomancy.network.ModNetworkHandler;
@@ -294,14 +296,18 @@ class BioForgeScreenController {
 		boolean isCreativePlayer = player.isCreative() || !BiomancyConfig.SERVER_SYNCED.doBioForgeRecipeProgression.get();
 
 		ClientRecipeBook recipeBook = player.getRecipeBook();
-		Set<ResourceKey<Recipe<?>>> knownRecipes = isCreativePlayer ? Set.of() : getKnownRecipes(recipeBook);
+		NerbHelper nerbHelper = ModsCompatHandler.getNerbHelper();
+		boolean clientRecipeBookDisabled = nerbHelper.isClientRecipeBookDisabled();
+		// 当 NERB 禁用客户端或服务端配方书时，直接绕过配方书解锁进度限制并展示 RecipeMaps 已同步的全部生物锻造台配方
+		boolean bypassProgression = isCreativePlayer || clientRecipeBookDisabled || nerbHelper.isServerRecipeBookDisabled();
+		Set<ResourceKey<Recipe<?>>> knownRecipes = bypassProgression ? Set.of() : getKnownRecipes(recipeBook);
 		BioForgeTab currentTab = tabs.get(activeTab);
 
 		craftableRecipes.clear();
 		List<RecipeHolder<BioForgingRecipe>> recipes = new ArrayList<>();
 		for (RecipeHolder<BioForgingRecipe> recipe : allRecipes) {
 			if (!isInTab(recipe, currentTab)) continue;
-			if (!isCreativePlayer && !knownRecipes.contains(recipe.id())) continue;
+			if (!bypassProgression && !knownRecipes.contains(recipe.id())) continue;
 
 			recipes.add(recipe);
 			if (recipe.value().isCraftable(itemCounter)) {
@@ -314,7 +320,7 @@ class BioForgeScreenController {
 			recipes.removeIf(recipe -> !searchResult.contains(recipe));
 		}
 
-		if (recipeBook.isFiltering(ModRecipeBookTypes.BIO_FORGE)) {
+		if (!clientRecipeBookDisabled && recipeBook.isFiltering(ModRecipeBookTypes.BIO_FORGE)) {
 			recipes.removeIf(recipe -> !craftableRecipes.contains(recipe.id()));
 		}
 

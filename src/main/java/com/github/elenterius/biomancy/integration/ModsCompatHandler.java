@@ -4,6 +4,8 @@ import com.github.elenterius.biomancy.BiomancyMod;
 import com.github.elenterius.biomancy.integration.alexscaves.AlexsCavesCompat;
 import com.github.elenterius.biomancy.integration.farmersdelight.FarmersDelightCompat;
 import com.github.elenterius.biomancy.integration.iceandfire.IceAndFireCompat;
+import com.github.elenterius.biomancy.integration.nerb.NerbCompat;
+import com.github.elenterius.biomancy.integration.nerb.NerbHelper;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -15,11 +17,14 @@ public final class ModsCompatHandler {
 
 	static final Marker LOG_MARKER = MarkerManager.getMarker(ModsCompatHandler.class.getSimpleName());
 
+	static NerbHelper NERB_HELPER = NerbHelper.EMPTY;
+
 	private ModsCompatHandler() {}
 
 	public static void onBiomancyInit(final IEventBus eventBus) {
 		if (ModList.get().isLoaded("nerb")) {
-			BiomancyMod.LOGGER.fatal(LOG_MARKER, "Detected incompatible mods: Biomancy is not compatible with 'Not Enough Recipe Book (NERB)'. Please remove/replace NERB with ORB.");
+			BiomancyMod.LOGGER.info(LOG_MARKER, "Initializing NERB compat...");
+			NerbCompat.init(helper -> NERB_HELPER = helper);
 		}
 	}
 
@@ -43,6 +48,10 @@ public final class ModsCompatHandler {
 	}
 
 	public static void onBiomancyClientSetup(final FMLClientSetupEvent event) {
+	}
+
+	public static NerbHelper getNerbHelper() {
+		return NERB_HELPER;
 	}
 
 }
